@@ -1,0 +1,36 @@
+# Catalogue salle-cloud-native-dsoxlab-training, décrit par le contrat v1 de dsoxlab.
+#
+# `repo.id` sert de clé pour l'état local de ce catalogue : le changer
+# déplace ces emplacements.
+schema_version: 1
+
+repo:
+  id: salle-cloud-native-dsoxlab-training
+  category: salle-cloud-native-dsoxlab-training
+  title: salle-cloud-native-dsoxlab-training
+  description: |
+    To fill in: what this catalog teaches, and to whom.
+
+# Où remettre une preuve d'apprentissage, si ce catalogue a un portail. En
+# `https` : le lien porte les résultats d'un apprenant. dsoxlab n'envoie rien :
+# il affiche une adresse, et l'apprenant décide.
+#
+# learning:
+#   portal_url: https://formation.example.org/mon-apprentissage/
+
+# Un catalogue sans lab `vm` n'a pas besoin de bloc `infra:`. Décommente-le le
+# jour où un lab déclare `runtime.type: vm`.
+#
+# infra:
+#   provider: kvm
+#   network: salle-cloud-native-dsoxlab-training-net
+#   cidr: 10.10.10.0/24
+#   hosts:
+#     - name: hote.lab
+#       distro: alma10
+
+sections:
+  - id: premiers-pas
+    title: First steps
+    description: To fill in.
+    labs: []
