@@ -1,0 +1,100 @@
+---
+# Joué par `dsoxlab run`, sur le poste de l'apprenant : crée ou réutilise le
+# cluster kind « boutique », puis pose la situation du challenge :
+#
+#   - le kubeconfig de l'apprenant connaît kind-boutique, mais son contexte
+#     actif est « ancien-cluster », qui ne répond pas ;
+#   - une copie de ce kubeconfig, ~/.kube/boutique.yaml, lisible par tous (644) ;
+#   - le namespace catalogue avec le Deployment stock, dont l'image est mal
+#     écrite (ImagePullBackOff), appliqué depuis challenge/work/stock.yaml ;
+#   - aucun objet vitrine.
+#
+# ~/.kube/config et ~/.kube/boutique.yaml sont les vrais fichiers de
+# l'apprenant : ils sont sauvegardés dans le répertoire d'état du lab avant
+# d'être réécrits, et cleanup.yaml les rend.
+- name: Préparer le challenge k8s-challenge-premier-deploiement
+  hosts: localhost
+  gather_facts: false
+  vars:
+    kube: "{{ lookup('env', 'HOME') }}/.kube"
+    image_fautive: "nginx:1.300"
+  tasks:
+    - name: Créer ou réutiliser le cluster kind de la boutique
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/kind-cluster.yml"
+      vars:
+        kind_cluster_name: boutique
+        kind_donner_kubeconfig: false
+
+    # Une seule sauvegarde par fichier : un `run` rejoué ne doit pas écraser
+    # l'original par le fichier que ce challenge a lui-même posé.
+    - name: Sauvegarder les kubeconfigs de l'apprenant, une seule fois
+      ansible.builtin.shell:
+        cmd: |
+          set -eu
+          for nom in config boutique.yaml; do
+            if [ -e "{{ lab_state_dir }}/$nom.avant" ] || [ -e "{{ lab_state_dir }}/$nom.absent" ]; then continue; fi
+            if [ -e "{{ kube }}/$nom" ]; then
+              cp -p "{{ kube }}/$nom" "{{ lab_state_dir }}/$nom.avant"
+            else
+              touch "{{ lab_state_dir }}/$nom.absent"
+            fi
+          done
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Poser les namespaces, stock en panne et les deux kubeconfigs
+      ansible.builtin.shell:
+        cmd: |
+          set -euo pipefail
+          ADMIN="{{ kind_admin }}"
+          export KUBECONFIG="$ADMIN"
+          # Des namespaces neufs : catalogue repart de zéro, vitrine n'existe pas.
+          for ns in vitrine catalogue; do
+            kubectl delete namespace "$ns" --ignore-not-found --wait=true --timeout=180s
+          done
+          kubectl create namespace catalogue
+          cat > "{{ lab_workdir }}/stock.yaml" <<EOF
+          apiVersion: apps/v1
+          kind: Deployment
+          metadata:
+            name: stock
+            namespace: catalogue
+            labels:
+              app: stock
+          spec:
+            replicas: 1
+            selector:
+              matchLabels:
+                app: stock
+            template:
+              metadata:
+                labels:
+                  app: stock
+              spec:
+                containers:
+                  - name: stock
+                    image: {{ image_fautive }}
+                    ports:
+                      - containerPort: 80
+          EOF
+          kubectl apply -f "{{ lab_workdir }}/stock.yaml"
+          # Le kubeconfig de l'apprenant : il connaît kind-boutique, mais le
+          # contexte actif est un ancien cluster qui ne répond pas.
+          install -d -m 0700 "{{ kube }}"
+          install -m 0600 "$ADMIN" "{{ kube }}/config"
+          K="kubectl --kubeconfig {{ kube }}/config"
+          $K config set-cluster ancien-cluster --server=https://127.0.0.1:1
+          $K config set-context ancien-cluster --cluster=ancien-cluster --user=kind-boutique
+          $K config use-context ancien-cluster
+          # Le kubeconfig reçu, laissé lisible par tous : à protéger.
+          install -m 0644 "$ADMIN" "{{ kube }}/boutique.yaml"
+          # Attendre que stock soit bien en panne d'image avant d'ouvrir la session.
+          raison=""
+          for _ in $(seq 1 24); do
+            raison="$(kubectl -n catalogue get pods -l app=stock \
+              -o jsonpath='{.items[0].status.containerStatuses[0].state.waiting.reason}' 2>/dev/null || true)"
+            [[ "$raison" == "ErrImagePull" || "$raison" == "ImagePullBackOff" ]] && break
+            sleep 5
+          done
+        executable: /bin/bash
+      changed_when: true

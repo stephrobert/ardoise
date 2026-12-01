@@ -1,0 +1,21 @@
+---
+# Joué par `dsoxlab clean` : retire le namespace du lab et la mémoire de l'état
+# initial. Le cluster kind reste : il est partagé par le module Architecture.
+- name: Nettoyer le lab k8s-observer-la-reconciliation
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Supprimer le namespace du lab
+      ansible.builtin.shell: |
+        set -o pipefail
+        kind get kubeconfig --name architecture > "{{ lab_state_dir }}/nettoyage.kubeconfig" || exit 0
+        kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" delete namespace reconciliation --ignore-not-found --wait=false
+      args:
+        executable: /bin/bash
+      changed_when: true
+      failed_when: false
+
+    - name: Retirer la mémoire de l'état initial
+      ansible.builtin.file:
+        path: "{{ lab_state_dir }}/memoire.json"
+        state: absent

@@ -1,0 +1,39 @@
+---
+# Joué par `dsoxlab clean` : retire la ConfigMap preuve des deux clusters, puis
+# rend à l'apprenant le ~/.kube/config qu'il avait avant le lab. Les clusters
+# restent.
+- name: Nettoyer le lab k8s-changer-de-contexte
+  hosts: localhost
+  gather_facts: false
+  vars:
+    conf: "{{ lookup('env', 'HOME') }}/.kube/config"
+    sauvegarde: "{{ lab_state_dir }}/kubeconfig.avant"
+    absent: "{{ lab_state_dir }}/kubeconfig.absent"
+  tasks:
+    - name: Retirer la ConfigMap preuve des deux clusters
+      ansible.builtin.shell: |
+        for cluster in lab boutique; do
+          kc="{{ lab_state_dir }}/nettoyage-${cluster}.kubeconfig"
+          kind get kubeconfig --name "$cluster" > "$kc" 2>/dev/null || continue
+          K="kubectl --kubeconfig $kc"
+          for ns in $($K get configmap -A --field-selector metadata.name=preuve \
+              -o jsonpath='{range .items[*]}{.metadata.namespace}{" "}{end}' 2>/dev/null); do
+            $K -n "$ns" delete configmap preuve --ignore-not-found
+          done
+        done
+      args:
+        executable: /bin/bash
+      changed_when: true
+      failed_when: false
+
+    - name: Rendre le kubeconfig d'avant le lab
+      ansible.builtin.shell: |
+        set -eu
+        if [ -e "{{ sauvegarde }}" ]; then
+          mv -f "{{ sauvegarde }}" "{{ conf }}"
+        elif [ -e "{{ absent }}" ]; then
+          rm -f "{{ conf }}" "{{ absent }}"
+        fi
+      args:
+        executable: /bin/bash
+      changed_when: true

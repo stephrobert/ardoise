@@ -1,0 +1,95 @@
+# Copie en runtime shell du lab cka-deployment-rollout-rollback de
+# kubernetes-dsoxlab-training (6442971), pour une salle sous WSL2 sans
+# virtualisation. L'original tourne sur le cluster kubeadm du catalogue
+# (k8s-cp.lab) ; cette copie tourne sur le cluster kind « boutique », sur le
+# poste de l'apprenant, sans VM et sans sudo. Le sujet ne dépend pas de
+# l'installateur du cluster : tests et critères sont ceux de l'original.
+id: cka-deployment-rollout-rollback
+title: "Roll back a stuck rollout, then ship the right version"
+level: workloads-scheduling
+section: cka
+difficulty: intermediate
+description: |
+  An update went out with a wrong image name and the rollout is stuck. Put the
+  revision that worked back in service, then ship the correct image and carry a
+  change cause on the Deployment. The tests read the ReplicaSets that belong to
+  the Deployment and the exact revision numbers expected: a Deployment deleted
+  and recreated no longer has the history they read.
+skills:
+  - deployment
+  - rollout
+  - rollback
+  - replicaset
+  - revision-history
+distros:
+  - ubuntu24
+doc_url: https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+lab_type: lab
+estimated_time: 15m
+
+# Compétence du blueprint CKA, domaine Workloads and Scheduling (15 %) :
+# « Understand application deployments and how to perform rolling update and
+# rollbacks ». Le lab CKAD voisin règle maxSurge et maxUnavailable ; celui-ci
+# part d'un déploiement bloqué, la situation de l'examen.
+certification_tags:
+  - cka
+
+runtime:
+  type: shell
+  workdir: challenge/work
+
+validation:
+  functional: true
+  persistence_after_reboot: false
+
+criteria:
+  - id: le-deploiement-demande-la-bonne-image
+    label: "The Deployment catalogue asks for the image nginx:1.30.6-alpine"
+    tests:
+      - test_le_deploiement_demande_la_bonne_image
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+  - id: les-trois-replicas-sont-disponibles-et-a-jour
+    label: "The three replicas are available and up to date"
+    tests:
+      - test_les_trois_replicas_sont_disponibles_et_a_jour
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+  - id: aucun-pod-n-est-en-erreur-d-image
+    label: "No Pod of catalogue is left failing"
+    tests:
+      - test_aucun_pod_n_est_en_panne
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+  - id: l-historique-du-deploiement-est-intact
+    label: "Once the delivery is done, the history still keeps the version that worked and the faulty one"
+    tests:
+      - test_l_historique_du_deploiement_est_intact
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+  - id: le-retour-arriere-a-ete-fait-avant-la-livraison
+    label: "The version that worked is back in service as revision 3, before the final delivery"
+    tests:
+      - test_le_retour_arriere_a_ete_fait_avant_la_livraison
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+  - id: la-version-fautive-est-conservee-a-zero
+    label: "The faulty revision is kept, scaled down to zero"
+    tests:
+      - test_la_version_fautive_est_conservee_a_zero
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+  - id: la-revision-finale-est-celle-de-la-bonne-image
+    label: "The final revision 4 is the one of nginx:1.30.6-alpine, with the three replicas kept"
+    tests:
+      - test_la_revision_finale_est_celle_de_la_bonne_image
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+  - id: le-deploiement-porte-la-cause-de-changement
+    label: "The Deployment catalogue carries the kubernetes.io/change-cause annotation"
+    tests:
+      - test_le_deploiement_porte_la_cause_de_changement
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/deployments/
+
+feedback: full

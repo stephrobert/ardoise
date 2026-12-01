@@ -1,0 +1,71 @@
+---
+# Joué par `dsoxlab run`, sur le poste de l'apprenant : crée ou réutilise les
+# clusters kind « lab » et « boutique », puis pose la situation. ~/.kube/config
+# contient DÉJÀ deux contextes, kind-boutique (actif) et recette, qui vise le
+# cluster « lab ». La fusion, que la leçon garde pour un approfondissement, est
+# faite ici à la place de l'apprenant.
+#
+# ~/.kube/config est le vrai fichier de l'apprenant : il est sauvegardé dans le
+# répertoire d'état du lab avant d'être réécrit, et cleanup.yaml le rend.
+- name: Préparer le lab k8s-changer-de-contexte
+  hosts: localhost
+  gather_facts: false
+  vars:
+    conf: "{{ lookup('env', 'HOME') }}/.kube/config"
+    sauvegarde: "{{ lab_state_dir }}/kubeconfig.avant"
+    absent: "{{ lab_state_dir }}/kubeconfig.absent"
+  tasks:
+    - name: Créer ou réutiliser le cluster du kubeconfig reçu
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/kind-cluster.yml"
+      vars:
+        kind_cluster_name: lab
+        kind_donner_kubeconfig: false
+
+    - name: Créer ou réutiliser le cluster de départ de l'apprenant
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/kind-cluster.yml"
+      vars:
+        kind_cluster_name: boutique
+        kind_donner_kubeconfig: false
+
+    # Une seule sauvegarde : un `run` rejoué ne doit pas écraser l'original par
+    # le fichier que ce lab a lui-même posé.
+    - name: Sauvegarder le kubeconfig de l'apprenant, une seule fois
+      ansible.builtin.shell: |
+        set -eu
+        if [ -e "{{ sauvegarde }}" ] || [ -e "{{ absent }}" ]; then exit 0; fi
+        if [ -e "{{ conf }}" ]; then cp -p "{{ conf }}" "{{ sauvegarde }}"; else touch "{{ absent }}"; fi
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Retirer la ConfigMap preuve d'un passage précédent, des deux clusters
+      ansible.builtin.shell: |
+        set -euo pipefail
+        for cluster in lab boutique; do
+          K="kubectl --kubeconfig {{ lab_state_dir }}/${cluster}.kubeconfig"
+          for ns in $($K get configmap -A --field-selector metadata.name=preuve \
+              -o jsonpath='{range .items[*]}{.metadata.namespace}{" "}{end}'); do
+            $K -n "$ns" delete configmap preuve --ignore-not-found
+          done
+        done
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+    # Lisible par tous au départ, comme après une copie faite sans précaution :
+    # le protéger fait partie du travail.
+    - name: Poser le kubeconfig reçu, avec ses deux contextes
+      ansible.builtin.shell: |
+        set -euo pipefail
+        tmp="$(mktemp -d)"
+        sed 's/kind-lab/recette/g' "{{ lab_state_dir }}/lab.kubeconfig" > "$tmp/recette.yaml"
+        KUBECONFIG="{{ lab_state_dir }}/boutique.kubeconfig:$tmp/recette.yaml" kubectl config view --flatten > "$tmp/config"
+        KUBECONFIG="$tmp/config" kubectl config use-context kind-boutique
+        install -d -m 0700 "$(dirname "{{ conf }}")"
+        install -m 0644 "$tmp/config" "{{ conf }}"
+        rm -f "$tmp/recette.yaml" "$tmp/config"
+        rmdir "$tmp"
+        test "$(KUBECONFIG="{{ conf }}" kubectl config current-context)" = kind-boutique
+      args:
+        executable: /bin/bash
+      changed_when: true

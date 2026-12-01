@@ -1,0 +1,16 @@
+---
+# Joué par `dsoxlab clean` : retire le namespace demo-app. Le cluster kind
+# reste : il est partagé par les labs de la boutique.
+- name: Nettoyer le lab k8s-premier-deploiement
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Supprimer le namespace du lab
+      ansible.builtin.shell: |
+        set -o pipefail
+        kind get kubeconfig --name boutique > "{{ lab_state_dir }}/nettoyage.kubeconfig" || exit 0
+        kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" delete namespace demo-app --ignore-not-found --wait=false
+      args:
+        executable: /bin/bash
+      changed_when: true
+      failed_when: false

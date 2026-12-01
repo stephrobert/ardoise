@@ -1,0 +1,24 @@
+title: "Observer la réconciliation du control plane"
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/control-plan/#mettre-en-pratique
+description: |
+  Supprimer un Pod, puis le ReplicaSet d'un Deployment, constater que le
+  cluster revient à l'état demandé, et consigner quel contrôleur a recréé
+  chaque objet.
+
+criteria:
+  - id: le-pod-supprime-est-recree
+    label: "Un Pod supprimé de vitrine a été recréé par son ReplicaSet"
+    lessons:
+      - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/control-plan/
+  - id: le-replicaset-supprime-est-remplace
+    label: "Le ReplicaSet supprimé a été remplacé et vitrine est revenu à trois réplicas disponibles"
+    lessons:
+      - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/control-plan/
+  - id: le-pod-recree-est-consigne
+    label: "Le Pod créé pour remplacer le Pod supprimé est consigné"
+    lessons:
+      - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/control-plan/
+  - id: l-uid-du-nouveau-replicaset-est-consigne
+    label: "L'UID du ReplicaSet de remplacement est consigné"
+    lessons:
+      - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/control-plan/

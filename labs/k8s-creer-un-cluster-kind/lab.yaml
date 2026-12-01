@@ -1,0 +1,68 @@
+# Copie en runtime shell du lab k8s-creer-un-cluster-kind de
+# kubernetes-dsoxlab-training (6442971), pour une salle sous WSL2 sans
+# virtualisation : le cluster se crée sur le poste de l'apprenant, avec son
+# Docker, sans VM et sans sudo. Les tests et les critères sont ceux de
+# l'original ; seuls changent l'endroit où tout tourne et le répertoire de
+# travail (challenge/work au lieu de ~/atelier).
+#
+# Comme l'original, la préparation supprime les clusters kind des autres labs
+# de CE catalogue, désignés par leur nom (lab, boutique, architecture), pour
+# laisser au poste la mémoire de porter les trois nœuds d'atelier. Chaque lab
+# recrée le sien par son propre setup. Un cluster que l'apprenant aurait créé
+# sous un autre nom n'est pas touché.
+id: k8s-creer-un-cluster-kind
+title: "Create a multi-node kind cluster"
+level: kubernetes-fundamentals
+section: kcna
+difficulty: beginner
+description: |
+  Write a kind configuration file for one control plane and two workers, then
+  create from it the atelier cluster, on the pinned Kubernetes 1.37.0 node
+  image, and check that its three nodes are Ready with the right roles.
+skills:
+  - kind
+  - kind-config
+  - kubectl-get-nodes
+  - node-image-digest
+distros:
+  - ubuntu24
+doc_url: https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/first-cluster/
+lab_type: lab
+estimated_time: 15m
+
+certification_tags:
+  - kcna
+
+runtime:
+  type: shell
+  workdir: challenge/work
+
+validation:
+  functional: true
+  persistence_after_reboot: false
+
+criteria:
+  - id: le-fichier-decrit-la-topologie
+    label: "The configuration file describes one control plane and two workers"
+    tests:
+      - test_le_fichier_de_configuration_decrit_un_control_plane_et_deux_workers
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/first-cluster/
+  - id: le-cluster-porte-son-nom
+    label: "A kind cluster named atelier exists"
+    tests:
+      - test_le_cluster_porte_le_nom_atelier
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/first-cluster/
+  - id: les-noeuds-sont-prets-a-la-bonne-version
+    label: "The three nodes of atelier are Ready, on Kubernetes v1.37.0"
+    tests:
+      - test_les_trois_noeuds_sont_ready_en_v1_37_0
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/first-cluster/
+  - id: les-roles-sont-les-bons
+    label: "atelier has one control-plane node and two workers"
+    tests:
+      - test_les_noeuds_ont_un_control_plane_et_deux_workers
+    lessons:
+      - https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/first-cluster/

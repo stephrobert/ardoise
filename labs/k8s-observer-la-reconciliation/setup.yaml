@@ -1,0 +1,56 @@
+---
+# Joué par `dsoxlab run`, sur le poste de l'apprenant : crée ou réutilise le
+# cluster kind « architecture » à quatre nœuds, puis pose la situation dans le
+# seul namespace du lab :
+#
+#   - le namespace reconciliation, neuf, avec le Deployment vitrine à trois
+#     réplicas disponibles ;
+#   - la mémoire de l'état initial, dans le répertoire d'état du lab : l'uid du
+#     ReplicaSet de départ, la génération du Deployment et les noms des trois
+#     Pods. Elle permet aux tests de constater que ce ReplicaSet a recréé un
+#     Pod, puis qu'il a été remplacé sans que le Deployment ait été modifié ;
+#   - le relevé à compléter, challenge/work/releve.txt.
+- name: Préparer le lab k8s-observer-la-reconciliation
+  hosts: localhost
+  gather_facts: false
+  vars:
+    image: "nginx:1.30@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb"
+  tasks:
+    - name: Créer ou réutiliser le cluster kind du module Architecture
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/kind-cluster.yml"
+      vars:
+        kind_cluster_name: architecture
+        kind_workers: 3
+        kind_event_ttl: 24h
+
+    - name: Poser vitrine et la mémoire de l'état initial
+      ansible.builtin.shell:
+        cmd: |
+          set -euo pipefail
+          export KUBECONFIG="{{ kind_admin }}"
+          # --ignore-not-found plutôt qu'un get préalable : un namespace encore en
+          # Terminating au moment du get disparaîtrait avant le delete.
+          kubectl delete namespace reconciliation --ignore-not-found --wait=true --timeout=180s
+          kubectl create namespace reconciliation
+          kubectl -n reconciliation create deployment vitrine --image="{{ image }}" --replicas=3
+          kubectl -n reconciliation rollout status deployment vitrine --timeout=180s
+          rs_uid="$(kubectl -n reconciliation get replicaset -l app=vitrine -o jsonpath='{.items[0].metadata.uid}')"
+          generation="$(kubectl -n reconciliation get deployment vitrine -o jsonpath='{.metadata.generation}')"
+          pods="$(kubectl -n reconciliation get pods -l app=vitrine -o jsonpath='{range .items[*]}"{.metadata.name}",{end}')"
+          umask 077
+          printf '{"replicaset": "%s", "generation": %s, "pods": [%s]}\n' \
+            "$rs_uid" "$generation" "${pods%,}" > "{{ lab_state_dir }}/memoire.json"
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Poser le relevé à compléter
+      ansible.builtin.copy:
+        dest: "{{ lab_workdir }}/releve.txt"
+        mode: "0644"
+        content: |
+          # Le Pod recréé et l'UID du ReplicaSet de remplacement, lus dans le cluster.
+          # The recreated Pod and the UID of the replacement ReplicaSet, read in the cluster.
+          # Les lignes qui commencent par # sont ignorées. Lines starting with # are ignored.
+
+          pod-recree:
+          uid-du-nouveau-replicaset:

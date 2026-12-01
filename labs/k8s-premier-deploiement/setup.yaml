@@ -1,0 +1,20 @@
+---
+# Joué par `dsoxlab run`, sur le poste de l'apprenant : crée ou réutilise le
+# cluster kind « boutique », règle le kubectl de l'apprenant sur lui, puis pose
+# la situation : aucun namespace demo-app, l'apprenant crée tout.
+- name: Préparer le lab k8s-premier-deploiement
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Créer ou réutiliser le cluster kind de la boutique
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/kind-cluster.yml"
+      vars:
+        kind_cluster_name: boutique
+
+    # --ignore-not-found plutôt qu'un get préalable : un namespace encore en
+    # Terminating au moment du get disparaîtrait avant le delete.
+    - name: Partir sans namespace demo-app
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} delete namespace demo-app
+        --ignore-not-found --wait=true --timeout=180s
+      changed_when: true

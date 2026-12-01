@@ -1,0 +1,80 @@
+---
+# Joué par `dsoxlab run`, sur le poste de l'apprenant : crée ou réutilise le
+# cluster kind « boutique », règle le kubectl de l'apprenant sur lui, puis pose
+# la situation de l'examen. catalogue tourne en nginx:1.30.5-alpine, révision 1,
+# saine ; puis la mise à jour vers busybox:1.38.0, livrée par erreur, révision
+# 2 : son conteneur démarre puis s'arrête en boucle, et la mise à jour reste
+# bloquée. progressDeadlineSeconds est court pour que describe dise
+# ProgressDeadlineExceeded sans attendre dix minutes.
+#
+# Rejouable : le Deployment est supprimé et recréé pour que l'historique reparte
+# de la révision 1.
+#
+# minReadySeconds: 5 n'est pas dans l'original. Mesuré le 2026-12-01 dans une VM
+# sans KVM : busybox sort aussitôt, mais Kubernetes peut le voir prêt un
+# instant. Sur un `reset` où l'image était déjà en cache, la mise à jour fautive
+# est allée au bout (trois Pods busybox, plus aucun nginx), et la préparation,
+# qui attend un déploiement bloqué, a échoué.
+- name: Préparer le lab cka-deployment-rollout-rollback
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Créer ou réutiliser le cluster kind de la boutique
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/kind-cluster.yml"
+      vars:
+        kind_cluster_name: boutique
+
+    - name: Poser l'application, puis la mise à jour fautive
+      ansible.builtin.shell:
+        cmd: |
+          set -euo pipefail
+          export KUBECONFIG="{{ kind_admin }}"
+          if [[ "$(kubectl get namespace lab -o jsonpath='{.status.phase}' 2>/dev/null)" == "Terminating" ]]; then
+            kubectl wait --for=delete namespace/lab --timeout=180s
+          fi
+          kubectl get namespace lab >/dev/null 2>&1 || kubectl create namespace lab
+          kubectl -n lab delete deployment catalogue --ignore-not-found --wait=true
+          cat <<'EOF' | kubectl apply -f -
+          apiVersion: apps/v1
+          kind: Deployment
+          metadata:
+            name: catalogue
+            namespace: lab
+          spec:
+            replicas: 3
+            progressDeadlineSeconds: 60
+            # Un Pod ne compte disponible qu'après 5 s prêt : busybox, qui sort
+            # aussitôt, ne fait donc jamais avancer la mise à jour fautive.
+            minReadySeconds: 5
+            selector:
+              matchLabels:
+                app: catalogue
+            template:
+              metadata:
+                labels:
+                  app: catalogue
+              spec:
+                containers:
+                  - name: nginx
+                    image: nginx:1.30.5-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
+                    ports:
+                      - containerPort: 80
+          EOF
+          kubectl -n lab rollout status deployment/catalogue --timeout=180s
+          # La mise à jour fautive : busybox démarre, n'a rien à faire et s'arrête, en boucle.
+          kubectl -n lab set image deployment/catalogue nginx=busybox:1.38.0
+          # Attendre que le conteneur fautif ait redémarré au moins une fois. Son
+          # état oscille entre CrashLoopBackOff et Completed : le compteur de
+          # redémarrages, lui, ne ment pas.
+          redemarre() {
+            kubectl -n lab get pods -l app=catalogue \
+              -o jsonpath='{range .items[*]}{.status.containerStatuses[0].restartCount}{"\n"}{end}' \
+              | awk '$1 >= 1 {ok=1} END {exit !ok}'
+          }
+          for _ in $(seq 1 40); do
+            redemarre && break
+            sleep 3
+          done
+          redemarre
+        executable: /bin/bash
+      changed_when: true

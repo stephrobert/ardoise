@@ -1,0 +1,130 @@
+---
+# Tâches partagées par les labs Kubernetes de ce catalogue : créer ou réutiliser
+# un cluster kind SUR LE POSTE de l'apprenant, sans sudo.
+#
+# Pourquoi le poste et pas une VM : la salle tourne sous WSL2, sans
+# virtualisation imbriquée. Docker, kind et kubectl y sont installés par
+# l'apprenant en suivant leurs documentations officielles ; ces tâches
+# vérifient leur présence et refusent de deviner à leur place.
+#
+# Variables :
+#   kind_cluster_name       nom du cluster (obligatoire)
+#   kind_workers            0 à 3 workers, un par zone (défaut 0)
+#   kind_event_ttl          durée de vie des événements, ex. 24h (défaut : celle
+#                           de Kubernetes, une heure)
+#   kind_donner_kubeconfig  true : le contexte kind-<nom> est ajouté à
+#                           ~/.kube/config et devient le contexte actif
+#                           (défaut true)
+#
+# Le kubeconfig d'administration est écrit dans lab_state_dir, hors de la vue
+# de l'apprenant : les préparations des labs s'en servent, jamais de
+# ~/.kube/config, que l'apprenant a le droit de casser.
+
+- name: Poser les variables du cluster kind
+  ansible.builtin.set_fact:
+    kind_nom: "{{ kind_cluster_name }}"
+    kind_donner: "{{ kind_donner_kubeconfig | default(true) | bool }}"
+    kind_nb_workers: "{{ kind_workers | default(0) | int }}"
+    kind_ttl: "{{ kind_event_ttl | default('') }}"
+    kind_noeud_image: "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5"
+    kind_admin: "{{ lab_state_dir }}/{{ kind_cluster_name }}.kubeconfig"
+
+- name: Vérifier kind, kubectl et Docker
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/outils.yml"
+
+- name: Refuser une topologie que ces tâches ne savent pas poser
+  ansible.builtin.assert:
+    that:
+      - kind_nb_workers | int >= 0
+      - kind_nb_workers | int <= 3
+    fail_msg: "kind_workers vaut {{ kind_nb_workers }} ; de 0 à 3 workers, un par zone."
+    quiet: true
+
+- name: Écrire la configuration du cluster kind
+  ansible.builtin.copy:
+    dest: "{{ lab_state_dir }}/{{ kind_nom }}.config.yaml"
+    mode: "0600"
+    content: |
+      kind: Cluster
+      apiVersion: kind.x-k8s.io/v1alpha4
+      {% if kind_ttl %}
+      kubeadmConfigPatches:
+        - |
+          apiVersion: kubeadm.k8s.io/v1beta3
+          kind: ClusterConfiguration
+          apiServer:
+            extraArgs:
+              event-ttl: "{{ kind_ttl }}"
+        - |
+          apiVersion: kubeadm.k8s.io/v1beta4
+          kind: ClusterConfiguration
+          apiServer:
+            extraArgs:
+              - name: event-ttl
+                value: "{{ kind_ttl }}"
+      {% endif %}
+      nodes:
+        - role: control-plane
+      {% for zone in ['zone-a', 'zone-b', 'zone-c'][:kind_nb_workers | int] %}
+        - role: worker
+          labels:
+            topology.kubernetes.io/zone: {{ zone }}
+      {% endfor %}
+
+- name: Lister les clusters kind existants
+  ansible.builtin.command: kind get clusters
+  register: kind_existants
+  changed_when: false
+
+# Chaque nœud kind ouvre une vingtaine d'instances inotify. Avec la limite par
+# défaut du noyau (128), le sixième nœud ne démarre pas : containerd refuse son
+# service CRI (« failed to create fsnotify watcher: too many open files ») et
+# kubeadm échoue sans le dire. Mesuré le 2026-12-01 : trois clusters du
+# catalogue, six nœuds, 134 instances. La documentation de kind recommande 512.
+- name: Lire la limite d'instances inotify du poste
+  ansible.builtin.slurp:
+    src: /proc/sys/fs/inotify/max_user_instances
+  register: kind_inotify
+  when: kind_nom not in kind_existants.stdout_lines
+
+- name: Exiger assez d'instances inotify pour plusieurs clusters kind
+  ansible.builtin.assert:
+    that: (kind_inotify.content | b64decode | trim | int) >= 512
+    fail_msg: >-
+      fs.inotify.max_user_instances vaut {{ kind_inotify.content | b64decode | trim }} sur ce poste,
+      trop peu pour plusieurs clusters kind. Réglez-le une fois pour toutes (sudo demande votre mot de passe) :
+      echo fs.inotify.max_user_instances=512 | sudo tee /etc/sysctl.d/99-kind.conf && sudo sysctl --system
+    quiet: true
+  when: kind_nom not in kind_existants.stdout_lines
+
+# --kubeconfig : la création n'écrit pas dans ~/.kube/config. C'est la tâche
+# suivante qui décide de le donner, ou non, à l'apprenant.
+- name: Créer le cluster kind (une à deux minutes la première fois)
+  ansible.builtin.command: >-
+    kind create cluster --name {{ kind_nom }}
+    --image {{ kind_noeud_image }}
+    --config {{ lab_state_dir }}/{{ kind_nom }}.config.yaml
+    --kubeconfig {{ kind_admin }}
+    --wait 180s
+  when: kind_nom not in kind_existants.stdout_lines
+  changed_when: true
+
+- name: Écrire le kubeconfig d'administration du cluster
+  ansible.builtin.shell: |
+    set -o pipefail
+    umask 077
+    kind get kubeconfig --name {{ kind_nom }} > {{ kind_admin }}
+  args:
+    executable: /bin/bash
+  changed_when: false
+
+- name: Attendre que les nœuds du cluster soient Ready
+  ansible.builtin.command: >-
+    kubectl --kubeconfig {{ kind_admin }} wait
+    --for=condition=Ready node --all --timeout=180s
+  changed_when: false
+
+- name: Ajouter le contexte kind-{{ kind_nom }} au kubeconfig de l'apprenant
+  ansible.builtin.command: kind export kubeconfig --name {{ kind_nom }}
+  when: kind_donner | bool
+  changed_when: true

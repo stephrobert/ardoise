@@ -7,9 +7,11 @@ schema_version: 1
 repo:
   id: salle-cloud-native-dsoxlab-training
   category: salle-cloud-native-dsoxlab-training
-  title: salle-cloud-native-dsoxlab-training
+  title: "From the Windows workstation to cloud native: classroom labs"
   description: |
-    To fill in: what this catalog teaches, and to whom.
+    The labs of the two-day classroom session, all in runtime shell: they run
+    on the trainee's workstation (Ubuntu under WSL2, Docker in WSL), with no
+    virtual machine. Kubernetes runs on kind clusters created by the labs.
 
 # Où remettre une preuve d'apprentissage, si ce catalogue a un portail. En
 # `https` : le lien porte les résultats d'un apprenant. dsoxlab n'envoie rien :
@@ -30,7 +32,13 @@ repo:
 #       distro: alma10
 
 sections:
-  - id: premiers-pas
-    title: First steps
-    description: To fill in.
-    labs: []
+  - id: kubernetes
+    title: Kubernetes on kind
+    description: A first cluster, a first deployment, contexts, reconciliation, a rollback, and the challenge.
+    labs:
+      - k8s-creer-un-cluster-kind
+      - k8s-premier-deploiement
+      - k8s-changer-de-contexte
+      - k8s-observer-la-reconciliation
+      - cka-deployment-rollout-rollback
+      - k8s-challenge-premier-deploiement

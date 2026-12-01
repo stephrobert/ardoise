@@ -1,0 +1,27 @@
+---
+# Joué par `dsoxlab run`, sur le poste de l'apprenant : vérifie kind, kubectl
+# et Docker, puis libère le poste des clusters des autres labs du catalogue
+# pour laisser la mémoire au cluster atelier. Le kubeconfig de l'apprenant
+# n'est pas réglé ici : c'est kind qui le réglera sur atelier.
+- name: Préparer le lab k8s-creer-un-cluster-kind
+  hosts: localhost
+  gather_facts: false
+  vars:
+    clusters_du_catalogue: [lab, boutique, architecture, atelier]
+  tasks:
+    - name: Vérifier kind, kubectl et Docker
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/outils.yml"
+
+    - name: Lister les clusters kind existants
+      ansible.builtin.command: kind get clusters
+      register: existants
+      changed_when: false
+
+    # Les clusters du catalogue, ET SEULEMENT EUX, plus atelier pour un départ
+    # rejouable. kind retire aussi leur contexte de ~/.kube/config.
+    - name: Supprimer les clusters kind du catalogue
+      ansible.builtin.command: kind delete cluster --name {{ item }}
+      loop: "{{ clusters_du_catalogue }}"
+      when: item in existants.stdout_lines
+      changed_when: true
+

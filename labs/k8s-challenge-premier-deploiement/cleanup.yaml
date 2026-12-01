@@ -1,0 +1,32 @@
+---
+# Joué par `dsoxlab clean` : retire les deux namespaces du challenge, puis rend
+# à l'apprenant ~/.kube/config et ~/.kube/boutique.yaml tels qu'ils étaient
+# avant le challenge. Le cluster kind reste.
+- name: Nettoyer le challenge k8s-challenge-premier-deploiement
+  hosts: localhost
+  gather_facts: false
+  vars:
+    kube: "{{ lookup('env', 'HOME') }}/.kube"
+  tasks:
+    - name: Supprimer les namespaces du challenge
+      ansible.builtin.shell:
+        cmd: |
+          kind get kubeconfig --name boutique > "{{ lab_state_dir }}/nettoyage.kubeconfig" || exit 0
+          kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" delete namespace vitrine catalogue --ignore-not-found --wait=false
+        executable: /bin/bash
+      changed_when: true
+      failed_when: false
+
+    - name: Rendre les kubeconfigs d'avant le challenge
+      ansible.builtin.shell:
+        cmd: |
+          set -eu
+          for nom in config boutique.yaml; do
+            if [ -e "{{ lab_state_dir }}/$nom.avant" ]; then
+              mv -f "{{ lab_state_dir }}/$nom.avant" "{{ kube }}/$nom"
+            elif [ -e "{{ lab_state_dir }}/$nom.absent" ]; then
+              rm -f "{{ kube }}/$nom" "{{ lab_state_dir }}/$nom.absent"
+            fi
+          done
+        executable: /bin/bash
+      changed_when: true

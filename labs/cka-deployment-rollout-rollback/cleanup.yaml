@@ -1,0 +1,15 @@
+---
+# Joué par `dsoxlab clean` : retire le namespace lab et tout ce qu'il contient.
+# Le cluster kind reste : il est partagé par les labs de la boutique.
+- name: Nettoyer le lab cka-deployment-rollout-rollback
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Supprimer le namespace de travail
+      ansible.builtin.shell:
+        cmd: |
+          kind get kubeconfig --name boutique > "{{ lab_state_dir }}/nettoyage.kubeconfig" || exit 0
+          kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" delete namespace lab --ignore-not-found --wait=false
+        executable: /bin/bash
+      changed_when: true
+      failed_when: false

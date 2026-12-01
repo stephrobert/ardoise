@@ -1,0 +1,50 @@
+---
+# Vérifie les trois outils qu'un lab Kubernetes de ce catalogue suppose sur le
+# poste : kind 0.32 ou plus récent, kubectl, et un Docker joignable sans sudo.
+# Inclus par kind-cluster.yml, et seul par le lab qui fait créer le cluster à
+# l'apprenant.
+
+- name: Lire la version de kind
+  ansible.builtin.command: kind version
+  register: kind_version_lue
+  changed_when: false
+  failed_when: false
+
+- name: Exiger kind 0.32 ou plus récent
+  ansible.builtin.assert:
+    that:
+      - kind_version_lue.rc == 0
+      - (kind_version_lue.stdout | regex_search('v[0-9]+\.[0-9]+\.[0-9]+') | default('v0.0.0', true))[1:] is version('0.32.0', '>=')
+    fail_msg: >-
+      kind est absent ou trop ancien ({{ kind_version_lue.stdout | default('introuvable', true) }}).
+      Installez kind 0.32 ou plus récent : https://kind.sigs.k8s.io/docs/user/quick-start/#installation
+    quiet: true
+
+- name: Vérifier que kubectl est installé
+  ansible.builtin.command: kubectl version --client
+  changed_when: false
+  register: kind_kubectl
+  failed_when: false
+
+- name: Exiger kubectl
+  ansible.builtin.assert:
+    that: kind_kubectl.rc == 0
+    fail_msg: >-
+      kubectl est introuvable. Installez-le :
+      https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+    quiet: true
+
+- name: Vérifier que Docker répond sans sudo
+  ansible.builtin.command: docker info --format '{{ "{{" }}.ServerVersion{{ "}}" }}'
+  changed_when: false
+  register: kind_docker
+  failed_when: false
+
+- name: Exiger un Docker joignable sans sudo
+  ansible.builtin.assert:
+    that: kind_docker.rc == 0
+    fail_msg: >-
+      Docker ne répond pas sans sudo ({{ kind_docker.stderr | default('') | trim }}).
+      Démarrez Docker, et ajoutez votre compte au groupe docker
+      (sudo usermod -aG docker $USER, puis ouvrez une nouvelle session).
+    quiet: true

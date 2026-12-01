@@ -66,6 +66,51 @@ def exiger_workdir(workdir: Path, lab_id: str) -> None:
         )
 
 
+def etat_du_lab() -> Path:
+    """Le répertoire d'état du lab, que `dsoxlab check` exporte en LAB_STATE_DIR.
+
+    La préparation y range ce que les tests doivent connaître sans le mettre
+    sous les yeux de l'apprenant : la mémoire de l'état initial, le kubeconfig
+    d'administration d'un cluster kind.
+    """
+    chemin = os.environ.get("LAB_STATE_DIR")
+    if not chemin:
+        pytest.skip("LAB_STATE_DIR absent : lancez ce test par `dsoxlab check`.")
+    return Path(chemin)
+
+
+def kubectl_admin(cluster: str) -> str:
+    """Un kubectl d'administration sur le cluster kind nommé, sans sudo.
+
+    Le kubeconfig est relu à chaque session de tests par `kind get
+    kubeconfig`, jamais pris dans ~/.kube/config : le fichier de l'apprenant
+    peut viser un autre cluster, ou être cassé exprès par le lab.
+    """
+    return f"kubectl --kubeconfig {kubeconfig_admin(cluster)}"
+
+
+def kubeconfig_admin(cluster: str) -> Path:
+    """Le chemin d'un kubeconfig d'administration du cluster kind nommé."""
+    import subprocess
+    import tempfile
+
+    res = subprocess.run(
+        ["kind", "get", "kubeconfig", "--name", cluster],
+        capture_output=True, text=True, check=False,
+    )
+    if res.returncode != 0:
+        pytest.fail(
+            message(
+                en=f"The kind cluster {cluster} does not answer: run `dsoxlab reset` on this lab.",
+                fr=f"Le cluster kind {cluster} ne répond pas : lancez `dsoxlab reset` sur ce lab.",
+            )
+        )
+    fd, chemin = tempfile.mkstemp(prefix=f"kind-{cluster}-", suffix=".kubeconfig")
+    with os.fdopen(fd, "w", encoding="utf-8") as fichier:
+        fichier.write(res.stdout)
+    return Path(chemin)
+
+
 def _lab_du_test(fichier_test: Path) -> dict[str, Any]:
     """Le `lab.yaml` du lab auquel appartient un fichier de test, ou vide."""
     import yaml
