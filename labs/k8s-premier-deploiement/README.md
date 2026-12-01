@@ -28,12 +28,13 @@ Start the lab:
 dsoxlab run k8s-premier-deploiement
 ```
 
-You are now connected to the `k8s-kind.lab` machine. The kind cluster
-`boutique` is running there, on Kubernetes `v1.37.0`, and your kubectl already
-targets it.
+`dsoxlab run` placed you in the lab directory, `challenge/work/`. The kind
+cluster `boutique` is running on your workstation, on Kubernetes `v1.37.0`, and
+your kubectl already targets it.
 
-The outputs shown in this course were recorded on this machine on 20 November
-2026.
+The outputs shown in this course were recorded on 20 November 2026 on a Debian
+13 machine. On your workstation, generated names, ages and IP addresses will
+differ.
 
 ## 📚 Exercise 1: create in a namespace that does not exist
 
@@ -300,7 +301,7 @@ rm ~/essai-reponse.html ~/essai-accueil.yaml
 namespace "essai-web" deleted
 ```
 
-Then leave the machine and reset the lab. `dsoxlab reset` replays the lab's
+Then leave the lab session and reset the lab. `dsoxlab reset` replays the lab's
 clean-up then its preparation: you get back exactly the starting state of the
 challenge. It asks you to confirm: answer `y`.
 

@@ -18,14 +18,14 @@ Lancez le lab :
 dsoxlab run k8s-creer-un-cluster-kind
 ```
 
-Vous êtes maintenant connecté à la machine `k8s-kind.lab`. Docker, kind et
-kubectl y sont installés. Le lab a installé kind pour vous : la leçon montre
-comment le faire en vérifiant son empreinte. Pour vous laisser assez de
-mémoire, le lab a supprimé les clusters des autres labs : aucun cluster ne
-tourne. Le répertoire `~/atelier/` du challenge est vide.
+`dsoxlab run` vous a placé dans le répertoire du lab, `challenge/work/`, qui
+est vide. Docker, kind et kubectl sont installés sur votre poste : le lab a
+vérifié leur présence. Pour vous laisser assez de mémoire, le lab a supprimé
+les clusters des autres labs : aucun cluster du catalogue ne tourne.
 
-Les sorties montrées dans ce cours ont été relevées sur cette machine (Debian
-13.7, 4 Go de mémoire, kind `v0.33.0`, Docker `29.9.3`) le 20 novembre 2026.
+Les sorties montrées dans ce cours ont été relevées le 20 novembre 2026 sur une
+machine Debian 13.7 (4 Go de mémoire, kind `v0.33.0`, Docker `29.9.3`). Sur
+votre poste, les durées, les noms générés et les âges seront différents.
 
 ## 📚 Exercice 1 : créer un cluster sans nom ni image
 
@@ -343,7 +343,7 @@ Deleted nodes: ["essai-control-plane"]
 No kind clusters found.
 ```
 
-Quittez ensuite la machine et remettez le lab à zéro. `dsoxlab reset` rejoue
+Quittez ensuite la session du lab et remettez le lab à zéro. `dsoxlab reset` rejoue
 le nettoyage puis la préparation du lab : vous retrouvez exactement l'état de
 départ du challenge. Il vous demande de confirmer : répondez `y`.
 

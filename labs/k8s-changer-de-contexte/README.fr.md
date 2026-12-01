@@ -25,12 +25,14 @@ Lancez le lab :
 dsoxlab run k8s-changer-de-contexte
 ```
 
-Vous êtes maintenant connecté à la machine `k8s-kind.lab`. Deux clusters y
-tournent. Votre kubeconfig connaît deux contextes : `kind-boutique`, utilisé
-en ce moment, et `recette`.
+`dsoxlab run` vous a placé dans le répertoire du lab, `challenge/work/`. Deux
+clusters kind tournent sur votre poste. Votre kubeconfig connaît deux
+contextes : `kind-boutique`, utilisé en ce moment, et `recette`. Le lab a mis
+votre `~/.kube/config` d'avant de côté : `dsoxlab clean` vous le rendra.
 
-Les sorties montrées dans ce cours ont été relevées sur cette machine (Debian
-13.7, kubectl et clusters en `v1.37.0`) le 20 novembre 2026.
+Les sorties montrées dans ce cours ont été relevées le 20 novembre 2026 sur une
+machine Debian 13.7, kubectl et clusters en `v1.37.0`. Sur votre poste, les
+adresses et les ports des clusters seront différents.
 
 ## 📚 Exercice 1 : interroger l'autre cluster sans changer de contexte
 
@@ -300,7 +302,7 @@ CURRENT   NAME            CLUSTER         AUTHINFO        NAMESPACE
           recette         recette         recette
 ```
 
-Quittez ensuite la machine et remettez le lab à zéro. `dsoxlab reset` rejoue
+Quittez ensuite la session du lab et remettez le lab à zéro. `dsoxlab reset` rejoue
 le nettoyage puis la préparation du lab : vous retrouvez exactement l'état de
 départ du challenge. Il vous demande de confirmer : répondez `y`.
 

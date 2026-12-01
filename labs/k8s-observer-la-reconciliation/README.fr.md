@@ -27,12 +27,13 @@ Lancez le lab :
 dsoxlab run k8s-observer-la-reconciliation
 ```
 
-Vous êtes maintenant connecté à la machine `k8s-kind.lab`. Le cluster kind
-`architecture` y tourne, avec un control plane et trois workers, et votre
-kubectl le vise déjà.
+`dsoxlab run` vous a placé dans le répertoire du lab, `challenge/work/`. Le
+cluster kind `architecture` tourne sur votre poste, avec un control plane et
+trois workers, et votre kubectl le vise déjà.
 
-Les sorties montrées dans ce cours ont été relevées sur cette machine le
-19 novembre 2026.
+Les sorties montrées dans ce cours ont été relevées le 19 novembre 2026 sur une
+machine Debian 13. Sur votre poste, les noms générés, les âges et les adresses
+IP seront différents.
 
 ## 📚 Exercice 1 : trouver les composants du control plane
 
@@ -277,7 +278,7 @@ kubectl delete namespace essai-boucle
 namespace "essai-boucle" deleted
 ```
 
-Quittez ensuite la machine et remettez le lab à zéro. `dsoxlab reset` rejoue
+Quittez ensuite la session du lab et remettez le lab à zéro. `dsoxlab reset` rejoue
 le nettoyage puis la préparation du lab : vous retrouvez exactement l'état de
 départ du challenge. Il vous demande de confirmer : répondez `y`.
 

@@ -7,7 +7,7 @@ Concepts) and the setup of the `kubectl` client.
 
 | | |
 |---|---|
-| Target | `k8s-kind.lab`, kind cluster `boutique` (Kubernetes 1.37) |
+| Target | your workstation, kind cluster `boutique` (Kubernetes 1.37) |
 | Duration | about 30 minutes |
 | Paired page | [Module knowledge check](https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/knowledge-check/) |
 
@@ -16,5 +16,6 @@ dsoxlab run   k8s-challenge-premier-deploiement
 dsoxlab check k8s-challenge-premier-deploiement
 ```
 
-It runs on a kind cluster, the tool the course teaches, not on the
-catalogue's kubeadm cluster.
+It runs on a kind cluster on your workstation. The lab sets up your
+`~/.kube/config` for the challenge, after setting it aside: `dsoxlab clean`
+gives it back. The `stock.yaml` file is in `challenge/work/`.

@@ -22,11 +22,12 @@ Lancez le lab :
 dsoxlab run cka-deployment-rollout-rollback
 ```
 
-Vous êtes maintenant connecté à `k8s-cp.lab`, le nœud qui pilote le cluster
-kubeadm (le control plane). Votre kubectl le vise déjà.
+`dsoxlab run` vous a placé dans le répertoire du lab, `challenge/work/`. Le
+cluster kind `boutique` tourne sur votre poste, et votre kubectl le vise déjà.
 
-Les sorties montrées dans ce cours ont été relevées sur cette machine le
-20 novembre 2026, avec Kubernetes v1.37.2.
+Les sorties montrées dans ce cours ont été relevées le 20 novembre 2026 sur un
+cluster kubeadm en Kubernetes v1.37.2. Sur votre poste, les noms générés, les
+âges et les adresses IP seront différents.
 
 ## 📚 Exercice 1 : livrer une première version
 
@@ -314,7 +315,7 @@ rm ~/essai-affiche.yaml
 namespace "essai-livraison" deleted
 ```
 
-Quittez ensuite la machine et remettez le lab à zéro. `dsoxlab reset` rejoue
+Quittez ensuite la session du lab et remettez le lab à zéro. `dsoxlab reset` rejoue
 le nettoyage puis la préparation du lab : vous retrouvez exactement l'état de
 départ du challenge. Il vous demande de confirmer : répondez `y`.
 
