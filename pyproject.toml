@@ -6,7 +6,7 @@
 [project]
 name = "ardoise"
 version = "0.1.0"
-description = "À remplir."
+description = "Labs Kubernetes sur kind, en runtime shell, pour des postes sous WSL2."
 requires-python = ">=3.11"
 dependencies = []
 
@@ -23,4 +23,7 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "S"]
 # S101 : `assert` est l'outil de travail d'un test, pas un défaut.
-per-file-ignores = { "labs/**/tests/*.py" = ["S101"], "tests/*.py" = ["S101"] }
+# E501 dans les tests des labs : ce sont des copies des tests du catalogue
+# kubernetes-dsoxlab-training, qui ne contrôle pas la longueur des lignes.
+# Les garder ligne pour ligne permet de les comparer à l'original.
+per-file-ignores = { "labs/**/tests/*.py" = ["S101", "E501"], "tests/*.py" = ["S101"] }

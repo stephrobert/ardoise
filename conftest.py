@@ -94,8 +94,10 @@ def kubeconfig_admin(cluster: str) -> Path:
     import subprocess
     import tempfile
 
-    res = subprocess.run(
-        ["kind", "get", "kubeconfig", "--name", cluster],
+    # Arguments fixés en liste, sans shell ; kind est cherché dans le PATH,
+    # là où l'apprenant l'a installé.
+    res = subprocess.run(  # noqa: S603
+        ["kind", "get", "kubeconfig", "--name", cluster],  # noqa: S607
         capture_output=True, text=True, check=False,
     )
     if res.returncode != 0:
@@ -144,7 +146,8 @@ def lab_host(fqdn: str) -> Any:
         raise RuntimeError(
             message(
                 en=f"{fqdn} is not in the inventory ({sorted(hotes)}). Run `dsoxlab provision`.",
-                fr=f"{fqdn} n'est pas dans l'inventaire ({sorted(hotes)}). Joue `dsoxlab provision`.",
+                fr=f"{fqdn} n'est pas dans l'inventaire ({sorted(hotes)}). "
+                "Lancez `dsoxlab provision`.",
             )
         )
     config = write_ssh_config(inventaire, depot)

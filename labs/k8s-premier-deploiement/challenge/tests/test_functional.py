@@ -23,8 +23,6 @@ import json
 import time
 from functools import cache
 
-import pytest
-
 from conftest import kubectl_admin, message, workdir_lab
 
 NS = "demo-app"

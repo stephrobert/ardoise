@@ -24,4 +24,3 @@
       loop: "{{ clusters_du_catalogue }}"
       when: item in existants.stdout_lines
       changed_when: true
-
