@@ -23,9 +23,10 @@ est vide. Docker, kind et kubectl sont installés sur votre poste : le lab a
 vérifié leur présence. Pour vous laisser assez de mémoire, le lab a supprimé
 les clusters des autres labs : aucun cluster du catalogue ne tourne.
 
-Les sorties montrées dans ce cours ont été relevées le 20 novembre 2026 sur une
-machine Debian 13.7 (4 Go de mémoire, kind `v0.33.0`, Docker `29.9.3`). Sur
-votre poste, les durées, les noms générés et les âges seront différents.
+Les sorties montrées dans ce cours ont été relevées le 2 décembre 2026 sur un
+poste Ubuntu 24.04, comme sous WSL2 : kind `v0.33.0`, Docker `29.10.1`, kubectl
+`v1.37.3`, clusters en `v1.37.0`, dsoxlab `0.11.6`. Sur votre poste, les durées,
+les noms générés et les âges seront différents.
 
 ## 📚 Exercice 1 : créer un cluster sans nom ni image
 
@@ -108,7 +109,7 @@ kubectl get configmap temoin -o jsonpath='{.metadata.uid}{"\n"}'
 
 ```text
 configmap/temoin created
-30183449-6477-45af-abeb-ff7b1b4a3a42
+fb08a47f-facb-44d1-af94-27b703ea6791
 ```
 
 Arrêtez le nœud d'`essai`, puis relancez-le :
@@ -120,8 +121,8 @@ kubectl wait --for=condition=Ready nodes --all --timeout=120s
 ```
 
 ```text
-8e98c8e38245
-8e98c8e38245
+3bf63da55a87
+3bf63da55a87
 Error from server (Forbidden): nodes is forbidden: User "kubernetes-admin" cannot list resource "nodes" in API group "" at the cluster scope
 ```
 
@@ -135,7 +136,7 @@ kubectl get configmap temoin -o jsonpath='{.metadata.uid} {.data.couleur}{"\n"}'
 ```
 
 ```text
-30183449-6477-45af-abeb-ff7b1b4a3a42 vert
+fb08a47f-facb-44d1-af94-27b703ea6791 vert
 ```
 
 Même UID, même valeur : c'est le même objet, il n'a pas été recréé. Les
@@ -245,12 +246,12 @@ kubectl get nodes
 ```text
 duo-worker
 NAME                STATUS     ROLES           AGE   VERSION
-duo-control-plane   Ready      control-plane   87s   v1.37.0
-duo-worker          NotReady   <none>          77s   v1.37.0
+duo-control-plane   Ready      control-plane   92s   v1.37.0
+duo-worker          NotReady   <none>          83s   v1.37.0
 ```
 
 Le nœud n'est pas `NotReady` tout de suite : sur cette machine, il l'est devenu
-au bout de 55 secondes environ. Lisez pourquoi :
+au bout d'une minute environ. Lisez pourquoi :
 
 ```bash
 kubectl describe node duo-worker | grep -A6 "^Conditions"
@@ -260,15 +261,15 @@ kubectl describe node duo-worker | grep -A6 "^Conditions"
 Conditions:
   Type             Status    LastHeartbeatTime                 LastTransitionTime                Reason              Message
   ----             ------    -----------------                 ------------------                ------              -------
-  MemoryPressure   Unknown   Fri, 20 Nov 2026 06:53:13 +0000   Fri, 20 Nov 2026 06:54:13 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
-  DiskPressure     Unknown   Fri, 20 Nov 2026 06:53:13 +0000   Fri, 20 Nov 2026 06:54:13 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
-  PIDPressure      Unknown   Fri, 20 Nov 2026 06:53:13 +0000   Fri, 20 Nov 2026 06:54:13 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
-  Ready            Unknown   Fri, 20 Nov 2026 06:53:13 +0000   Fri, 20 Nov 2026 06:54:13 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  MemoryPressure   Unknown   Wed, 02 Dec 2026 13:58:03 +0000   Wed, 02 Dec 2026 13:59:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  DiskPressure     Unknown   Wed, 02 Dec 2026 13:58:03 +0000   Wed, 02 Dec 2026 13:59:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  PIDPressure      Unknown   Wed, 02 Dec 2026 13:58:03 +0000   Wed, 02 Dec 2026 13:59:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  Ready            Unknown   Wed, 02 Dec 2026 13:58:03 +0000   Wed, 02 Dec 2026 13:59:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
 ```
 
 Le **kubelet** est le programme qui tourne sur chaque nœud et donne de ses
 nouvelles au control plane. Son dernier message (`LastHeartbeatTime`) date de
-06:53:13. Une minute plus tard (`LastTransitionTime`), sans nouvelles, le
+13:58:03. Une minute plus tard (`LastTransitionTime`), sans nouvelles, le
 control plane a passé toutes les conditions à `Unknown`. Il ne sait pas ce
 qu'est devenu le nœud : il sait seulement qu'il ne répond plus. Relancez le
 worker :
@@ -320,7 +321,7 @@ CURRENT   NAME         CLUSTER      AUTHINFO     NAMESPACE
           kind-essai   kind-essai   kind-essai
 Switched to context "kind-essai".
 NAME     DATA   AGE
-temoin   1      114s
+temoin   1      2m5s
 ```
 
 Aucune étoile dans la colonne `CURRENT` : aucun contexte n'était actif. Après

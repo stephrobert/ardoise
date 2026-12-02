@@ -31,9 +31,10 @@ dsoxlab run k8s-observer-la-reconciliation
 cluster kind `architecture` tourne sur votre poste, avec un control plane et
 trois workers, et votre kubectl le vise déjà.
 
-Les sorties montrées dans ce cours ont été relevées le 19 novembre 2026 sur une
-machine Debian 13. Sur votre poste, les noms générés, les âges et les adresses
-IP seront différents.
+Les sorties montrées dans ce cours ont été relevées le 2 décembre 2026 sur un
+poste Ubuntu 24.04, comme sous WSL2 : kind `v0.33.0`, Docker `29.10.1`, kubectl
+`v1.37.3`, clusters en `v1.37.0`, dsoxlab `0.11.6`. Sur votre poste, les noms
+générés, les âges et les adresses IP seront différents.
 
 ## 📚 Exercice 1 : trouver les composants du control plane
 
@@ -46,10 +47,10 @@ kubectl get pods -n kube-system -l tier=control-plane
 
 ```text
 NAME                                                 READY   STATUS    RESTARTS   AGE
-etcd-architecture-control-plane                      1/1     Running   0          5m53s
-kube-apiserver-architecture-control-plane            1/1     Running   0          5m53s
-kube-controller-manager-architecture-control-plane   1/1     Running   0          5m53s
-kube-scheduler-architecture-control-plane            1/1     Running   0          5m53s
+etcd-architecture-control-plane                      1/1     Running   0          67s
+kube-apiserver-architecture-control-plane            1/1     Running   0          66s
+kube-controller-manager-architecture-control-plane   1/1     Running   0          66s
+kube-scheduler-architecture-control-plane            1/1     Running   0          66s
 ```
 
 Les quatre composants tournent. Ce sont des Pods particuliers : le kubelet du
@@ -161,12 +162,12 @@ kubectl get pods -n essai-boucle
 deployment.apps/boucle created
 deployment.apps/boucle condition met
 deployment.apps/boucle scaled
-NAME                      READY   STATUS              RESTARTS   AGE
-boucle-5f64888d87-4dss7   1/1     Running             0          1s
-boucle-5f64888d87-8hnwr   0/1     ContainerCreating   0          0s
-boucle-5f64888d87-h2sz9   1/1     Running             0          1s
-boucle-5f64888d87-kqvs7   1/1     Running             0          1s
-boucle-5f64888d87-r8x4t   0/1     Pending             0          0s
+NAME                      READY   STATUS    RESTARTS   AGE
+boucle-5f64888d87-48nx5   1/1     Running   0          1s
+boucle-5f64888d87-gpj78   0/1     Pending   0          0s
+boucle-5f64888d87-nbx58   0/1     Pending   0          0s
+boucle-5f64888d87-wvmct   1/1     Running   0          1s
+boucle-5f64888d87-z47b8   1/1     Running   0          1s
 ```
 
 Vous avez changé un seul nombre, et deux Pods sont apparus (âge `0s`). Revenez
@@ -184,13 +185,13 @@ deployment.apps/boucle scaled
 Events:
   Type    Reason            Age   From                   Message
   ----    ------            ----  ----                   -------
-  Normal  SuccessfulCreate  6s    replicaset-controller  Created pod: boucle-5f64888d87-kqvs7
-  Normal  SuccessfulCreate  6s    replicaset-controller  Created pod: boucle-5f64888d87-4dss7
-  Normal  SuccessfulCreate  6s    replicaset-controller  Created pod: boucle-5f64888d87-h2sz9
-  Normal  SuccessfulCreate  5s    replicaset-controller  Created pod: boucle-5f64888d87-8hnwr
-  Normal  SuccessfulCreate  5s    replicaset-controller  Created pod: boucle-5f64888d87-r8x4t
-  Normal  SuccessfulDelete  5s    replicaset-controller  Deleted pod: boucle-5f64888d87-r8x4t
-  Normal  SuccessfulDelete  5s    replicaset-controller  Deleted pod: boucle-5f64888d87-8hnwr
+  Normal  SuccessfulCreate  6s    replicaset-controller  Created pod: boucle-5f64888d87-z47b8
+  Normal  SuccessfulCreate  6s    replicaset-controller  Created pod: boucle-5f64888d87-wvmct
+  Normal  SuccessfulCreate  6s    replicaset-controller  Created pod: boucle-5f64888d87-48nx5
+  Normal  SuccessfulCreate  5s    replicaset-controller  Created pod: boucle-5f64888d87-gpj78
+  Normal  SuccessfulCreate  5s    replicaset-controller  Created pod: boucle-5f64888d87-nbx58
+  Normal  SuccessfulDelete  5s    replicaset-controller  Deleted pod: boucle-5f64888d87-nbx58
+  Normal  SuccessfulDelete  5s    replicaset-controller  Deleted pod: boucle-5f64888d87-gpj78
 ```
 
 Lisez dans l'ordre. Les trois premiers `SuccessfulCreate` : la création du
@@ -213,15 +214,15 @@ kubectl get rs,pods -n essai-boucle
 ```text
 replicaset.apps "boucle-5f64888d87" deleted from essai-boucle namespace
 NAME                                DESIRED   CURRENT   READY   AGE
-replicaset.apps/boucle-5f64888d87   3         3         0       0s
+replicaset.apps/boucle-5f64888d87   3         0         0       0s
 
-NAME                          READY   STATUS              RESTARTS   AGE
-pod/boucle-5f64888d87-4dss7   1/1     Terminating         0          6s
-pod/boucle-5f64888d87-4thmb   0/1     ContainerCreating   0          0s
-pod/boucle-5f64888d87-h2sz9   1/1     Terminating         0          6s
-pod/boucle-5f64888d87-kqvs7   1/1     Terminating         0          6s
-pod/boucle-5f64888d87-srzb7   0/1     Pending             0          0s
-pod/boucle-5f64888d87-w47sh   0/1     Pending             0          0s
+NAME                          READY   STATUS        RESTARTS   AGE
+pod/boucle-5f64888d87-48nx5   1/1     Terminating   0          6s
+pod/boucle-5f64888d87-54hrx   0/1     Pending       0          0s
+pod/boucle-5f64888d87-7jpjs   0/1     Pending       0          0s
+pod/boucle-5f64888d87-vj57l   0/1     Pending       0          0s
+pod/boucle-5f64888d87-wvmct   1/1     Terminating   0          6s
+pod/boucle-5f64888d87-z47b8   1/1     Terminating   0          6s
 ```
 
 Deux choses se passent en même temps. Les trois anciens Pods sont en
@@ -242,9 +243,9 @@ NAME                                DESIRED   CURRENT   READY   AGE
 replicaset.apps/boucle-5f64888d87   3         3         3       15s
 
 NAME                          READY   STATUS    RESTARTS   AGE
-pod/boucle-5f64888d87-4thmb   1/1     Running   0          15s
-pod/boucle-5f64888d87-srzb7   1/1     Running   0          15s
-pod/boucle-5f64888d87-w47sh   1/1     Running   0          15s
+pod/boucle-5f64888d87-54hrx   1/1     Running   0          15s
+pod/boucle-5f64888d87-7jpjs   1/1     Running   0          15s
+pod/boucle-5f64888d87-vj57l   1/1     Running   0          15s
 ```
 
 Qui a recréé le ReplicaSet ? Les événements du Deployment le disent :

@@ -26,9 +26,10 @@ dsoxlab run cka-deployment-rollout-rollback
 cluster `boutique` is running on your workstation, and your kubectl already
 targets it.
 
-The outputs shown in this course were recorded on 20 November 2026 on a kubeadm
-cluster running Kubernetes v1.37.2. On your workstation, generated names, ages
-and IP addresses will differ.
+The outputs shown in this course were recorded on 2 December 2026 on an Ubuntu
+24.04 workstation, as under WSL2: kind `v0.33.0`, Docker `29.10.1`, kubectl
+`v1.37.3`, clusters on `v1.37.0`, dsoxlab `0.11.6`. On your workstation,
+generated names, ages and IP addresses will differ.
 
 ## 📚 Exercise 1: ship a first version
 
@@ -94,6 +95,7 @@ kubectl rollout status deployment/affiche -n essai-livraison --timeout=45s
 
 ```text
 deployment.apps/affiche configured
+Waiting for deployment "affiche" rollout to finish: 0 out of 3 new replicas have been updated...
 Waiting for deployment "affiche" rollout to finish: 1 out of 3 new replicas have been updated...
 error: deployment "affiche" exceeded its progress deadline
 ```
@@ -106,10 +108,10 @@ kubectl get pods -n essai-livraison
 
 ```text
 NAME                       READY   STATUS    RESTARTS   AGE
-affiche-576cfff896-wszxz   0/1     Running   0          31s
-affiche-5b56f6c8d-9rnfc    1/1     Running   0          33s
-affiche-5b56f6c8d-qjzp6    1/1     Running   0          33s
-affiche-5b56f6c8d-vt674    1/1     Running   0          33s
+affiche-576cfff896-bjpmb   0/1     Running   0          31s
+affiche-5b56f6c8d-fgkzm    1/1     Running   0          33s
+affiche-5b56f6c8d-nfwnd    1/1     Running   0          33s
+affiche-5b56f6c8d-nv42n    1/1     Running   0          33s
 ```
 
 The new Pod runs (`Running`) without any restart, but it is not ready
@@ -141,7 +143,7 @@ kubectl describe pod $POD -n essai-livraison | grep -E 'Readiness|Unhealthy'
 
 ```text
     Readiness:      http-get http://:8080/ delay=0s timeout=1s period=2s successThreshold=1 failureThreshold=3
-  Warning  Unhealthy  2s (x16 over 31s)  kubelet            spec.containers{nginx}: Readiness probe failed: Get "http://10.244.38.81:8080/": dial tcp 10.244.38.81:8080: connect: connection refused
+  Warning  Unhealthy  1s (x17 over 31s)  kubelet            spec.containers{nginx}: Readiness probe failed: Get "http://10.244.0.36:8080/": dial tcp 10.244.0.36:8080: connect: connection refused
 ```
 
 The probe targets port 8080, and nothing answers there.
@@ -170,6 +172,7 @@ kubectl rollout status deployment/affiche -n essai-livraison --timeout=120s
 ```text
 Warning: resource deployments/affiche was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
 deployment.apps/affiche rolled back
+Waiting for deployment spec update to be observed...
 Waiting for deployment "affiche" rollout to finish: 1 old replicas are pending termination...
 deployment "affiche" successfully rolled out
 ```
@@ -200,13 +203,13 @@ kubectl get pods -n essai-livraison -o jsonpath='{range .items[*]}{.metadata.nam
 ```
 
 ```text
-affiche-576cfff896-wszxz  nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
-affiche-5b56f6c8d-9rnfc  nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
-affiche-5b56f6c8d-qjzp6  nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
-affiche-5b56f6c8d-vt674  nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
+affiche-576cfff896-bjpmb  nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
+affiche-5b56f6c8d-fgkzm  nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
+affiche-5b56f6c8d-nfwnd  nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
+affiche-5b56f6c8d-nv42n  nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
 ```
 
-Both revisions had the same image: only the probe differed. The `wszxz` Pod
+Both revisions had the same image: only the probe differed. The `bjpmb` Pod
 of the faulty revision is still listed: it is shutting down.
 
 ## 📚 Exercise 4: ship the next image and write its cause
@@ -244,20 +247,21 @@ Adding `--overwrite` works in both cases.
 
 Your `~/essai-affiche.yaml` file still holds the probe on port 8080: the
 rollback changed the cluster, not the file. Apply it again, as a colleague
-picking up their work would, then look at the Pods about thirty seconds later:
+picking up their work would, then look at the Pods thirty seconds later:
 
 ```bash
 kubectl apply -f ~/essai-affiche.yaml
+sleep 30
 kubectl get pods -n essai-livraison
 ```
 
 ```text
 deployment.apps/affiche configured
 NAME                       READY   STATUS    RESTARTS   AGE
-affiche-576cfff896-6tc58   0/1     Running   0          35s
-affiche-5fd8fdd64b-4d94t   1/1     Running   0          39s
-affiche-5fd8fdd64b-csgw6   1/1     Running   0          37s
-affiche-5fd8fdd64b-lwnss   1/1     Running   0          41s
+affiche-576cfff896-gcngf   0/1     Running   0          30s
+affiche-5fd8fdd64b-h7jkg   1/1     Running   0          34s
+affiche-5fd8fdd64b-rsff7   1/1     Running   0          32s
+affiche-5fd8fdd64b-zq5px   1/1     Running   0          33s
 ```
 
 The failure is back. The `affiche-576cfff896` ReplicaSet even comes back into

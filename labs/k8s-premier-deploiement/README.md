@@ -32,9 +32,10 @@ dsoxlab run k8s-premier-deploiement
 cluster `boutique` is running on your workstation, on Kubernetes `v1.37.0`, and
 your kubectl already targets it.
 
-The outputs shown in this course were recorded on 20 November 2026 on a Debian
-13 machine. On your workstation, generated names, ages and IP addresses will
-differ.
+The outputs shown in this course were recorded on 2 December 2026 on an Ubuntu
+24.04 workstation, as under WSL2: kind `v0.33.0`, Docker `29.10.1`, kubectl
+`v1.37.3`, clusters on `v1.37.0`, dsoxlab `0.11.6`. On your workstation,
+generated names, ages and IP addresses will differ.
 
 ## 📚 Exercise 1: create in a namespace that does not exist
 
@@ -97,8 +98,8 @@ kubectl get endpointslice -n essai-web -l kubernetes.io/service-name=accueil
 
 ```text
 service/accueil exposed
-NAME            ADDRESSTYPE   PORTS   ENDPOINTS    AGE
-accueil-zbtbn   IPv4          8080    10.244.0.5   0s
+NAME            ADDRESSTYPE   PORTS   ENDPOINTS     AGE
+accueil-kllcq   IPv4          8080    10.244.0.46   0s
 ```
 
 The Service found the Pod: its address is in `ENDPOINTS`. So the lesson's
@@ -106,13 +107,19 @@ The Service found the Pod: its address is in `ENDPOINTS`. So the lesson's
 application:
 
 ```bash
+sleep 2
 kubectl exec outil -n essai-web -- wget -qO- -T 3 http://accueil:8080
 ```
 
 ```text
-wget: can't connect to remote host (10.96.187.78): Connection refused
+wget: can't connect to remote host (10.96.113.193): Connection refused
 command terminated with exit code 1
 ```
+
+`sleep 2` gives kube-proxy, the component that forwards the Service's requests
+to the Pods, time to install its rules. Without this pause, the request
+sometimes leaves before them and gets lost: `wget` waits its 3 seconds and
+answers `download timed out`.
 
 `Connection refused`: the request does reach the Pod, but nothing listens on
 the targeted port there. Read the two ports of the Service:
@@ -124,17 +131,18 @@ kubectl describe service accueil -n essai-web | grep -E "^(Port|TargetPort|Endpo
 ```text
 Port:                     <unset>  8080/TCP
 TargetPort:               8080/TCP
-Endpoints:                10.244.0.5:8080
+Endpoints:                10.244.0.46:8080
 ```
 
 Without `--target-port`, kubectl reuses the value of `--port`. The Service
 therefore sends to port `8080` of the Pod, while nginx listens on `80`.
-Recreate it with the right port, then save the page to a file, on the lab
-machine:
+Recreate it with the right port, then save the page to a file, on your
+workstation:
 
 ```bash
 kubectl delete service accueil -n essai-web
 kubectl expose deployment accueil --port=8080 --target-port=80 -n essai-web
+sleep 2
 kubectl exec outil -n essai-web -- wget -qO- -T 3 http://accueil:8080 > ~/essai-reponse.html
 head -4 ~/essai-reponse.html
 ```
@@ -165,17 +173,20 @@ kubectl exec outil -n essai-web -- wget -qO- -T 3 http://accueil:8080
 
 ```text
 deployment.apps/accueil scaled
-pod/accueil-654cbccb8f-w726j condition met
+pod/accueil-654cbccb8f-n7ghb condition met
 NAME            ADDRESSTYPE   PORTS     ENDPOINTS   AGE
-accueil-8657t   IPv4          <unset>   <unset>     4s
+accueil-mj4bd   IPv4          <unset>   <unset>     3s
 wget: download timed out
 command terminated with exit code 1
 ```
 
 The Service still exists, with its address, but it has no endpoint any more.
-Compare with exercise 2: a wrong port gives `Connection refused`, no Pod gives
-`download timed out`, after the 3 seconds set by `-T 3`. The `wget` message
-tells you where to look.
+`wget` still answers `Connection refused`, as in exercise 2: with no Pod, it is
+kube-proxy that rejects the connection. The message alone does not tell a
+wrong port from an empty Service. The EndpointSlice does: an address under
+`ENDPOINTS` for the wrong port, `<unset>` here. On a cluster whose network
+ignores these connections instead of rejecting them, the same test gives
+`download timed out`, after the 3 seconds set by `-T 3`.
 
 ## 📚 Exercise 4: see which Pod each request goes to
 
@@ -184,6 +195,7 @@ Go back to two Pods, then send six requests to the Service:
 ```bash
 kubectl scale deployment accueil --replicas=2 -n essai-web
 kubectl wait --for=condition=Available deployment/accueil -n essai-web --timeout=120s
+sleep 2
 for i in 1 2 3 4 5 6; do kubectl exec outil -n essai-web -- wget -qO /dev/null "http://accueil:8080"; done
 ```
 
@@ -191,6 +203,8 @@ for i in 1 2 3 4 5 6; do kubectl exec outil -n essai-web -- wget -qO /dev/null "
 deployment.apps/accueil scaled
 deployment.apps/accueil condition met
 ```
+
+Here again, `sleep 2` gives kube-proxy time to add both Pods to its rules.
 
 `kubectl logs deployment/accueil` only reads the log of one Pod. With
 `-l app=accueil`, kubectl reads every Pod that carries this label, and
@@ -201,18 +215,20 @@ kubectl logs -l app=accueil -n essai-web --prefix | grep GET
 ```
 
 ```text
-[pod/accueil-654cbccb8f-sdswl/nginx] 10.244.0.6 - - [20/Nov/2026:07:07:41 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
-[pod/accueil-654cbccb8f-sdswl/nginx] 10.244.0.6 - - [20/Nov/2026:07:07:42 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
-[pod/accueil-654cbccb8f-sdswl/nginx] 10.244.0.6 - - [20/Nov/2026:07:07:42 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
-[pod/accueil-654cbccb8f-vvhdx/nginx] 10.244.0.6 - - [20/Nov/2026:07:07:41 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
-[pod/accueil-654cbccb8f-vvhdx/nginx] 10.244.0.6 - - [20/Nov/2026:07:07:42 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
-[pod/accueil-654cbccb8f-vvhdx/nginx] 10.244.0.6 - - [20/Nov/2026:07:07:42 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
+[pod/accueil-654cbccb8f-bjffp/nginx] 10.244.0.47 - - [02/Dec/2026:14:24:21 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
+[pod/accueil-654cbccb8f-bjffp/nginx] 10.244.0.47 - - [02/Dec/2026:14:24:22 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
+[pod/accueil-654cbccb8f-bjffp/nginx] 10.244.0.47 - - [02/Dec/2026:14:24:22 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
+[pod/accueil-654cbccb8f-tggm4/nginx] 10.244.0.47 - - [02/Dec/2026:14:24:21 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
+[pod/accueil-654cbccb8f-tggm4/nginx] 10.244.0.47 - - [02/Dec/2026:14:24:21 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
+[pod/accueil-654cbccb8f-tggm4/nginx] 10.244.0.47 - - [02/Dec/2026:14:24:21 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
 ```
 
 Here, three requests per Pod. The Service picks a Pod at random for each
-connection: on your side, the split may be four and two. Every request comes
-from `10.244.0.6`, the address of the `outil` Pod. These are only the requests
-of this exercise: the Pods were recreated in exercise 3, with an empty log.
+connection: on your side, the split may be four and two. About once in thirty
+times, all six requests even go to the same Pod: run the loop again. Every
+request comes from `10.244.0.47`, the address of the `outil` Pod. These are only
+the requests of this exercise: the Pods were recreated in exercise 3, with an
+empty log.
 
 ## 📚 Exercise 5: move to a file, and read before applying
 
@@ -279,7 +295,7 @@ kubectl get deployment accueil -n essai-web
 ```text
 kubectl diff exit code: 0
 NAME      READY   UP-TO-DATE   AVAILABLE   AGE
-accueil   2/3     3            2           25s
+accueil   2/3     3            2           13s
 ```
 
 No difference any more, and the exit code is `0`: the cluster matches the

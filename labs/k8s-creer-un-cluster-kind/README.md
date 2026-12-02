@@ -23,9 +23,10 @@ empty. Docker, kind and kubectl are installed on your workstation: the lab
 checked they are there. To leave you enough memory, the lab deleted the
 clusters of the other labs: no cluster of the catalogue is running.
 
-The outputs shown in this course were recorded on 20 November 2026 on a Debian
-13.7 machine (4 GB of memory, kind `v0.33.0`, Docker `29.9.3`). On your
-workstation, durations, generated names and ages will differ.
+The outputs shown in this course were recorded on 2 December 2026 on an Ubuntu
+24.04 workstation, as under WSL2: kind `v0.33.0`, Docker `29.10.1`, kubectl
+`v1.37.3`, clusters on `v1.37.0`, dsoxlab `0.11.6`. On your workstation,
+durations, generated names and ages will differ.
 
 ## 📚 Exercise 1: create a cluster without a name or an image
 
@@ -108,7 +109,7 @@ kubectl get configmap temoin -o jsonpath='{.metadata.uid}{"\n"}'
 
 ```text
 configmap/temoin created
-30183449-6477-45af-abeb-ff7b1b4a3a42
+fb08a47f-facb-44d1-af94-27b703ea6791
 ```
 
 Stop the `essai` node, then start it again:
@@ -120,8 +121,8 @@ kubectl wait --for=condition=Ready nodes --all --timeout=120s
 ```
 
 ```text
-8e98c8e38245
-8e98c8e38245
+3bf63da55a87
+3bf63da55a87
 Error from server (Forbidden): nodes is forbidden: User "kubernetes-admin" cannot list resource "nodes" in API group "" at the cluster scope
 ```
 
@@ -135,7 +136,7 @@ kubectl get configmap temoin -o jsonpath='{.metadata.uid} {.data.couleur}{"\n"}'
 ```
 
 ```text
-30183449-6477-45af-abeb-ff7b1b4a3a42 vert
+fb08a47f-facb-44d1-af94-27b703ea6791 vert
 ```
 
 Same UID, same value: it is the same object, it was not recreated. The data of
@@ -244,12 +245,12 @@ kubectl get nodes
 ```text
 duo-worker
 NAME                STATUS     ROLES           AGE   VERSION
-duo-control-plane   Ready      control-plane   87s   v1.37.0
-duo-worker          NotReady   <none>          77s   v1.37.0
+duo-control-plane   Ready      control-plane   92s   v1.37.0
+duo-worker          NotReady   <none>          83s   v1.37.0
 ```
 
 The node is not `NotReady` right away: on this machine, it became so after
-about 55 seconds. Read why:
+about a minute. Read why:
 
 ```bash
 kubectl describe node duo-worker | grep -A6 "^Conditions"
@@ -259,14 +260,14 @@ kubectl describe node duo-worker | grep -A6 "^Conditions"
 Conditions:
   Type             Status    LastHeartbeatTime                 LastTransitionTime                Reason              Message
   ----             ------    -----------------                 ------------------                ------              -------
-  MemoryPressure   Unknown   Fri, 20 Nov 2026 06:53:13 +0000   Fri, 20 Nov 2026 06:54:13 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
-  DiskPressure     Unknown   Fri, 20 Nov 2026 06:53:13 +0000   Fri, 20 Nov 2026 06:54:13 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
-  PIDPressure      Unknown   Fri, 20 Nov 2026 06:53:13 +0000   Fri, 20 Nov 2026 06:54:13 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
-  Ready            Unknown   Fri, 20 Nov 2026 06:53:13 +0000   Fri, 20 Nov 2026 06:54:13 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  MemoryPressure   Unknown   Wed, 02 Dec 2026 13:58:03 +0000   Wed, 02 Dec 2026 13:59:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  DiskPressure     Unknown   Wed, 02 Dec 2026 13:58:03 +0000   Wed, 02 Dec 2026 13:59:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  PIDPressure      Unknown   Wed, 02 Dec 2026 13:58:03 +0000   Wed, 02 Dec 2026 13:59:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
+  Ready            Unknown   Wed, 02 Dec 2026 13:58:03 +0000   Wed, 02 Dec 2026 13:59:00 +0000   NodeStatusUnknown   Kubelet stopped posting node status.
 ```
 
 The **kubelet** is the program that runs on each node and reports to the
-control plane. Its last message (`LastHeartbeatTime`) dates from 06:53:13. One
+control plane. Its last message (`LastHeartbeatTime`) dates from 13:58:03. One
 minute later (`LastTransitionTime`), with no news, the control plane set every
 condition to `Unknown`. It does not know what happened to the node: it only
 knows the node no longer answers. Start the worker again:
@@ -319,7 +320,7 @@ CURRENT   NAME         CLUSTER      AUTHINFO     NAMESPACE
           kind-essai   kind-essai   kind-essai
 Switched to context "kind-essai".
 NAME     DATA   AGE
-temoin   1      114s
+temoin   1      2m5s
 ```
 
 No star in the `CURRENT` column: no context was active. After `use-context`,

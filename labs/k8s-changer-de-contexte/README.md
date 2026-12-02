@@ -29,8 +29,9 @@ clusters are running on your workstation. Your kubeconfig knows two contexts:
 `kind-boutique`, in use right now, and `recette`. The lab set your previous
 `~/.kube/config` aside: `dsoxlab clean` gives it back.
 
-The outputs shown in this course were recorded on 20 November 2026 on a Debian
-13.7 machine, kubectl and clusters on `v1.37.0`. On your workstation, the
+The outputs shown in this course were recorded on 2 December 2026 on an Ubuntu
+24.04 workstation, as under WSL2: kind `v0.33.0`, Docker `29.10.1`, kubectl
+`v1.37.3`, clusters on `v1.37.0`, dsoxlab `0.11.6`. On your workstation, the
 addresses and ports of the clusters will differ.
 
 ## 📚 Exercise 1: query the other cluster without switching context
@@ -48,7 +49,7 @@ kubectl config current-context
 ```text
 kind-boutique
 NAME                STATUS   ROLES           AGE   VERSION
-lab-control-plane   Ready    control-plane   63s   v1.37.0
+lab-control-plane   Ready    control-plane   18m   v1.37.0
 kind-boutique
 ```
 
@@ -72,9 +73,9 @@ kubectl config view --minify -o jsonpath='{..namespace}'; echo
 ```text
 Context "kind-boutique" modified.
 NAME                                      READY   STATUS    RESTARTS   AGE
-local-path-provisioner-75f7fc7dc5-h65dp   1/1     Running   0          15s
-pod/coredns-559f6c778d-jwhr5
-pod/coredns-559f6c778d-sz6ll
+local-path-provisioner-75f7fc7dc5-764pt   1/1     Running   0          20m
+pod/coredns-559f6c778d-jtmcg
+pod/coredns-559f6c778d-nq868
 pod/etcd-boutique-control-plane
 local-path-storage
 ```
@@ -165,7 +166,7 @@ kubectl config delete-context casse
 ```
 
 ```text
-deleted context casse from /home/ansible/.kube/config
+deleted context casse from /home/stagiaire/.kube/config
 ```
 
 ## 📚 Exercise 5: switch context in a single terminal
@@ -232,21 +233,23 @@ ls -ld ~ ~/.kube ~/.kube/config
 ```
 
 ```text
-drwx------ 15 ansible ansible  4096 Nov 20 07:02 /home/ansible
-drwx------  3 ansible ansible  4096 Nov 20 07:02 /home/ansible/.kube
--rw-r--r--  1 ansible ansible 11119 Nov 20 07:02 /home/ansible/.kube/config
+drwxr-x--- 10 stagiaire stagiaire  4096 Dec  2 14:19 /home/stagiaire
+drwx------  3 stagiaire stagiaire  4096 Dec  2 14:19 /home/stagiaire/.kube
+-rw-r--r--  1 stagiaire stagiaire 11123 Dec  2 14:19 /home/stagiaire/.kube/config
 ```
 
-The file is `-rw-r--r--`: its permissions let any account read it. But both
-directories are `drwx------`, and another account cannot go through them.
-Check it with the `nobody` account, which has no particular right:
+The file is `-rw-r--r--`: its permissions let any account read it. But
+`~/.kube` is `drwx------` and your home directory `drwxr-x---`: an account that
+is neither you nor a member of your group cannot go through them. Check it with
+the `nobody` account, which has no particular right. `sudo` asks for your
+password:
 
 ```bash
 sudo -u nobody head -1 ~/.kube/config
 ```
 
 ```text
-head: cannot open '/home/ansible/.kube/config' for reading: Permission denied
+head: cannot open '/home/stagiaire/.kube/config' for reading: Permission denied
 ```
 
 Today, the directories protect the file. That protection disappears as soon as
@@ -261,7 +264,7 @@ sudo -u nobody grep -c client-key-data /tmp/essai-kubeconfig
 ```
 
 ```text
--rw-r--r-- 1 ansible ansible 11119 Nov 20 07:02 /tmp/essai-kubeconfig
+-rw-r--r-- 1 stagiaire stagiaire 11123 Dec  2 14:19 /tmp/essai-kubeconfig
 2
 ```
 
