@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
-          PKG="salle-cloud-native-dsoxlab-training-${VERSION}"
+          PKG="ardoise-${VERSION}"
           # Contenu publié : le catalogue de labs, le contrat, l'outillage et
           # la gouvernance. Exclus : pilotage local, généré, VCS.
           #

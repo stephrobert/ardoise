@@ -25,8 +25,8 @@
 # contrôle avec :
 #
 #   gh attestation verify <archive> \
-#     --repo <owner>/salle-cloud-native-dsoxlab-training \
-#     --signer-workflow <owner>/salle-cloud-native-dsoxlab-training/.github/workflows/attester.yml
+#     --repo stephrobert/ardoise \
+#     --signer-workflow stephrobert/ardoise/.github/workflows/attester.yml
 #
 # Une archive attestée depuis le job de build échouerait à ce contrôle.
 name: Attester la provenance

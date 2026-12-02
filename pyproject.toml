@@ -4,7 +4,7 @@
 # de test à installer.
 
 [project]
-name = "salle-cloud-native-dsoxlab-training"
+name = "ardoise"
 version = "0.1.0"
 description = "À remplir."
 requires-python = ">=3.11"

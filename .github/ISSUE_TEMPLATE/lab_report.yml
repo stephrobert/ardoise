@@ -5,11 +5,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        This repository, `<owner>/salle-cloud-native-dsoxlab-training`, holds the **labs**. For a
+        This repository, `stephrobert/ardoise`, holds the **labs**. For a
         defect of the tool itself (`dsoxlab` crashes, a command misbehaves),
         open the issue on https://github.com/stephrobert/dsoxlab/issues instead.
 
-        Ce dépôt, `<owner>/salle-cloud-native-dsoxlab-training`, porte les **labs**. Pour un défaut
+        Ce dépôt, `stephrobert/ardoise`, porte les **labs**. Pour un défaut
         de l'outil lui-même (`dsoxlab` plante, une commande se comporte mal),
         ouvrez plutôt l'issue sur https://github.com/stephrobert/dsoxlab/issues
   - type: input

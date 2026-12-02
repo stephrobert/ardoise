@@ -1,4 +1,4 @@
-# Releasing salle-cloud-native-dsoxlab-training
+# Releasing ardoise
 
 **Language:** [English](./RELEASING.md) · [Français](./RELEASING.fr.md)
 
@@ -9,7 +9,7 @@ Release: no PyPI, no wheel, no external artifact registry.
 ## What a release contains
 
 The `release.yml` workflow builds
-`salle-cloud-native-dsoxlab-training-<version>.tar.gz` with:
+`ardoise-<version>.tar.gz` with:
 
 - `labs/`, `meta.yml`, `meta.fr.yml`, `curriculums.yml`, `conftest.py`,
   `pyproject.toml`, `uv.lock` and `mise.toml`,
@@ -92,8 +92,8 @@ the analysers' scrutiny.
    the site repository (`test-astro-5`, cloned next to this one), run:
 
    ```bash
-   python3 scripts/reattester-labs.py --depot salle-cloud-native-dsoxlab-training           # plan and safeguards
-   python3 scripts/reattester-labs.py --depot salle-cloud-native-dsoxlab-training --apply   # replay and commit
+   python3 scripts/reattester-labs.py --depot ardoise           # plan and safeguards
+   python3 scripts/reattester-labs.py --depot ardoise --apply   # replay and commit
    ```
 
    The script replays each lab marked "to re-attest" through
@@ -124,16 +124,16 @@ the analysers' scrutiny.
 Integrity and contents:
 
 ```bash
-sha256sum -c salle-cloud-native-dsoxlab-training-<version>.tar.gz.sha256
-tar tzf salle-cloud-native-dsoxlab-training-<version>.tar.gz | head
+sha256sum -c ardoise-<version>.tar.gz.sha256
+tar tzf ardoise-<version>.tar.gz | head
 ```
 
 Build provenance. Proves the archive really was produced by this repository's
 workflow, and not rebuilt by someone else:
 
 ```bash
-gh attestation verify salle-cloud-native-dsoxlab-training-<version>.tar.gz \
-  --repo <owner>/salle-cloud-native-dsoxlab-training
+gh attestation verify ardoise-<version>.tar.gz \
+  --repo stephrobert/ardoise
 ```
 
 **The check that establishes Build Level 3** names the signing workflow. It
@@ -142,9 +142,9 @@ workflow, and it is the one to run on the first release to confirm the chain
 holds:
 
 ```bash
-gh attestation verify salle-cloud-native-dsoxlab-training-<version>.tar.gz \
-  --repo <owner>/salle-cloud-native-dsoxlab-training \
-  --signer-workflow <owner>/salle-cloud-native-dsoxlab-training/.github/workflows/attester.yml
+gh attestation verify ardoise-<version>.tar.gz \
+  --repo stephrobert/ardoise \
+  --signer-workflow stephrobert/ardoise/.github/workflows/attester.yml
 ```
 
 Keyless Cosign signature. **Both** certificate flags are mandatory: without
@@ -153,10 +153,10 @@ of its meaning.
 
 ```bash
 cosign verify-blob \
-  --bundle salle-cloud-native-dsoxlab-training-<version>.tar.gz.cosign.bundle \
-  --certificate-identity-regexp "https://github.com/<owner>/salle-cloud-native-dsoxlab-training/.github/workflows/release.yml@.*" \
+  --bundle ardoise-<version>.tar.gz.cosign.bundle \
+  --certificate-identity-regexp "https://github.com/stephrobert/ardoise/.github/workflows/release.yml@.*" \
   --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
-  salle-cloud-native-dsoxlab-training-<version>.tar.gz
+  ardoise-<version>.tar.gz
 ```
 
 > **Cosign version trap.** The CI installs **Cosign 3.x**, which writes a new
@@ -206,7 +206,7 @@ has a single maintainer, who cannot approve their own pull request. Going
 through a pull request, resolving threads and a green CI stay mandatory.
 
 ```bash
-gh api --method POST repos/<owner>/salle-cloud-native-dsoxlab-training/rulesets \
+gh api --method POST repos/stephrobert/ardoise/rulesets \
   --input - <<'JSON'
 {
   "name": "Protection de main",

@@ -4,7 +4,7 @@
 
 ## Versions supportées
 
-`salle-cloud-native-dsoxlab-training` est en développement actif. Les correctifs de sécurité sont appliqués à
+`ardoise` est en développement actif. Les correctifs de sécurité sont appliqués à
 la dernière version de la branche `main`.
 
 | Version | Supportée |
@@ -19,7 +19,7 @@ la dernière version de la branche `main`.
 Si vous pensez avoir trouvé une vulnérabilité, signalez-la en privé :
 
 - De préférence : ouvrez un
-  [avis de sécurité privé](https://github.com/<owner>/salle-cloud-native-dsoxlab-training/security/advisories/new)
+  [avis de sécurité privé](https://github.com/stephrobert/ardoise/security/advisories/new)
   sur GitHub.
 - Sinon : À REMPLIR, une adresse de contact des mainteneurs.
 

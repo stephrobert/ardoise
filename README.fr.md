@@ -1,10 +1,10 @@
-# salle-cloud-native-dsoxlab-training
+# ardoise
 
 **Langue :** [English](./README.md) · [Français](./README.fr.md)
 
-[![CI](https://github.com/<owner>/salle-cloud-native-dsoxlab-training/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/salle-cloud-native-dsoxlab-training/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/<owner>/salle-cloud-native-dsoxlab-training?label=OpenSSF%20Scorecard)](https://securityscorecards.dev/viewer/?uri=github.com/<owner>/salle-cloud-native-dsoxlab-training)
-[![Conformité Plumber](https://score.getplumber.io/github.com/<owner>/salle-cloud-native-dsoxlab-training.svg)](https://score.getplumber.io/github.com/<owner>/salle-cloud-native-dsoxlab-training)
+[![CI](https://github.com/stephrobert/ardoise/actions/workflows/ci.yml/badge.svg)](https://github.com/stephrobert/ardoise/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/stephrobert/ardoise?label=OpenSSF%20Scorecard)](https://securityscorecards.dev/viewer/?uri=github.com/stephrobert/ardoise)
+[![Conformité Plumber](https://score.getplumber.io/github.com/stephrobert/ardoise.svg)](https://score.getplumber.io/github.com/stephrobert/ardoise)
 [![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)
 [![Licence : CC BY 4.0](https://img.shields.io/badge/Licence-CC%20BY%204.0-lightgrey.svg)](./LICENSE)
 
@@ -45,7 +45,7 @@ uv tool install dsoxlab
 
 # 2. Ce catalogue de labs
 git clone <ce dépôt>
-cd salle-cloud-native-dsoxlab-training
+cd ardoise
 
 # 3. Vérifier que le contrat est valide
 dsoxlab validate-structure

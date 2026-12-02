@@ -1,12 +1,12 @@
-# Catalogue salle-cloud-native-dsoxlab-training, décrit par le contrat v1 de dsoxlab.
+# Catalogue ardoise, décrit par le contrat v1 de dsoxlab.
 #
 # `repo.id` sert de clé pour l'état local de ce catalogue : le changer
 # déplace ces emplacements.
 schema_version: 1
 
 repo:
-  id: salle-cloud-native-dsoxlab-training
-  category: salle-cloud-native-dsoxlab-training
+  id: ardoise
+  category: ardoise
   title: "From the Windows workstation to cloud native: classroom labs"
   description: |
     The labs of the two-day classroom session, all in runtime shell: they run
@@ -25,7 +25,7 @@ repo:
 #
 # infra:
 #   provider: kvm
-#   network: salle-cloud-native-dsoxlab-training-net
+#   network: ardoise-net
 #   cidr: 10.10.10.0/24
 #   hosts:
 #     - name: hote.lab
