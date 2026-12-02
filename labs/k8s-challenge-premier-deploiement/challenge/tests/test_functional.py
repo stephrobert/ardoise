@@ -24,8 +24,6 @@ from datetime import datetime
 from functools import cache
 from pathlib import Path
 
-import pytest
-
 from conftest import kubectl_admin, message, workdir_lab
 
 IMAGE = "nginx:1.30@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb"
