@@ -1,0 +1,18 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Défaire le lab docker-reseau-dedie
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [annuaire, visiteur, neuf, essai-web, essai-client]
+        images: ['nginx', 'sha256:', 'alpine']
+
+    - name: Retirer les réseaux du lab
+      ansible.builtin.command: docker network rm {{ item }}
+      loop: [lab-reseau, essai-reseau]
+      register: retrait
+      changed_when: retrait.rc == 0
+      failed_when: false

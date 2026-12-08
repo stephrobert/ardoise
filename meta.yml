@@ -45,6 +45,8 @@ sections:
       - docker-image-tag-et-digest
       - docker-construire-une-image
       - docker-challenge-vitrine
+      - docker-reseau-dedie
+      - docker-premiere-stack-compose
   - id: vitrine
     title: The vitrine, from a Pod to Helm
     description: One application, grown step by step on one kind cluster.

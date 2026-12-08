@@ -84,6 +84,8 @@ reste en place d'un lab à l'autre.
 | `docker-image-tag-et-digest` | Tag, digest et latest |
 | `docker-construire-une-image` | Construire sa propre image |
 | `docker-challenge-vitrine` | Livrer la vitrine sur le poste : challenge |
+| `docker-reseau-dedie` | Se parler par son nom |
+| `docker-premiere-stack-compose` | Une première stack Compose |
 
 ### La vitrine, du Pod à Helm
 
