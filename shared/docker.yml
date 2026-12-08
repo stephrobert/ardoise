@@ -1,0 +1,41 @@
+---
+# Retire les conteneurs d'un passage précédent. Un conteneur du même nom qui ne
+# vient pas d'une image du lab appartient à l'apprenant : on refuse de l'écraser.
+# Variables : noms (liste), images (préfixes de référence admis).
+- name: Vérifier que Docker répond sans sudo
+  ansible.builtin.command: docker version
+  register: moteur
+  changed_when: false
+  failed_when: false
+
+- name: Exiger un Docker joignable sans sudo
+  ansible.builtin.assert:
+    that: moteur.rc == 0
+    fail_msg: >-
+      Docker ne répond pas sans sudo. Démarrez-le, et ajoutez votre compte au
+      groupe docker (sudo usermod -aG docker $USER, puis nouvelle session).
+    quiet: true
+
+- name: Lister les conteneurs du poste
+  ansible.builtin.command: docker ps -a --no-trunc --format '{{ "{{" }}.Names{{ "}}" }} {{ "{{" }}.Image{{ "}}" }}'
+  register: presents
+  changed_when: false
+
+- name: Repérer les conteneurs de même nom qui ne viennent pas du lab
+  ansible.builtin.set_fact:
+    miens: "{{ presents.stdout_lines | map('split') | selectattr(0, 'in', noms) | selectattr(1, 'match', images | join('|')) | map('first') | list }}"
+    homonymes: "{{ presents.stdout_lines | map('split') | selectattr(0, 'in', noms) | rejectattr(1, 'match', images | join('|')) | map('first') | list }}"
+
+- name: Refuser d'écraser ces conteneurs
+  ansible.builtin.assert:
+    that: homonymes | length == 0
+    fail_msg: >-
+      Ces conteneurs existent déjà et ne viennent pas de ce lab :
+      {{ homonymes | join(', ') }}. Renommez-les (docker rename) ou
+      supprimez-les, puis relancez.
+    quiet: true
+
+- name: Retirer les conteneurs de ce lab
+  ansible.builtin.command: docker rm -f {{ item }}
+  loop: "{{ miens }}"
+  changed_when: true

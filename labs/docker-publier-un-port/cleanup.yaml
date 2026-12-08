@@ -1,0 +1,11 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Défaire le lab docker-publier-un-port
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [guichet, reserve, caisse, essai-port, essai-faux, essai-double, essai-local]
+        images: ['nginx', 'sha256:', 'alpine']

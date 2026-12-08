@@ -1,0 +1,47 @@
+id: docker-publier-un-port
+title: "Publish a port"
+level: c2
+section: docker
+difficulty: beginner
+description: "Make a web server reachable, and understand why it does not answer."
+skills:
+- docker
+- reseau
+- ports
+distros:
+- ubuntu24
+- debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+lab_type: lab
+estimated_time: 25m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: guichet
+  label: "guichet answers on port 8111"
+  tests:
+  - test_guichet_repond
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: reserve
+  label: "reserve runs without any published port"
+  tests:
+  - test_reserve_n_est_pas_publie
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: caisse
+  label: "caisse answers on port 8112"
+  tests:
+  - test_caisse_repond
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: local
+  label: "caisse is published on 127.0.0.1 only"
+  tests:
+  - test_caisse_reste_sur_le_poste
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/

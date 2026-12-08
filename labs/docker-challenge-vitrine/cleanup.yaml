@@ -1,0 +1,15 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Défaire le lab docker-challenge-vitrine
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [etal, comptoir]
+        images: ['nginx', 'sha256:', 'alpine']
+
+    - name: Retirer le volume du lab
+      ansible.builtin.command: docker volume rm -f etal-donnees
+      changed_when: true

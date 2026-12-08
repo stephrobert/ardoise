@@ -1,0 +1,49 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Préparer le lab docker-image-tag-et-digest
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [fige, rose, lune]
+        images: ['lab-web', 'essai-web', 'nginx', 'sha256:', '[0-9a-f]{12}']
+
+    - name: Précharger nginx:1.29.8
+      ansible.builtin.command: docker pull -q nginx:1.29.8@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea
+      changed_when: true
+
+    - name: Précharger nginx:1.30.5
+      ansible.builtin.command: docker pull -q nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
+      changed_when: true
+
+    - name: Repartir sans reponses.txt
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/reponses.txt"
+        state: absent
+
+    - name: Tirer au sort le conteneur qui restera sur l'ancienne version
+      ansible.builtin.set_fact:
+        ancien: "{{ ['rose', 'lune'] | random }}"
+
+    - name: Le retenir pour la correction
+      ansible.builtin.copy:
+        dest: "{{ lab_state_dir }}/ancien"
+        content: "{{ ancien }}"
+        mode: "0600"
+
+    - name: Poser lab-web:prod sur l'ancienne version et lancer le premier
+      ansible.builtin.command: "{{ item }}"
+      loop:
+        - docker tag nginx:1.29.8@sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea lab-web:prod
+        - docker run -d --name {{ ancien }} -p 8312:80 lab-web:prod
+        - docker tag nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb lab-web:prod
+        - docker run -d --name {{ 'rose' if ancien == 'lune' else 'lune' }} -p 8313:80 lab-web:prod
+      changed_when: true
+
+    - name: Créer le fichier de réponses
+      ansible.builtin.copy:
+        dest: "{{ lab_workdir }}/reponses.txt"
+        content: "ancien=\nversion=\n"
+        mode: "0644"

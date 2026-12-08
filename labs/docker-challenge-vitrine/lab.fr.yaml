@@ -1,0 +1,13 @@
+title: "Livrer la vitrine sur le poste : challenge"
+description: "Livrer un serveur web complet et remettre en service un conteneur arrêté sur une erreur."
+criteria:
+- id: image
+  label: "etal tourne sur l'image demandée, par digest"
+- id: page
+  label: "Votre page répond sur le port 8401"
+- id: volume
+  label: "Le volume etal-donnees est monté sur /donnees"
+- id: comptoir
+  label: "comptoir tourne à nouveau, sans avoir été recréé"
+- id: cause
+  label: "La cause de la panne est notée"

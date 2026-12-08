@@ -1,0 +1,11 @@
+title: "Tag, digest et latest"
+description: "Savoir quelle version tourne vraiment, et la désigner sans ambiguïté."
+criteria:
+- id: fige
+  label: "fige tourne sur l'image demandée, par digest"
+- id: stable
+  label: "lab-web:stable désigne nginx 1.30.5"
+- id: ancien
+  label: "Le conteneur resté sur l'ancienne version est nommé"
+- id: version
+  label: "Sa version est relevée"

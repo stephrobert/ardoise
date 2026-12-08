@@ -1,0 +1,11 @@
+title: "Publier un port"
+description: "Rendre un serveur web joignable, et comprendre pourquoi il ne répond pas."
+criteria:
+- id: guichet
+  label: "guichet répond sur le port 8111"
+- id: reserve
+  label: "reserve tourne sans aucun port publié"
+- id: caisse
+  label: "caisse répond sur le port 8112"
+- id: local
+  label: "caisse n'est publié que sur 127.0.0.1"

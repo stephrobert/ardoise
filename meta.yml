@@ -38,7 +38,11 @@ sections:
     labs:
       - docker-premier-conteneur
       - docker-cycle-de-vie
+      - docker-publier-un-port
       - docker-inspecter-un-conteneur
+      - docker-configurer-un-conteneur
+      - docker-image-tag-et-digest
+      - docker-challenge-vitrine
   - id: vitrine
     title: The vitrine, from a Pod to Helm
     description: One application, grown step by step on one kind cluster.

@@ -1,0 +1,18 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Défaire le lab docker-image-tag-et-digest
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [fige, rose, lune, essai-digest, essai-ancien, essai-neuf]
+        images: ['lab-web', 'essai-web', 'nginx', 'sha256:', '[0-9a-f]{12}']
+
+    - name: Retirer les noms posés par le lab
+      ansible.builtin.command: docker rmi {{ item }}
+      loop: [lab-web:prod, lab-web:stable, essai-web:prod]
+      register: retrait
+      changed_when: retrait.rc == 0
+      failed_when: false
