@@ -8,7 +8,7 @@ Related page (French): [Lifecycle, PID 1 and clean shutdown](https://www.stephan
 ## 🔧 Before you start
 
 ```bash
-dsoxlab run docker-cycle-de-vie
+dsoxlab start docker-cycle-de-vie
 ```
 
 Everything happens on your workstation, with your own Docker. You work on `essai-` containers. Leave the others alone: they belong to the challenge.
@@ -19,7 +19,7 @@ and durations will differ.
 ## ▶️ 1. Start a container that keeps running
 
 ```bash
-docker run -d --name essai-note alpine:3.24 sleep 600
+docker run -d --name essai-note alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf sleep 600
 ```
 
 `-d` runs it in the background, `--name` names it, `sleep 600` keeps it running for
@@ -94,7 +94,7 @@ When its command ends, the container keeps its **exit code**. `0` means no error
 the shell is told to exit with code `3`:
 
 ```bash
-docker run --name essai-fin alpine:3.24 sh -c 'exit 3'
+docker run --name essai-fin alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf sh -c 'exit 3'
 docker ps -a --filter name=essai-fin
 ```
 
@@ -109,7 +109,7 @@ b6981b820181   alpine:3.24   "sh -c 'exit 3'"   1 second ago   Exited (3) Less t
 
 ```bash
 docker rm -f essai-note essai-fin
-docker rmi alpine:3.24
+docker rmi alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 ```
 
 ## 🎯 The challenge

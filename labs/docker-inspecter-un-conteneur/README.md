@@ -8,7 +8,7 @@ Related page (French): [Inspect a running container](https://www.stephane-robert
 ## 🔧 Before you start
 
 ```bash
-dsoxlab run docker-inspecter-un-conteneur
+dsoxlab start docker-inspecter-un-conteneur
 ```
 
 Everything happens on your workstation, with your own Docker. The `greffier` container belongs to the challenge: leave it alone during the course.
@@ -19,7 +19,7 @@ and durations will differ.
 ## ▶️ Start a practice server
 
 ```bash
-docker run -d --name essai-web -e MODE=demo -p 8099:80 nginx:1.30-alpine
+docker run -d --name essai-web -e MODE=demo -p 8099:80 nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 ```
 
 `-e` sets an environment variable. `-p 8099:80` links port 8099 of the machine to
@@ -111,11 +111,11 @@ A /tmp/essai.txt
 
 ```bash
 docker cp essai-web:/etc/nginx/nginx.conf .
-ls -l nginx.conf
+ls nginx.conf
 ```
 
 ```text
--rw-r--r-- 1 ansible ansible 644 Nov 19 20:38 nginx.conf
+nginx.conf
 ```
 
 The file is copied into your current directory, without changing the container.
@@ -124,7 +124,7 @@ The file is copied into your current directory, without changing the container.
 
 ```bash
 docker rm -f essai-web
-docker rmi nginx:1.30-alpine
+docker rmi nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 rm nginx.conf
 ```
 

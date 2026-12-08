@@ -27,7 +27,7 @@ import pytest
 from conftest import message
 
 A_LANCER = "premier"
-A_ARRETER = "vitrine"
+A_ARRETER = "accueil"
 A_SUPPRIMER = "rebut"
 LIGNE_ATTENDUE = "premier-est-la"
 

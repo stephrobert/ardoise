@@ -12,7 +12,7 @@ le réglage du client `kubectl`.
 | Page jumelée | [Contrôle des connaissances du module](https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fondamentaux/controle-connaissances/) |
 
 ```bash
-dsoxlab run   k8s-challenge-premier-deploiement
+dsoxlab start   k8s-challenge-premier-deploiement
 dsoxlab check k8s-challenge-premier-deploiement
 ```
 

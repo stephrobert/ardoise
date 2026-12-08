@@ -19,7 +19,7 @@ Related page: [Kubernetes Deployments](https://www.stephane-robert.info/en/docs/
 Start the lab:
 
 ```bash
-dsoxlab run cka-deployment-rollout-rollback
+dsoxlab start cka-deployment-rollout-rollback
 ```
 
 `dsoxlab run` placed you in the lab directory, `challenge/work/`. The kind
@@ -342,6 +342,6 @@ loop. Go back to the version that worked, then ship the right image, with
 its cause.
 
 ```bash
-dsoxlab run cka-deployment-rollout-rollback
+dsoxlab start cka-deployment-rollout-rollback
 dsoxlab challenge cka-deployment-rollout-rollback
 ```

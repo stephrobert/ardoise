@@ -62,7 +62,7 @@ def exiger_workdir(workdir: Path, lab_id: str) -> None:
     """
     if not workdir.is_dir():
         pytest.skip(
-            f"le lab {lab_id} n'a pas été démarré : joue `dsoxlab run {lab_id}`"
+            f"le lab {lab_id} n'a pas été démarré : joue `dsoxlab start {lab_id}`"
         )
 
 

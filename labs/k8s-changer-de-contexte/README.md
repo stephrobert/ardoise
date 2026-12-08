@@ -21,7 +21,7 @@ Related page: [kubeconfig and kubectl contexts](https://www.stephane-robert.info
 Start the lab:
 
 ```bash
-dsoxlab run k8s-changer-de-contexte
+dsoxlab start k8s-changer-de-contexte
 ```
 
 `dsoxlab run` placed you in the lab directory, `challenge/work/`. Two kind
@@ -327,6 +327,6 @@ namespace there, create the requested ConfigMap there, and protect your
 kubeconfig.
 
 ```bash
-dsoxlab run k8s-changer-de-contexte
+dsoxlab start k8s-changer-de-contexte
 dsoxlab challenge k8s-changer-de-contexte
 ```

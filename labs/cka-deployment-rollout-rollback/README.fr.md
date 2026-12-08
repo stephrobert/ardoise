@@ -19,7 +19,7 @@ Page associée : [Deployments Kubernetes](https://www.stephane-robert.info/docs/
 Lancez le lab :
 
 ```bash
-dsoxlab run cka-deployment-rollout-rollback
+dsoxlab start cka-deployment-rollout-rollback
 ```
 
 `dsoxlab run` vous a placé dans le répertoire du lab, `challenge/work/`. Le
@@ -345,6 +345,6 @@ en boucle. Revenez à la version qui marchait, puis livrez la bonne image, avec 
 cause.
 
 ```bash
-dsoxlab run cka-deployment-rollout-rollback
+dsoxlab start cka-deployment-rollout-rollback
 dsoxlab challenge cka-deployment-rollout-rollback
 ```

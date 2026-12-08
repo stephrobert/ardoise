@@ -8,7 +8,7 @@ Page associée : [Cycle de vie, PID 1 et arrêt propre](https://www.stephane-rob
 ## 🔧 Avant de commencer
 
 ```bash
-dsoxlab run docker-cycle-de-vie
+dsoxlab start docker-cycle-de-vie
 ```
 
 Tout se passe sur votre poste, avec votre Docker. Vous travaillez sur des conteneurs `essai-`. Ne touchez pas aux autres : ils servent au challenge.
@@ -19,7 +19,7 @@ identifiants, dates et durées seront différents.
 ## ▶️ 1. Lancer un conteneur qui reste en marche
 
 ```bash
-docker run -d --name essai-note alpine:3.24 sleep 600
+docker run -d --name essai-note alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf sleep 600
 ```
 
 `-d` le lance en arrière-plan, `--name` lui donne un nom, `sleep 600` le garde en
@@ -94,7 +94,7 @@ Quand sa commande finit, le conteneur garde son **code de sortie**. `0` veut dir
 « sans erreur ». Ici, on demande au shell de sortir avec le code `3` :
 
 ```bash
-docker run --name essai-fin alpine:3.24 sh -c 'exit 3'
+docker run --name essai-fin alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf sh -c 'exit 3'
 docker ps -a --filter name=essai-fin
 ```
 
@@ -110,7 +110,7 @@ venez de créer.
 
 ```bash
 docker rm -f essai-note essai-fin
-docker rmi alpine:3.24
+docker rmi alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 ```
 
 ## 🎯 Le challenge

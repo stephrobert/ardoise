@@ -15,7 +15,7 @@ Related page: [Create your first Kubernetes cluster](https://www.stephane-robert
 Start the lab:
 
 ```bash
-dsoxlab run k8s-creer-un-cluster-kind
+dsoxlab start k8s-creer-un-cluster-kind
 ```
 
 `dsoxlab run` placed you in the lab directory, `challenge/work/`, which is
@@ -368,6 +368,6 @@ Your turn, on your own this time: create the `atelier` cluster, described in
 its own file, with one control plane and two workers.
 
 ```bash
-dsoxlab run k8s-creer-un-cluster-kind
+dsoxlab start k8s-creer-un-cluster-kind
 dsoxlab challenge k8s-creer-un-cluster-kind
 ```

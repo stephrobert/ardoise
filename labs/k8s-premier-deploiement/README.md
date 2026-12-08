@@ -25,7 +25,7 @@ Related page: [Deploy your first application](https://www.stephane-robert.info/e
 Start the lab:
 
 ```bash
-dsoxlab run k8s-premier-deploiement
+dsoxlab start k8s-premier-deploiement
 ```
 
 `dsoxlab run` placed you in the lab directory, `challenge/work/`. The kind
@@ -343,6 +343,6 @@ Your turn, on your own this time: deploy, expose and scale the challenge's
 application, then keep its answer in a file.
 
 ```bash
-dsoxlab run k8s-premier-deploiement
+dsoxlab start k8s-premier-deploiement
 dsoxlab challenge k8s-premier-deploiement
 ```

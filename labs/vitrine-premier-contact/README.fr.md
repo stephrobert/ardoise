@@ -7,7 +7,7 @@ Page associée : [Les bases de Kubernetes](https://www.stephane-robert.info/docs
 ## Avant de commencer
 
 ```bash
-dsoxlab run vitrine-premier-contact
+dsoxlab start vitrine-premier-contact
 ```
 
 Le lab ouvre un terminal dans son dossier de travail. La première fois, créer le cluster prend une à deux minutes.

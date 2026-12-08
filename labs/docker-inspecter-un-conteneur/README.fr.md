@@ -8,7 +8,7 @@ Page associée : [Inspecter un conteneur en marche](https://www.stephane-robert.
 ## 🔧 Avant de commencer
 
 ```bash
-dsoxlab run docker-inspecter-un-conteneur
+dsoxlab start docker-inspecter-un-conteneur
 ```
 
 Tout se passe sur votre poste, avec votre Docker. Le conteneur `greffier` sert au challenge : n'y touchez pas pendant le cours.
@@ -19,7 +19,7 @@ identifiants, dates et durées seront différents.
 ## ▶️ Lancer un serveur d'essai
 
 ```bash
-docker run -d --name essai-web -e MODE=demo -p 8099:80 nginx:1.30-alpine
+docker run -d --name essai-web -e MODE=demo -p 8099:80 nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 ```
 
 `-e` donne une variable d'environnement. `-p 8099:80` relie le port 8099 de la
@@ -112,11 +112,11 @@ A /tmp/essai.txt
 
 ```bash
 docker cp essai-web:/etc/nginx/nginx.conf .
-ls -l nginx.conf
+ls nginx.conf
 ```
 
 ```text
--rw-r--r-- 1 ansible ansible 644 Nov 19 20:38 nginx.conf
+nginx.conf
 ```
 
 Le fichier est copié dans votre répertoire courant, sans rien modifier dans le
@@ -126,7 +126,7 @@ conteneur.
 
 ```bash
 docker rm -f essai-web
-docker rmi nginx:1.30-alpine
+docker rmi nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 rm nginx.conf
 ```
 

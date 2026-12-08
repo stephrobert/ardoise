@@ -7,7 +7,7 @@ Page associée : [Les bases de Kubernetes](https://www.stephane-robert.info/docs
 ## Avant de commencer
 
 ```bash
-dsoxlab run vitrine-helm-chart-et-rendu
+dsoxlab start vitrine-helm-chart-et-rendu
 ```
 
 Le lab ouvre un terminal dans son dossier de travail. La première fois, créer le cluster prend une à deux minutes.

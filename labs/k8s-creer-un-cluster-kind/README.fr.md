@@ -15,7 +15,7 @@ Page associée : [Créer votre premier cluster Kubernetes](https://www.stephane-
 Lancez le lab :
 
 ```bash
-dsoxlab run k8s-creer-un-cluster-kind
+dsoxlab start k8s-creer-un-cluster-kind
 ```
 
 `dsoxlab run` vous a placé dans le répertoire du lab, `challenge/work/`, qui
@@ -369,6 +369,6 @@ dsoxlab check k8s-creer-un-cluster-kind
 fichier, avec un control plane et deux workers.
 
 ```bash
-dsoxlab run k8s-creer-un-cluster-kind
+dsoxlab start k8s-creer-un-cluster-kind
 dsoxlab challenge k8s-creer-un-cluster-kind
 ```

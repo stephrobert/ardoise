@@ -7,7 +7,7 @@ Page associée : [Les bases de Kubernetes](https://www.stephane-robert.info/docs
 ## Avant de commencer
 
 ```bash
-dsoxlab run vitrine-pod-seul
+dsoxlab start vitrine-pod-seul
 ```
 
 Le lab ouvre un terminal dans son dossier de travail. La première fois, créer le cluster prend une à deux minutes.
