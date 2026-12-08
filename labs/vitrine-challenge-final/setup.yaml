@@ -1,0 +1,74 @@
+---
+# Joué par `dsoxlab run` sur le poste de l'apprenant, sans sudo.
+# ~/.kube/config et ~/.kube/vitrine.yaml sont ses vrais fichiers : ils sont
+# sauvegardés avant d'être réécrits, et cleanup.yaml les rend.
+- name: Préparer le challenge vitrine-challenge-final
+  hosts: localhost
+  gather_facts: false
+  vars:
+    kube: "{{ lookup('env', 'HOME') }}/.kube"
+    chart: "{{ playbook_dir }}/fixtures/vitrine"
+  tasks:
+    - name: Préparer le cluster vitrine
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/vitrine.yml"
+
+    - name: Vérifier Helm
+      ansible.builtin.command: helm version --short
+      register: helm_lu
+      changed_when: false
+      failed_when: false
+
+    - name: Exiger Helm 4
+      ansible.builtin.assert:
+        that: helm_lu.rc == 0 and helm_lu.stdout.startswith('v4.')
+        fail_msg: "Helm 4 est introuvable. Installez Helm 4.3 : https://helm.sh/docs/intro/install/"
+        quiet: true
+
+    - name: Sauvegarder les kubeconfigs de l'apprenant, une seule fois
+      ansible.builtin.shell:
+        cmd: |
+          set -eu
+          for nom in config vitrine.yaml; do
+            if [ -e "{{ lab_state_dir }}/$nom.avant" ] || [ -e "{{ lab_state_dir }}/$nom.absent" ]; then continue; fi
+            if [ -e "{{ kube }}/$nom" ]; then
+              cp -p "{{ kube }}/$nom" "{{ lab_state_dir }}/$nom.avant"
+            else
+              touch "{{ lab_state_dir }}/$nom.absent"
+            fi
+          done
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Retirer les releases d'un passage précédent, avec leurs namespaces
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} delete namespace recette prod --ignore-not-found --wait=true --timeout=180s
+      changed_when: true
+
+    - name: Installer la recette et une production saine
+      ansible.builtin.command: "{{ item }}"
+      loop:
+        - >-
+          helm --kubeconfig {{ kind_admin }} install vitrine-recette {{ chart }} -n recette --create-namespace
+          -f {{ chart }}/values-recette.yaml --wait --timeout 180s
+        - >-
+          helm --kubeconfig {{ kind_admin }} install vitrine-prod {{ chart }} -n prod --create-namespace
+          -f {{ chart }}/values-prod.yaml --set image=nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb --wait --timeout 180s
+      changed_when: true
+
+    - name: Casser la production avec le fichier fautif
+      ansible.builtin.command: >-
+        helm --kubeconfig {{ kind_admin }} upgrade vitrine-prod {{ chart }} -n prod -f {{ chart }}/values-prod.yaml
+      changed_when: true
+
+    - name: Poser les deux kubeconfigs de la situation
+      ansible.builtin.shell:
+        cmd: |
+          set -eu
+          K="kubectl --kubeconfig {{ kube }}/config"
+          $K config set-cluster ancien-cluster --server=https://127.0.0.1:1
+          $K config set-context ancien-cluster --cluster=ancien-cluster --user=kind-vitrine
+          $K config set-context kind-vitrine --namespace=vitrine
+          $K config use-context ancien-cluster
+          install -m 0644 "{{ kind_admin }}" "{{ kube }}/vitrine.yaml"
+        executable: /bin/bash
+      changed_when: true

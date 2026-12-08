@@ -234,13 +234,13 @@ def test_la_reponse_nomme_le_port_publie_sur_l_hote(host) -> None:
     assert chiffres == attendu, message(
         en=f"the announced port is not the one the engine published.\n"
            f"  you wrote : {annonce}\n"
-           "Expected is the port of the HOST, the left-hand side of the "
-           "mapping, not the container's 80. The engine picks a free port at "
+           "Expected is the port of the HOST, shown after the arrow in "
+           "`docker port`, not the container's 80. The engine picks a free port at "
            "each creation.",
         fr=f"le port annoncé n'est pas celui que le moteur a publié.\n"
            f"  vous avez écrit : {annonce}\n"
-           "Ce qui est attendu est le port de L'HÔTE, celui de gauche dans la "
-           "correspondance, pas le 80 du conteneur. Le moteur en prend un "
+           "Ce qui est attendu est le port de L'HÔTE, affiché après la flèche "
+           "par `docker port`, pas le 80 du conteneur. Le moteur en prend un "
            "libre à chaque création.",
     )
 

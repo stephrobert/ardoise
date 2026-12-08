@@ -1,0 +1,13 @@
+title: "Reprendre la vitrine : challenge final"
+description: Viser la production, ramener la release cassée, corriger son fichier de values, mettre la recette à jour et protéger un kubeconfig.
+criteria:
+- id: le-contexte
+  label: "Le contexte actif est kind-vitrine, namespace par défaut prod"
+- id: la-production
+  label: "La production compte trois Pods à jour et disponibles"
+- id: le-fichier
+  label: "values-prod.yaml est corrigé et concorde avec la release"
+- id: la-recette
+  label: "La recette affiche le nouveau message"
+- id: le-kubeconfig
+  label: "~/.kube/vitrine.yaml n'est lisible que par son propriétaire"

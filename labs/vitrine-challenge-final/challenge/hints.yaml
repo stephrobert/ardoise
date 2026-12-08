@@ -1,0 +1,15 @@
+# Indices encodés en base64.
+points: 100
+hints:
+- text_fr: a3ViZWN0bCBjb25maWcgZ2V0LWNvbnRleHRzIGxpc3RlIGxlcyBjb250ZXh0ZXMuIHNldC1jb250ZXh0IGFjY2VwdGUgLS1uYW1lc3BhY2Uu
+  text_en: a3ViZWN0bCBjb25maWcgZ2V0LWNvbnRleHRzIGxpc3RzIHRoZSBjb250ZXh0cy4gc2V0LWNvbnRleHQgYWNjZXB0cyAtLW5hbWVzcGFjZS4=
+  cost: 5
+- text_fr: aGVsbSBoaXN0b3J5IHZpdHJpbmUtcHJvZCAtbiBwcm9kIG1vbnRyZSBxdWVsbGUgcsOpdmlzaW9uIMOpdGFpdCBzYWluZS4=
+  text_en: aGVsbSBoaXN0b3J5IHZpdHJpbmUtcHJvZCAtbiBwcm9kIHNob3dzIHdoaWNoIHJldmlzaW9uIHdhcyBoZWFsdGh5Lg==
+  cost: 5
+- text_fr: VW4gcm9sbGJhY2sgbmUgbW9kaWZpZSBwYXMgdm9zIGZpY2hpZXJzIDogY29tcGFyZXogbGUgZGlnZXN0IGRlIHZhbHVlcy1wcm9kLnlhbWwgYXZlYyBjZWx1aSBkZSB2YWx1ZXMtcmVjZXR0ZS55YW1sLg==
+  text_en: QSByb2xsYmFjayBkb2VzIG5vdCBjaGFuZ2UgeW91ciBmaWxlczogY29tcGFyZSB0aGUgZGlnZXN0IGluIHZhbHVlcy1wcm9kLnlhbWwgd2l0aCB0aGUgb25lIGluIHZhbHVlcy1yZWNldHRlLnlhbWwu
+  cost: 5
+- text_fr: bHMgLWwgYWZmaWNoZSBsZXMgZHJvaXRzIGQndW4gZmljaGllciwgY2htb2QgbGVzIGNoYW5nZS4=
+  text_en: bHMgLWwgc2hvd3MgZmlsZSBwZXJtaXNzaW9ucywgY2htb2QgY2hhbmdlcyB0aGVtLg==
+  cost: 5
