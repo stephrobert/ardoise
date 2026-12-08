@@ -15,6 +15,9 @@ repo:
     les labs.
 
 sections:
+  - id: docker
+    title: Docker sur le poste
+    description: Les premiers conteneurs avec le Docker du poste.
   - id: kubernetes
     title: Kubernetes sur kind
     description: Un premier cluster, un premier déploiement, les contextes, la réconciliation, un retour arrière, et le challenge.
