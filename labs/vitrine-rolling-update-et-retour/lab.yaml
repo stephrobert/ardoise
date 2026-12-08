@@ -1,0 +1,43 @@
+id: vitrine-rolling-update-et-retour
+title: Ship a new version, break it, come back
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Move to nginx 1.30.5 through the file, push an image that does not exist, read the cause, and come back.
+skills:
+- rolling-update
+- rollout-status
+- imagepullbackoff
+- kubectl-describe
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 20m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: la-version
+  label: The vitrine runs 1.30.5, as written in the file
+  tests:
+  - test_la_vitrine_est_en_1_30_5
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: la-panne
+  label: The failure was observed while the old Pods served
+  tests:
+  - test_la_panne_a_ete_observee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: la-reponse
+  label: The new version answered on a local port
+  tests:
+  - test_la_nouvelle_version_a_repondu
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

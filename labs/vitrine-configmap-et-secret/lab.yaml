@@ -1,0 +1,42 @@
+id: vitrine-configmap-et-secret
+title: Take the message out of the image
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Mount a ConfigMap as the web page, read a variable from it, restart, and decode a dummy Secret.
+skills:
+- configmap
+- secret
+- rollout-restart
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 20m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: la-page
+  label: The served page comes from the ConfigMap and was changed
+  tests:
+  - test_la_page_vient_de_la_configmap
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: la-variable
+  label: The variable followed only after a restart
+  tests:
+  - test_la_variable_a_suivi_le_redemarrage
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: le-secret
+  label: The dummy Secret was read in clear text
+  tests:
+  - test_le_secret_a_ete_lu
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

@@ -1,0 +1,43 @@
+id: vitrine-service-et-port-forward
+title: Reach the vitrine through a Service
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Add a Service, break its selector, repair it, and open the vitrine with kubectl port-forward.
+skills:
+- service
+- endpointslices
+- labels
+- port-forward
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 20m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: le-service
+  label: The Service has three ready endpoints
+  tests:
+  - test_le_service_a_trois_endpoints
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: le-selector-faux
+  label: The empty list of a wrong selector was observed
+  tests:
+  - test_le_selector_faux_a_ete_observe
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: la-reponse
+  label: The vitrine answered on a local port
+  tests:
+  - test_la_reponse_a_ete_lue
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

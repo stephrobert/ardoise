@@ -46,6 +46,10 @@ sections:
       - vitrine-premier-contact
       - vitrine-pod-seul
       - vitrine-deployment
+      - vitrine-service-et-port-forward
+      - vitrine-configmap-et-secret
+      - vitrine-probes
+      - vitrine-rolling-update-et-retour
   - id: kubernetes
     title: Kubernetes on kind
     description: A first cluster, a first deployment, contexts, reconciliation, a rollback, and the challenge.

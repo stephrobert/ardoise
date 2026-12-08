@@ -1,0 +1,9 @@
+title: Dire à Kubernetes quand la vitrine sait répondre
+description: Poser une readiness et une liveness, casser chacune, lire l'effet, et réparer.
+criteria:
+- id: les-sondes
+  label: Les deux sondes sont posées et la vitrine est disponible
+- id: readiness-fausse
+  label: L'effet d'une readiness fausse a été observé
+- id: liveness-fausse
+  label: L'effet d'une liveness fausse a été observé

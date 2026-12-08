@@ -1,0 +1,9 @@
+title: Sortir le message de l'image
+description: Monter une ConfigMap comme page web, en tirer une variable, redémarrer, et décoder un Secret factice.
+criteria:
+- id: la-page
+  label: La page servie vient de la ConfigMap et a été changée
+- id: la-variable
+  label: La variable n'a suivi qu'après un redémarrage
+- id: le-secret
+  label: Le Secret factice a été lu en clair

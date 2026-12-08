@@ -1,0 +1,25 @@
+---
+# Joué par `dsoxlab clean`. Le cluster vitrine reste : il sert toute la journée.
+- name: Nettoyer le lab vitrine-rolling-update-et-retour
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Vider le namespace vitrine
+      ansible.builtin.shell: |
+        set -o pipefail
+        kind get kubeconfig --name vitrine > "{{ lab_state_dir }}/nettoyage.kubeconfig" || exit 0
+        kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" -n vitrine delete deployment,service,pod,configmap,secret --all --wait=true --timeout=180s
+        kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" -n vitrine delete events --all
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Retirer panne.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/panne.txt"
+        state: absent
+
+    - name: Retirer reponse.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/reponse.txt"
+        state: absent
