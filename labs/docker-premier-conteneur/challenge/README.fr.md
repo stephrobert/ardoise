@@ -1,70 +1,11 @@
-# Trois conteneurs, trois états, et une confusion à lever
+# Trois conteneurs, trois états
 
-## La situation
+Deux conteneurs existent déjà sur votre poste : `accueil`, qui tourne, et
+`rebut`, qui est arrêté. L'image `lab-base:1.0` est là, rien à télécharger.
 
-Vous arrivez sur une machine où quelqu'un a déjà travaillé. Deux conteneurs y
-sont, et ils ne sont pas dans le même état :
+1. Lancez un conteneur `premier` à partir de `lab-base:1.0`. Il doit rester en marche.
+2. Ses journaux doivent contenir la ligne `premier-est-la`.
+3. Arrêtez `accueil` sans le supprimer.
+4. Supprimez `rebut`.
 
-```text
-vitrine   il tourne
-rebut     il existe, arrêté
-```
-
-Ce deuxième état est celui qui déroute, et c'est le sujet de ce lab : **un
-conteneur arrêté n'a pas disparu**. Il occupe encore son nom, ses journaux sont
-encore lisibles, et il réapparaîtra dans toute liste qui ne se limite pas aux
-conteneurs en marche. Beaucoup croient avoir fait le ménage en arrêtant, puis
-butent sur un nom déjà pris sans comprendre pourquoi.
-
-## Mission
-
-Sur votre poste, avec votre Docker. L'image
-`lab-base:1.0` est déjà présente : **rien à tirer, rien à construire**.
-
-Deux conteneurs existent déjà, dans deux états différents :
-
-```text
-vitrine   il tourne
-rebut     il existe, arrêté
-```
-
-### 1. Lancer un conteneur qui tourne
-
-Un conteneur nommé **`premier`**, dans l'état `running` au moment du contrôle.
-
-Le piège est immédiat : un conteneur dont la commande se termine s'arrête
-aussitôt. Lancer l'image telle quelle ne suffit donc pas, il faut lui donner de
-quoi rester en vie.
-
-### 2. Ses journaux portent la ligne demandée
-
-Exactement `premier-est-la`, dans les journaux de `premier`.
-
-Les journaux d'un conteneur sont la **sortie de son processus principal** :
-rien d'autre ne les remplit. Ce que vous demandez au conteneur d'afficher s'y
-retrouve, et c'est ce qui distingue « j'ai lancé une image » de « j'ai lancé
-une image en lui disant quoi faire ».
-
-### 3. Arrêter `vitrine`, sans le supprimer
-
-Il doit **exister encore** et ne plus tourner. Le supprimer est une faute
-notée : le contrôle le dit explicitement, parce que c'est l'erreur que ce lab
-existe pour lever.
-
-Arrêter met fin au processus du conteneur en conservant le conteneur, avec ses
-journaux et son nom.
-
-### 4. Supprimer `rebut`
-
-Son nom doit avoir disparu de la liste, celle qui montre **aussi** les
-conteneurs arrêtés.
-
-C'est la conséquence observable d'une suppression, et c'est aussi pourquoi un
-conteneur arrêté gêne : tant qu'il existe, il garde son nom, et aucun autre
-conteneur ne peut le reprendre.
-
-### Ce qui n'est pas noté
-
-La commande que vous avez tapée. Un conteneur peut être lancé de dix façons, et
-un arrêt peut venir d'un `stop`, d'un signal ou d'un `kill` : le contrôle
-regarde l'état obtenu, pas le chemin.
+Validez avec `dsoxlab check docker-premier-conteneur`.

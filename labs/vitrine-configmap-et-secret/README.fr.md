@@ -7,7 +7,7 @@ Page associée : [Les bases de Kubernetes](https://www.stephane-robert.info/docs
 ## Avant de commencer
 
 ```bash
-dsoxlab run vitrine-configmap-et-secret
+dsoxlab start vitrine-configmap-et-secret
 ```
 
 Le lab ouvre un terminal dans son dossier de travail. La première fois, créer le cluster prend une à deux minutes.

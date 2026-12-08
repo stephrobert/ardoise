@@ -26,7 +26,7 @@ Page associée : [Déployer votre première application](https://www.stephane-ro
 Lancez le lab :
 
 ```bash
-dsoxlab run k8s-premier-deploiement
+dsoxlab start k8s-premier-deploiement
 ```
 
 `dsoxlab run` vous a placé dans le répertoire du lab, `challenge/work/`. Le
@@ -345,6 +345,6 @@ dsoxlab check k8s-premier-deploiement
 l'application du challenge, puis garder sa réponse dans un fichier.
 
 ```bash
-dsoxlab run k8s-premier-deploiement
+dsoxlab start k8s-premier-deploiement
 dsoxlab challenge k8s-premier-deploiement
 ```

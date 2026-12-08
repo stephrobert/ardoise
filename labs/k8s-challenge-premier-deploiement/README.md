@@ -12,7 +12,7 @@ Concepts) and the setup of the `kubectl` client.
 | Paired page | [Module knowledge check](https://www.stephane-robert.info/en/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/knowledge-check/) |
 
 ```bash
-dsoxlab run   k8s-challenge-premier-deploiement
+dsoxlab start   k8s-challenge-premier-deploiement
 dsoxlab check k8s-challenge-premier-deploiement
 ```
 

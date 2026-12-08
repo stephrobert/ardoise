@@ -56,7 +56,7 @@ dsoxlab validate-structure
 ```bash
 export LAB_HOME=$PWD
 dsoxlab list-labs                # le catalogue, dans l'ordre pédagogique
-dsoxlab run       <id>           # poser l'état de départ
+dsoxlab start       <id>           # poser l'état de départ
 dsoxlab challenge <id>           # lire la mission
 dsoxlab check     <id>           # lancer les tests, enregistrer le score
 ```

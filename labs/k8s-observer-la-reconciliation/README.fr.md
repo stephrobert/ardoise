@@ -24,7 +24,7 @@ Page associée : [Control Plane Kubernetes : API Server, etcd, Scheduler](https:
 Lancez le lab :
 
 ```bash
-dsoxlab run k8s-observer-la-reconciliation
+dsoxlab start k8s-observer-la-reconciliation
 ```
 
 `dsoxlab run` vous a placé dans le répertoire du lab, `challenge/work/`. Le
@@ -304,6 +304,6 @@ dsoxlab check k8s-observer-la-reconciliation
 du challenge, et relever ce qui les a remplacés.
 
 ```bash
-dsoxlab run k8s-observer-la-reconciliation
+dsoxlab start k8s-observer-la-reconciliation
 dsoxlab challenge k8s-observer-la-reconciliation
 ```

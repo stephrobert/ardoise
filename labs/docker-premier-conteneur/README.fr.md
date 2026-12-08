@@ -8,10 +8,10 @@ Page associée : [Lancer un conteneur Docker](https://www.stephane-robert.info/d
 ## 🔧 Avant de commencer
 
 ```bash
-dsoxlab run docker-premier-conteneur
+dsoxlab start docker-premier-conteneur
 ```
 
-Le lab prépare une image, `lab-base:1.0`, et deux conteneurs : `vitrine` et `rebut`.
+Le lab prépare une image, `lab-base:1.0`, et deux conteneurs : `accueil` et `rebut`.
 Ils servent au challenge : **n'y touchez pas pendant le cours**.
 
 Sorties relevées avec Docker 29.9.2 sur Debian 13, le 8 décembre 2026. Les
@@ -27,7 +27,7 @@ docker ps
 docker ps -a
 ```
 
-La première commande montre seulement les conteneurs **en marche** : `vitrine`.
+La première commande montre seulement les conteneurs **en marche** : `accueil`.
 Avec `-a` (*all*), on voit aussi les conteneurs arrêtés : `rebut` apparaît, avec
 l'état `Exited`.
 
@@ -129,7 +129,7 @@ docker rm essai-long essai-court
 docker ps -a
 ```
 
-Il ne doit plus rester de conteneur `essai-`. `vitrine` et `rebut` sont toujours là.
+Il ne doit plus rester de conteneur `essai-`. `accueil` et `rebut` sont toujours là.
 
 ## 🎯 Le challenge
 

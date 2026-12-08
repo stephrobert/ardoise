@@ -8,10 +8,10 @@ Related page: [Run a Docker container](https://www.stephane-robert.info/docs/con
 ## 🔧 Before you start
 
 ```bash
-dsoxlab run docker-premier-conteneur
+dsoxlab start docker-premier-conteneur
 ```
 
-The lab prepares an image, `lab-base:1.0`, and two containers: `vitrine` and
+The lab prepares an image, `lab-base:1.0`, and two containers: `accueil` and
 `rebut`. They belong to the challenge: **leave them alone during the course**.
 
 Outputs captured with Docker 29.9.2 on Debian 13, on 8 December 2026. Your IDs
@@ -27,7 +27,7 @@ docker ps
 docker ps -a
 ```
 
-The first command shows **running** containers only: `vitrine`. With `-a` (*all*)
+The first command shows **running** containers only: `accueil`. With `-a` (*all*)
 you also see stopped ones: `rebut` appears, in the `Exited` state.
 
 ## ▶️ 2. A container that stops right away
@@ -127,7 +127,7 @@ docker rm essai-long essai-court
 docker ps -a
 ```
 
-No `essai-` container should remain. `vitrine` and `rebut` are still there.
+No `essai-` container should remain. `accueil` and `rebut` are still there.
 
 ## 🎯 The challenge
 

@@ -7,7 +7,7 @@ Related page: [Kubernetes fundamentals](https://www.stephane-robert.info/docs/co
 ## Before you start
 
 ```bash
-dsoxlab run vitrine-helm-release-par-environnement
+dsoxlab start vitrine-helm-release-par-environnement
 ```
 
 The lab opens a terminal in its working directory. The first time, creating the cluster takes one or two minutes.

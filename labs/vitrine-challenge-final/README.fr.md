@@ -4,6 +4,6 @@ Ce challenge ne contient pas de cours : vous r√©employez les gestes de la journ√
 Lancez-le, puis lisez la mission.
 
 ```bash
-dsoxlab run vitrine-challenge-final
+dsoxlab start vitrine-challenge-final
 dsoxlab challenge vitrine-challenge-final
 ```

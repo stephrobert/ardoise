@@ -24,7 +24,7 @@ Related page: [Kubernetes control plane](https://www.stephane-robert.info/en/doc
 Start the lab:
 
 ```bash
-dsoxlab run k8s-observer-la-reconciliation
+dsoxlab start k8s-observer-la-reconciliation
 ```
 
 `dsoxlab run` placed you in the lab directory, `challenge/work/`. The kind
@@ -303,6 +303,6 @@ Your turn, on your own this time: delete a Pod then the ReplicaSet of the
 challenge's application, and record what replaced them.
 
 ```bash
-dsoxlab run k8s-observer-la-reconciliation
+dsoxlab start k8s-observer-la-reconciliation
 dsoxlab challenge k8s-observer-la-reconciliation
 ```
