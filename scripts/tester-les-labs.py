@@ -354,7 +354,12 @@ kubectl create deployment nginx --image=$LECON -n demo-app
 kubectl scale deployment nginx --replicas=3 -n demo-app
 kubectl expose deployment nginx --port=80 -n demo-app
 kubectl rollout status deployment/nginx -n demo-app --timeout=180s
-kubectl run client -n demo-app --rm -i --restart=Never --quiet --image={BUSYBOX} -- wget -qO- http://nginx > reponse.html
+# Pas de « kubectl run -i » : quand wget finit avant que le terminal soit
+# rattaché, une partie de la réponse se perd.
+kubectl run client -n demo-app --restart=Never --image={BUSYBOX} -- sleep 300
+kubectl wait -n demo-app --for=condition=Ready pod/client --timeout=180s
+kubectl exec -n demo-app client -- wget -qO- http://nginx > reponse.html
+kubectl delete pod client -n demo-app --now
 """,
     "k8s-changer-de-contexte": """
 kubectl config use-context recette
