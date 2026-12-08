@@ -1,0 +1,39 @@
+---
+# Joué par `dsoxlab run` sur le poste de l'apprenant, sans sudo.
+- name: Préparer le lab vitrine-probes
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Préparer le cluster vitrine
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/vitrine.yml"
+
+    - name: Retirer du namespace vitrine ce qu'un passage précédent a laissé
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} -n vitrine delete
+        deployment,service,pod,configmap,secret --all --wait=true --timeout=180s
+      changed_when: true
+
+    # Les tests lisent les événements : ceux d'un passage précédent fausseraient le verdict.
+    - name: Effacer les anciens événements du namespace
+      ansible.builtin.command: kubectl --kubeconfig {{ kind_admin }} -n vitrine delete events --all
+      changed_when: true
+
+    - name: Retirer readiness.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/readiness.txt"
+        state: absent
+
+    - name: Retirer liveness.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/liveness.txt"
+        state: absent
+
+    - name: Appliquer l'état de départ de l'étape
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} -n vitrine apply -f {{ playbook_dir }}/fixtures/app.yaml
+      changed_when: true
+
+    - name: Attendre que la vitrine tourne
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} -n vitrine rollout status deployment/vitrine --timeout=180s
+      changed_when: false

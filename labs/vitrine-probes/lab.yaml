@@ -1,0 +1,41 @@
+id: vitrine-probes
+title: Tell Kubernetes when the vitrine can answer
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Add readiness and liveness probes, break each one, read the effect, and repair.
+skills:
+- readiness-probe
+- liveness-probe
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 15m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: les-sondes
+  label: Both probes are in place and the vitrine is available
+  tests:
+  - test_les_deux_sondes_sont_posees
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: readiness-fausse
+  label: The effect of a wrong readiness probe was observed
+  tests:
+  - test_la_readiness_fausse_a_ete_observee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: liveness-fausse
+  label: The effect of a wrong liveness probe was observed
+  tests:
+  - test_la_liveness_fausse_a_ete_observee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

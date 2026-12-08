@@ -1,0 +1,9 @@
+title: Joindre la vitrine par un Service
+description: Ajouter un Service, casser son selector, le réparer, et ouvrir la vitrine par kubectl port-forward.
+criteria:
+- id: le-service
+  label: Le Service a trois endpoints prêts
+- id: le-selector-faux
+  label: La liste vide d'un selector faux a été observée
+- id: la-reponse
+  label: La vitrine a répondu sur un port local

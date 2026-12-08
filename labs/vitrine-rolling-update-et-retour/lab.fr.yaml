@@ -1,0 +1,9 @@
+title: Livrer une version, la casser, revenir
+description: Passer à nginx 1.30.5 par le fichier, pousser une image qui n'existe pas, lire la cause, et revenir.
+criteria:
+- id: la-version
+  label: La vitrine tourne en 1.30.5, comme l'écrit le fichier
+- id: la-panne
+  label: La panne a été observée pendant que les anciens Pods servaient
+- id: la-reponse
+  label: La nouvelle version a répondu sur un port local
