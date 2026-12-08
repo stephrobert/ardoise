@@ -1,0 +1,46 @@
+id: vitrine-helm-release-par-environnement
+title: One chart, two releases
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Install the same chart as a staging release and a production release, each with its own values.
+skills:
+- helm-install
+- helm-list
+- helm-get-values
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 10m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - vitrine/Chart.yaml
+  - vitrine/values.yaml
+  - vitrine/values-recette.yaml
+  - vitrine/values-prod.yaml
+  - vitrine/templates/app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: la-recette
+  label: The staging release shows its message
+  tests:
+  - test_la_recette_est_installee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: la-production
+  label: The production release runs three Pods
+  tests:
+  - test_la_production_est_installee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: les-reponses
+  label: Both vitrines answered on their own port
+  tests:
+  - test_les_deux_ont_repondu
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

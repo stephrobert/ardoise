@@ -1,0 +1,4 @@
+apiVersion: v2
+name: vitrine
+description: La vitrine de la formation
+version: 0.1.0

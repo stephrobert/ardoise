@@ -1,0 +1,9 @@
+title: Un chart, deux releases
+description: Installer le même chart en recette et en production, chacune avec ses values.
+criteria:
+- id: la-recette
+  label: La release de recette affiche son message
+- id: la-production
+  label: La release de production fait tourner trois Pods
+- id: les-reponses
+  label: Les deux vitrines ont répondu sur leur port

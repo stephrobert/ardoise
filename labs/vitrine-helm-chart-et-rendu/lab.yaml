@@ -1,0 +1,46 @@
+id: vitrine-helm-chart-et-rendu
+title: Complete the chart and render it
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Replace three values of the vitrine manifest with Helm expressions and render the chart without sending anything.
+skills:
+- helm-chart
+- helm-template
+- values
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 10m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - vitrine/Chart.yaml
+  - vitrine/values.yaml
+  - vitrine/values-recette.yaml
+  - vitrine/values-prod.yaml
+  - vitrine/templates/app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: le-modele
+  label: The three values come from the values files
+  tests:
+  - test_les_trois_valeurs_viennent_des_values
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: le-rendu
+  label: The production render was saved
+  tests:
+  - test_le_rendu_a_ete_enregistre
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: rien-envoye
+  label: The chart is complete and nothing was installed
+  tests:
+  - test_rien_n_a_ete_installe
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

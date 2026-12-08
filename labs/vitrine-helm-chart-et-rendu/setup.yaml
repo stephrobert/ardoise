@@ -1,0 +1,42 @@
+---
+# Joué par `dsoxlab run` sur le poste de l'apprenant, sans sudo.
+- name: Préparer le lab vitrine-helm-chart-et-rendu
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Préparer le cluster vitrine
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/vitrine.yml"
+
+    - name: Retirer du namespace vitrine ce qu'un passage précédent a laissé
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} -n vitrine delete
+        deployment,service,pod,configmap,secret --all --wait=true --timeout=180s
+      changed_when: true
+
+    # Les tests lisent les événements : ceux d'un passage précédent fausseraient le verdict.
+    - name: Effacer les anciens événements du namespace
+      ansible.builtin.command: kubectl --kubeconfig {{ kind_admin }} -n vitrine delete events --all
+      changed_when: true
+
+    - name: Retirer rendu.yaml du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/rendu.yaml"
+        state: absent
+
+    - name: Vérifier Helm
+      ansible.builtin.command: helm version --short
+      register: helm_lu
+      changed_when: false
+      failed_when: false
+
+    - name: Exiger Helm 4
+      ansible.builtin.assert:
+        that: helm_lu.rc == 0 and helm_lu.stdout.startswith('v4.')
+        fail_msg: >-
+          Helm 4 est introuvable. Installez Helm 4.3 : https://helm.sh/docs/intro/install/
+        quiet: true
+
+    - name: Retirer les releases d'un passage précédent, avec leurs namespaces
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} delete namespace recette prod --ignore-not-found --wait=true --timeout=180s
+      changed_when: true
