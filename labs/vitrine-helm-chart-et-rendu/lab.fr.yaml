@@ -1,0 +1,9 @@
+title: Compléter le chart et afficher le rendu
+description: Remplacer trois valeurs du manifeste de la vitrine par des expressions Helm et afficher le rendu sans rien envoyer.
+criteria:
+- id: le-modele
+  label: Les trois valeurs viennent des fichiers de values
+- id: le-rendu
+  label: Le rendu de production a été enregistré
+- id: rien-envoye
+  label: Le chart est complet et rien n'a été installé

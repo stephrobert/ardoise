@@ -1,0 +1,9 @@
+title: Mettre à jour, revenir, puis corriger le fichier
+description: Mettre à jour la production, la casser avec une mauvaise image, revenir, puis corriger le fichier de values.
+criteria:
+- id: la-version-2
+  label: La production affiche un nouveau message
+- id: le-retour
+  label: Une mise à jour cassée a été annulée par un rollback
+- id: la-concordance
+  label: Le fichier de values et la release concordent

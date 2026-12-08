@@ -50,6 +50,9 @@ sections:
       - vitrine-configmap-et-secret
       - vitrine-probes
       - vitrine-rolling-update-et-retour
+      - vitrine-helm-chart-et-rendu
+      - vitrine-helm-release-par-environnement
+      - vitrine-helm-upgrade-et-rollback
   - id: kubernetes
     title: Kubernetes on kind
     description: A first cluster, a first deployment, contexts, reconciliation, a rollback, and the challenge.

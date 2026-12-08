@@ -1,0 +1,34 @@
+---
+# Joué par `dsoxlab clean`. Le cluster vitrine reste : il sert toute la journée.
+- name: Nettoyer le lab vitrine-helm-release-par-environnement
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Vider le namespace vitrine
+      ansible.builtin.shell: |
+        set -o pipefail
+        kind get kubeconfig --name vitrine > "{{ lab_state_dir }}/nettoyage.kubeconfig" || exit 0
+        kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" -n vitrine delete deployment,service,pod,configmap,secret --all --wait=true --timeout=180s
+        kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" -n vitrine delete events --all
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Retirer recette.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/recette.txt"
+        state: absent
+
+    - name: Retirer prod.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/prod.txt"
+        state: absent
+
+    - name: Retirer les releases et leurs namespaces
+      ansible.builtin.shell: |
+        set -o pipefail
+        kind get kubeconfig --name vitrine > "{{ lab_state_dir }}/nettoyage.kubeconfig" || exit 0
+        kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" delete namespace recette prod --ignore-not-found --wait=true --timeout=180s
+      args:
+        executable: /bin/bash
+      changed_when: true
