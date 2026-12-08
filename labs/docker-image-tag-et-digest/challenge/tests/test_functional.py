@@ -54,8 +54,10 @@ def test_fige_est_lance_par_digest() -> None:
 
 
 def test_le_tag_stable_designe_la_bonne_image() -> None:
-    res = subprocess.run(["docker", "image", "inspect", "lab-web:stable", "--format", "{{.Id}}"], capture_output=True, text=True, check=False)  # noqa: S603, S607
-    assert res.stdout.strip() == "sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb", message(
+    # RepoDigests, et non Id : l'identifiant d'une image change selon le
+    # stockage du moteur (containerd ou classique), son digest de dépôt non.
+    res = subprocess.run(["docker", "image", "inspect", "lab-web:stable", "--format", "{{json .RepoDigests}}"], capture_output=True, text=True, check=False)  # noqa: S603, S607
+    assert "nginx@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb" in res.stdout, message(
         en="lab-web:stable must name nginx 1.30.5.", fr="lab-web:stable doit désigner nginx 1.30.5.")
 
 
