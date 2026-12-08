@@ -139,10 +139,20 @@ def test_le_service_vitrine_compte_trois_endpoints_prets(host):
 # ----------------------------------------------------------------------
 def test_la_vitrine_repond_en_http_depuis_le_cluster(host):
     nom = f"controle-{secrets.token_hex(3)}"
-    res = host.run(
-        f"{_admin()} -n vitrine run {nom} --rm -i --restart=Never --quiet --image={CLIENT} "
-        "--timeout=120s -- wget -qO- -T 10 http://vitrine.vitrine"
-    )
+    # Pas de « kubectl run -i » : quand le Pod finit avant le rattachement, sa
+    # réponse se perd et un travail juste est refusé. On attend un Pod prêt,
+    # puis on l'interroge.
+    pod = f"{_admin()} -n vitrine"
+    try:
+        lance = host.run(f"{pod} run {nom} --restart=Never --image={CLIENT} -- sleep 300")
+        pret = host.run(f"{pod} wait --for=condition=Ready pod/{nom} --timeout=120s")
+        assert lance.rc == 0 and pret.rc == 0, message(
+            en="The control Pod could not start in the vitrine namespace: is the cluster healthy?",
+            fr="Le Pod de contrôle n'a pas démarré dans le namespace vitrine : le cluster est-il sain ?",
+        )
+        res = host.run(f"{pod} exec {nom} -- wget -qO- -T 10 http://vitrine.vitrine")
+    finally:
+        host.run(f"{pod} delete pod {nom} --ignore-not-found --now")
     assert res.rc == 0 and "nginx" in res.stdout.lower(), message(
         en="The storefront does not answer at http://vitrine.vitrine from a Pod of the cluster.",
         fr="La vitrine ne répond pas sur http://vitrine.vitrine depuis un Pod du cluster.",
