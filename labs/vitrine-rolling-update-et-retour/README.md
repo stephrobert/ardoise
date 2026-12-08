@@ -30,6 +30,9 @@ kubectl rollout status deployment/vitrine
 ```
 
 ```text
+deployment.apps/vitrine configured
+service/vitrine unchanged
+configmap/vitrine-page unchanged
 ...
 Waiting for deployment "vitrine" rollout to finish: 2 out of 3 new replicas have been updated...
 ...

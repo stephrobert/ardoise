@@ -51,6 +51,26 @@ vitrine-56759bc799-m9wcq   1/1     Running   0          50s
 vitrine-6f9c6fddf5-9znk4   0/1     Running   0          40s
 ```
 
+```bash
+kubectl describe endpointslices
+```
+
+```text
+...
+  - Addresses:  10.244.1.16
+    Conditions:
+      Ready:    true
+    TargetRef:  Pod/vitrine-56759bc799-rq8jd
+...
+  - Addresses:  10.244.1.17
+    Conditions:
+      Ready:    false
+    TargetRef:  Pod/vitrine-6f9c6fddf5-z64dt
+...
+```
+
+The Pod that is not ready is in the list, with `Ready: false`: the Service sends it nothing. The `ENDPOINTS` column alone does not say so.
+
 The new Pod runs but is not ready. The update stops there and the three old ones still serve. The cause is at the bottom of `kubectl describe pod <name>`:
 
 ```text

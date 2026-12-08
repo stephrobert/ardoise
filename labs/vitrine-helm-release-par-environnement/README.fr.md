@@ -38,6 +38,16 @@ DESCRIPTION: Install complete
 helm install vitrine-prod ./vitrine -n prod --create-namespace -f vitrine/values-prod.yaml
 ```
 
+```text
+NAME: vitrine-prod
+LAST DEPLOYED: Tue Dec  8 21:16:55 2026
+NAMESPACE: prod
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+```
+
 ## 3. Retrouver ce qui est installé
 
 ```bash

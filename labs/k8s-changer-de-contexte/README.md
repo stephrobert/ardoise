@@ -190,6 +190,18 @@ recette
 kind-boutique
 ```
 
+`get-contexts` lists the contexts of the file. The star marks the one in use:
+
+```bash
+KUBECONFIG=~/essai-kubeconfig kubectl config get-contexts
+```
+
+```text
+CURRENT   NAME            CLUSTER         AUTHINFO        NAMESPACE
+          kind-boutique   kind-boutique   kind-boutique   
+*         recette         recette         recette
+```
+
 The copy uses `recette`. Your `~/.kube/config` still uses `kind-boutique`. In
 a terminal where you run `export KUBECONFIG=~/essai-kubeconfig`, every later
 kubectl command reads the copy, until the terminal closes.
