@@ -8,125 +8,109 @@
 [![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)
 [![Licence : CC BY 4.0](https://img.shields.io/badge/Licence-CC%20BY%204.0-lightgrey.svg)](./LICENSE)
 
-À REMPLIR : un paragraphe. Ce que ce catalogue apprend, et à qui.
+Des labs pour passer de Docker à Kubernetes sur son propre poste, destinés aux
+administrateurs système et aux développeurs qui débutent avec les conteneurs.
 
-## Ce que c'est
+## Ce que vous saurez faire
 
-À REMPLIR : ce qu'un apprenant saura faire à la fin et ne savait pas faire au
-début. Dis-le en capacité, pas en liste de sujets couverts.
+Lancer et dépanner un conteneur, publier un port, désigner une image par son
+digest, puis déployer la même application sur Kubernetes, la mettre à jour,
+revenir en arrière et la livrer avec Helm.
 
-Dis ici pourquoi les labs sont dans cet ordre, si l'ordre compte.
+Les sections se suivent dans l'ordre : Docker, puis « la vitrine » sur
+Kubernetes, puis des labs Kubernetes complémentaires.
 
 ## Prérequis
 
-À REMPLIR, et sois exact : un prérequis absent de cette liste coûte une heure
-de recherche à l'apprenant.
+- Ubuntu, sous WSL2 sur un poste Windows
+- Docker Engine, utilisable sans `sudo`
+- kind, kubectl et Helm 4
+- `git`, [`uv`](https://docs.astral.sh/uv/) et `dsoxlab`
 
-- **Python 3.11+ et [`uv`](https://docs.astral.sh/uv/)**
-- **`git`**
-- **`dsoxlab`**, le moteur, installé en outil autonome (voir plus bas).
-- À REMPLIR : les outils dont les labs ont besoin sur le poste.
+Les labs ont été joués sur Debian 13 avec Docker 29.9.2, kind 0.33.0,
+kubectl 1.37.3, Helm 4.3.3 et dsoxlab 0.11.7. Ils n'ont pas encore été joués
+sous WSL2.
 
-À REMPLIR : si ce catalogue a des labs `vm`, nomme l'hyperviseur, la RAM et le
-disque que les machines demandent. S'il n'en a pas, dis-le : `dsoxlab provision`
-n'est alors jamais appelé, et le dire épargne une question au lecteur.
+Pour kind sous Linux, augmentez cette limite avant le premier cluster :
 
-`dsoxlab doctor` dit ce dont ce dépôt a besoin et ce dont il n'a pas besoin, et
-distingue un contrôle qui a échoué d'un contrôle qu'il n'a pas pu mesurer.
+```bash
+echo 'fs.inotify.max_user_instances=512' | sudo tee /etc/sysctl.d/99-kind.conf
+sudo sysctl --system
+```
+
+Mémoire mesurée sur une machine de 10 Go : 1,6 Go utilisés avec le cluster
+`vitrine` seul, 2,9 Go avec trois clusters.
+
+Aucune machine virtuelle n'est à créer : `dsoxlab provision` ne sert pas ici.
 
 ## Installation
 
-`dsoxlab` est publié sur [PyPI](https://pypi.org/project/dsoxlab/).
-Installe-le en outil autonome, pour qu'il reste hors de ce dépôt :
-
 ```bash
-# 1. La CLI dsoxlab (outil externe, hors de ce dépôt)
 uv tool install dsoxlab
-
-# 2. Ce catalogue de labs
-git clone <ce dépôt>
+git clone https://github.com/stephrobert/ardoise.git
 cd ardoise
-
-# 3. Vérifier que le contrat est valide
-dsoxlab validate-structure
+dsoxlab doctor
 ```
 
-### Votre premier lab, en cinq minutes
+## Jouer un lab
+
+Lancez les commandes depuis le dossier du catalogue.
 
 ```bash
-export LAB_HOME=$PWD
-dsoxlab list-labs                # le catalogue, dans l'ordre pédagogique
-dsoxlab start       <id>           # poser l'état de départ
-dsoxlab challenge <id>           # lire la mission
-dsoxlab check     <id>           # lancer les tests, enregistrer le score
+dsoxlab list-labs               # les labs, dans l'ordre
+dsoxlab start <lab>             # préparer le lab et ouvrir son terminal
+dsoxlab course <lab>            # lire le cours
+dsoxlab challenge <lab>         # lire la mission
+dsoxlab hint <lab>              # demander un indice
+dsoxlab check <lab>             # vérifier
+dsoxlab clean <lab>             # retirer ce que le lab a créé
 ```
 
-C'est `run` qui prépare le lab. Un `check` joué sur un lab jamais démarré ne
-mesure rien, et le dit au lieu d'enregistrer un 0.
-
-### Garder à jour
-
-```bash
-uv tool upgrade dsoxlab        # le moteur, publié sur PyPI
-git -C <ce dépôt> pull         # le catalogue
-```
-
-Le moteur et le catalogue avancent indépendamment : un nouveau `dsoxlab` ne
-demande jamais de recloner les labs, et de nouveaux labs ne demandent jamais de
-mettre l'outil à jour, tant que la version du contrat correspond.
-
-## Comment ça marche
-
-### Le moteur, documenté là où il vit
-
-Ce catalogue se joue avec `dsoxlab`, qui documente lui-même son contrat et ses
-commandes. Ce README ne les répète pas, pour ne pas dériver quand le moteur
-change (issue dsoxlab #201) :
-
-- le contrat : `meta.yml`, `lab.yaml`, `lab.<langue>.yaml`, les runtimes et
-  leurs champs : [contrat](https://github.com/stephrobert/dsoxlab/blob/main/docs/contract-v1.fr.md) ;
-- les commandes et la vie d'un lab, de `run` à `check` :
-  [commandes](https://github.com/stephrobert/dsoxlab/blob/main/docs/commands.fr.md) et [jouer un lab](https://github.com/stephrobert/dsoxlab/blob/main/docs/learner.fr.md) ;
-- écrire un lab, et ce que contrôle `validate-structure` :
-  [guide de l'auteur](https://github.com/stephrobert/dsoxlab/blob/main/docs/catalog-author.fr.md).
-
-### Les runtimes
-
-À REMPLIR : une ligne par runtime réellement employé par ce catalogue, et ce
-qu'il demande au poste.
-
-| Runtime | Ce que le lab demande |
-|---|---|
-| `shell` | un terminal, et À REMPLIR |
-
-### Le modèle de validation
-
-La validation **prouve l'état, elle ne fait pas confiance à l'apprenant**.
-Chaque lab porte des tests `pytest` sous `challenge/tests/` qui lisent ce que
-le système contient, jamais ce qu'un fichier contient ni quelles commandes ont
-été tapées.
-
-Et un lab est prouvé **dans les deux sens** : les tests doivent échouer avant
-le travail et passer après. Un test vert avant le travail n'est pas un test,
-c'est une hypothèse sur le setup.
-
-À REMPLIR : où vivent les solutions de référence, et si elles sont chiffrées.
-Une solution livrée en clair gâche le lab, et git la garde pour toujours.
-
-### Score, indices, avancement
-
-`check` enregistre un score (tests réussis sur total, moins le coût des indices
-révélés). Les indices sont **en base64** dans `challenge/hints.yaml`, pour qu'on
-n'y accède pas en ouvrant le fichier, et leur coût croît avec leur précision.
-L'historique vit dans une base SQLite **locale à ce dépôt**.
-
-Une exécution qui n'a rien mesuré n'est ni une réussite ni un échec : si tous
-les tests collectés skippent, `check` n'enregistre aucune note et dit pourquoi.
-Un 0 accuserait le lab de ce qui manque au poste.
+Les labs Kubernetes `vitrine-*` partagent un cluster kind nommé `vitrine`, qui
+reste en place d'un lab à l'autre.
 
 ## Catalogue
 
-À REMPLIR : une sous-section par section du `meta.yml`, avec ses labs.
+### Docker sur le poste
+
+| Lab | Sujet |
+|---|---|
+| `docker-premier-conteneur` | Lancer, arrêter, supprimer : trois verbes qui ne se recouvrent pas |
+| `docker-cycle-de-vie` | Le cycle de vie : redémarrer n'est pas recréer |
+| `docker-garder-ses-donnees` | Garder les données d'un conteneur |
+| `docker-publier-un-port` | Publier un port |
+| `docker-inspecter-un-conteneur` | Interroger un conteneur en marche |
+| `docker-configurer-un-conteneur` | Configurer un conteneur de l'extérieur |
+| `docker-image-tag-et-digest` | Tag, digest et latest |
+| `docker-construire-une-image` | Construire sa propre image |
+| `docker-challenge-vitrine` | Livrer la vitrine sur le poste : challenge |
+
+### La vitrine, du Pod à Helm
+
+| Lab | Sujet |
+|---|---|
+| `vitrine-premier-contact` | Faire connaissance avec le cluster vitrine |
+| `vitrine-pod-seul` | Un Pod seul ne revient pas |
+| `vitrine-deployment` | Décrire trois Pods et laisser Kubernetes les tenir |
+| `vitrine-service-et-port-forward` | Joindre la vitrine par un Service |
+| `vitrine-configmap-et-secret` | Sortir le message de l'image |
+| `vitrine-probes` | Dire à Kubernetes quand la vitrine sait répondre |
+| `vitrine-rolling-update-et-retour` | Livrer une version, la casser, revenir |
+| `vitrine-helm-chart-et-rendu` | Compléter le chart et afficher le rendu |
+| `vitrine-helm-release-par-environnement` | Un chart, deux releases |
+| `vitrine-helm-upgrade-et-rollback` | Mettre à jour, revenir, puis corriger le fichier |
+| `vitrine-challenge-final` | Reprendre la vitrine : challenge final |
+
+### Kubernetes sur kind
+
+| Lab | Sujet |
+|---|---|
+| `k8s-creer-un-cluster-kind` | Créer un cluster kind multi-nœuds |
+| `k8s-premier-deploiement` | Déployer, exposer et mettre à l'échelle une première application |
+| `k8s-changer-de-contexte` | Changer de contexte et fixer le namespace par défaut |
+| `k8s-observer-la-reconciliation` | Observer la réconciliation du control plane |
+| `cka-deployment-rollout-rollback` | Revenir en arrière sur un déploiement bloqué, puis livrer la bonne version |
+| `k8s-challenge-premier-deploiement` | Livrer la vitrine et remettre le stock en marche |
 
 ## Contribuer
 

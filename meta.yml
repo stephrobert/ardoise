@@ -7,7 +7,7 @@ schema_version: 1
 repo:
   id: ardoise
   category: ardoise
-  title: "From the Windows workstation to cloud native: classroom labs"
+  title: "From Docker to Kubernetes: classroom labs"
   description: |
     The labs of the two-day classroom session, all in runtime shell: they run
     on the trainee's workstation (Ubuntu under WSL2, Docker in WSL), with no

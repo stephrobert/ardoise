@@ -7,7 +7,7 @@
 # titres de sections tels qu'ils sont écrits dans `meta.yml`.
 
 repo:
-  title: "Du poste Windows au cloud native : les labs de la salle"
+  title: "De Docker à Kubernetes : les labs de la salle"
   description: |
     Les labs de la session de deux jours en salle, tous en runtime shell : ils
     tournent sur le poste du stagiaire (Ubuntu sous WSL2, Docker dans WSL),
