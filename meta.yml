@@ -32,6 +32,11 @@ repo:
 #       distro: alma10
 
 sections:
+  - id: docker
+    title: Docker on the workstation
+    description: First containers with the workstation's own Docker.
+    labs:
+      - docker-premier-conteneur
   - id: kubernetes
     title: Kubernetes on kind
     description: A first cluster, a first deployment, contexts, reconciliation, a rollback, and the challenge.

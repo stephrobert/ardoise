@@ -1,0 +1,24 @@
+# Copie en runtime shell du lab docker-premier-conteneur de
+# containers-dsoxlab-training : il tourne sur le Docker du poste (WSL2), sans VM.
+id: docker-premier-conteneur
+title: "Run, stop, remove: three verbs that do not overlap"
+level: c1
+section: docker
+difficulty: beginner
+description: "Three containers end in three states: one runs, another is stopped but still exists, the last one is gone."
+skills:
+  - docker
+  - cli
+  - cycle-de-vie
+distros:
+  - ubuntu24
+  - debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/#comment-lister-arrêter-et-supprimer-un-conteneur-
+lab_type: lab
+estimated_time: 15m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
