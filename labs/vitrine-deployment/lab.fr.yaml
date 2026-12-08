@@ -1,0 +1,9 @@
+title: Décrire trois Pods et laisser Kubernetes les tenir
+description: Appliquer le Deployment vitrine depuis son fichier, supprimer un Pod, changer le chiffre à la main, puis laisser le fichier reprendre la main.
+criteria:
+- id: le-deployment
+  label: Le Deployment vitrine fait tourner trois Pods depuis le fichier
+- id: un-pod-remplace
+  label: Un Pod a été supprimé et remplacé
+- id: le-fichier-gagne
+  label: Un passage à 5 à la main a été annulé par le fichier

@@ -1,0 +1,9 @@
+title: Faire connaissance avec le cluster vitrine
+description: Lire les nœuds du cluster kind vitrine, les retrouver en conteneurs Docker, et lire les Pods du control plane.
+criteria:
+- id: les-noeuds
+  label: Les trois nœuds du cluster ont été lus
+- id: les-conteneurs
+  label: Les nœuds ont été retrouvés parmi les conteneurs Docker
+- id: le-control-plane
+  label: Les Pods du control plane ont été lus

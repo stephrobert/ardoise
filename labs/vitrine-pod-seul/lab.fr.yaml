@@ -1,0 +1,9 @@
+title: Un Pod seul ne revient pas
+description: Lancer la vitrine en Pod seul, lire son IP, la supprimer, et constater que rien ne la remplace.
+criteria:
+- id: le-pod-a-tourne
+  label: Le Pod vitrine a tourné sur l'image épinglée
+- id: son-adresse
+  label: Son adresse IP a été relevée
+- id: il-ne-revient-pas
+  label: Le Pod a été supprimé et rien ne l'a remplacé

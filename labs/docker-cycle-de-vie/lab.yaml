@@ -1,0 +1,23 @@
+# Copie en runtime shell du lab docker-cycle-de-vie de
+# containers-dsoxlab-training : il tourne sur le Docker du poste (WSL2), sans VM.
+id: docker-cycle-de-vie
+title: 'The life cycle: restarting is not recreating'
+level: c3
+description: 'Move through a container''s states without starting over: restart the sleeping one keeping its identity and its data, pause the other, and read an exit code.'
+skills:
+- docker
+- cycle-de-vie
+- etats
+distros:
+- ubuntu24
+- debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cycle-de-vie-et-signaux/
+lab_type: lab
+estimated_time: 30m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+section: docker

@@ -1,0 +1,23 @@
+# Copie en runtime shell du lab docker-inspecter-un-conteneur de
+# containers-dsoxlab-training : il tourne sur le Docker du poste (WSL2), sans VM.
+id: docker-inspecter-un-conteneur
+title: Interrogate a running container
+level: c3
+description: 'Get out of a running container what nothing on the host says: a token from its logs, the address the engine gave it, the port it publishes, and a file it wrote after starting.'
+skills:
+- docker
+- inspection
+- depannage
+distros:
+- ubuntu24
+- debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+lab_type: lab
+estimated_time: 30m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+section: docker

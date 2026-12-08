@@ -1,0 +1,136 @@
+---
+# Joué par `dsoxlab run` sur le poste de l'apprenant, sans sudo.
+- name: Préparer le lab docker-inspecter-un-conteneur
+  hosts: localhost
+  gather_facts: false
+  vars:
+    image_epinglee: "alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a"
+    tag_local: lab-inspection:1.0
+    noms: [greffier]
+    marque: "{{ lab_state_dir }}/alpine-a-retirer"
+    entree: |
+      set -e
+      jeton=$(od -An -tx1 -N6 /dev/urandom | tr -d ' \n')
+      sequence=$(od -An -tx1 -N4 /dev/urandom | tr -d ' \n')
+      mkdir -p /var/log/greffier
+      printf 'greffier: trace d execution\nsequence=%s\n' "$sequence" \
+        > /var/log/greffier/trace.log
+      echo "greffier: demarrage"
+      echo "greffier: configuration relue"
+      echo "greffier: 3 abonnes charges"
+      echo "greffier: jeton-de-session=$jeton"
+      echo "greffier: pret, en attente"
+      exec sleep infinity
+  tasks:
+    - name: Vérifier que Docker répond sans sudo
+      ansible.builtin.command: docker version
+      register: moteur
+      changed_when: false
+      failed_when: false
+
+    - name: Exiger un Docker joignable sans sudo
+      ansible.builtin.assert:
+        that: moteur.rc == 0
+        fail_msg: >-
+          Docker ne répond pas sans sudo. Démarrez-le, et ajoutez votre compte au
+          groupe docker (sudo usermod -aG docker $USER, puis nouvelle session).
+        quiet: true
+
+    - name: Lister les conteneurs du poste
+      ansible.builtin.command: docker ps -a --format '{{ "{{" }}.Names{{ "}}" }} {{ "{{" }}.Image{{ "}}" }}'
+      register: presents
+      changed_when: false
+
+    # Le poste est celui de l'apprenant : on ne détruit pas ses conteneurs. Pas de
+    # boucle ici : dsoxlab n'afficherait pas le message d'un échec sur un élément.
+    - name: Repérer les conteneurs de même nom qui ne viennent pas du lab
+      ansible.builtin.set_fact:
+        etrangers: >-
+          {{ presents.stdout_lines | map('split') | selectattr(0, 'in', noms)
+             | rejectattr(1, 'equalto', tag_local) | map('first') | list }}
+
+    - name: Refuser d'écraser ces conteneurs
+      ansible.builtin.assert:
+        that: etrangers | length == 0
+        fail_msg: >-
+          Ces conteneurs existent déjà et ne viennent pas de ce lab :
+          {{ etrangers | join(', ') }}. Renommez-les (docker rename) ou
+          supprimez-les, puis relancez.
+        quiet: true
+
+    - name: Retirer les conteneurs de ce lab, reconnus à leur image
+      ansible.builtin.command: docker rm -f {{ item.split()[0] }}
+      loop: "{{ presents.stdout_lines }}"
+      when:
+        - item.split()[0] in noms
+        - item.split()[1] == tag_local
+      changed_when: true
+
+    - name: Noter si l'image Alpine était déjà là
+      ansible.builtin.command: docker image inspect {{ image_epinglee }}
+      register: alpine
+      changed_when: false
+      failed_when: false
+
+    - name: Retenir qu'il faudra retirer Alpine au nettoyage
+      ansible.builtin.copy:
+        dest: "{{ marque }}"
+        content: ""
+        mode: "0600"
+      when: alpine.rc != 0
+
+    - name: Tirer l'image du lab
+      ansible.builtin.command: docker pull {{ image_epinglee }}
+      changed_when: true
+
+    - name: Lui donner un nom court
+      ansible.builtin.command: docker tag {{ image_epinglee }} {{ tag_local }}
+      changed_when: true
+
+    - name: Créer le répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Retirer une trace laissée par un passage précédent
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/trace.log"
+        state: absent
+
+    # Le conteneur tire lui-même ses valeurs, et le moteur choisit le port :
+    # aucune réponse n'est écrite dans le dépôt. Le port n'écoute que sur
+    # 127.0.0.1, puisque le lab tourne sur le poste.
+    - name: Lancer greffier
+      ansible.builtin.command:
+        argv:
+          - docker
+          - run
+          - -d
+          - --name
+          - greffier
+          - -p
+          - "127.0.0.1:0:80"
+          - "{{ tag_local }}"
+          - sh
+          - -c
+          - "{{ entree }}"
+      changed_when: true
+
+    - name: Attendre que greffier ait écrit son jeton
+      ansible.builtin.command: docker logs greffier
+      register: attente
+      until: "'jeton-de-session=' in attente.stdout"
+      retries: 15
+      delay: 2
+      changed_when: false
+
+    - name: Déposer le formulaire de réponses
+      ansible.builtin.copy:
+        dest: "{{ lab_workdir }}/reponses.txt"
+        mode: "0644"
+        content: |
+          # Une ligne par entree, sans espace autour du signe egal.
+          jeton=
+          adresse=
+          port=
