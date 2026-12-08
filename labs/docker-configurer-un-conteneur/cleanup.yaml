@@ -1,0 +1,11 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Défaire le lab docker-configurer-un-conteneur
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [affiche, essai-env, essai-page]
+        images: ['nginx', 'sha256:', 'alpine']

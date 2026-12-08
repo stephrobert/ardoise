@@ -1,0 +1,58 @@
+id: docker-challenge-vitrine
+title: "Ship the storefront on your machine: challenge"
+level: c2
+section: docker
+difficulty: beginner
+description: "Ship a complete web server and bring back a container stopped on an error."
+skills:
+- docker
+- ports
+- volumes
+- diagnostic
+distros:
+- ubuntu24
+- debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+lab_type: challenge
+exam_passing_score: 70
+exam_blocking_checks:
+- test_la_page_est_servie
+- test_le_comptoir_est_remis_en_service
+estimated_time: 25m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: image
+  label: "etal runs the requested image, by digest"
+  tests:
+  - test_etal_tourne_sur_l_image_demandee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: page
+  label: "Your page answers on port 8401"
+  tests:
+  - test_la_page_est_servie
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: volume
+  label: "The volume etal-donnees is mounted on /donnees"
+  tests:
+  - test_le_volume_est_attache
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: comptoir
+  label: "comptoir runs again, without being recreated"
+  tests:
+  - test_le_comptoir_est_remis_en_service
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: cause
+  label: "The cause of the failure is recorded"
+  tests:
+  - test_la_cause_est_notee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/

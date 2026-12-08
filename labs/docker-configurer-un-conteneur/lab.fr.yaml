@@ -1,0 +1,11 @@
+title: "Configurer un conteneur de l'extérieur"
+description: "Changer un réglage et une page sans reconstruire l'image."
+criteria:
+- id: page
+  label: "affiche sert la page demandée sur le port 8211"
+- id: variable
+  label: "affiche a la variable SERVICE=guichet"
+- id: montage
+  label: "La page vient de votre dossier page"
+- id: lecture-seule
+  label: "Le montage est en lecture seule"
