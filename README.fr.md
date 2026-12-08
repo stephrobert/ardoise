@@ -52,6 +52,18 @@ cd ardoise
 dsoxlab doctor
 ```
 
+## Télécharger les images d'avance
+
+À lancer une fois, Docker démarré, avec une bonne connexion :
+
+```bash
+python3 scripts/precharger-les-images.py
+```
+
+Le script lit dans les labs les images à télécharger, dont celle des nœuds kind.
+Il peut être relancé. Les nœuds du cluster Kubernetes téléchargent ensuite
+eux-mêmes les images de leurs Pods.
+
 ## Jouer un lab
 
 Lancez les commandes depuis le dossier du catalogue.

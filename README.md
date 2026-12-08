@@ -52,6 +52,18 @@ cd ardoise
 dsoxlab doctor
 ```
 
+## Download the images in advance
+
+Run it once, with Docker started and a good connection:
+
+```bash
+python3 scripts/precharger-les-images.py
+```
+
+The script reads from the labs the images to download, including the kind node
+image. You can run it again. The nodes of the Kubernetes cluster later download
+the images of their Pods themselves. Its messages are in French.
+
 ## Play a lab
 
 Run the commands from the catalog folder.
