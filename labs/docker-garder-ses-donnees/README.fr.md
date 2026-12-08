@@ -2,7 +2,7 @@
 
 Vous supprimez un conteneur et vous le recréez. Que reste-t-il de ce qu'il avait écrit ?
 
-Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/).
 
 ## 🔧 Avant de commencer
 

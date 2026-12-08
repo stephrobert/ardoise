@@ -2,7 +2,7 @@
 
 A server runs in a container and your browser cannot see it. You will make it reachable.
 
-Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/publier-un-port/).
 
 ## 🔧 Before you start
 

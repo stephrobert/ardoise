@@ -2,7 +2,7 @@
 
 Jusqu'ici la page venait d'un fichier de votre poste. Pour la livrer ailleurs, elle doit être dans l'image.
 
-Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/ecrire-dockerfile/).
 
 ## 🔧 Avant de commencer
 

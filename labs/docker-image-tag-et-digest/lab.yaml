@@ -11,7 +11,7 @@ skills:
 distros:
 - ubuntu24
 - debian13
-doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+doc_url: https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/epingler-et-livrer-hors-ligne/
 lab_type: lab
 estimated_time: 25m
 runtime:
@@ -26,22 +26,22 @@ criteria:
   tests:
   - test_fige_est_lance_par_digest
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+  - https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/epingler-et-livrer-hors-ligne/
 - id: stable
   label: "lab-web:stable names nginx 1.30.5"
   tests:
   - test_le_tag_stable_designe_la_bonne_image
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+  - https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/epingler-et-livrer-hors-ligne/
 - id: ancien
   label: "The container left on the old version is named"
   tests:
   - test_l_ancien_est_identifie
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+  - https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/epingler-et-livrer-hors-ligne/
 - id: version
   label: "Its version is recorded"
   tests:
   - test_la_version_est_relevee
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+  - https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/epingler-et-livrer-hors-ligne/

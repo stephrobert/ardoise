@@ -2,7 +2,7 @@
 
 Un conteneur doit en joindre un autre. Quelle adresse lui donner ? Son nom, à condition d'être sur le bon réseau.
 
-Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/network/).
 
 ## 🔧 Avant de commencer
 

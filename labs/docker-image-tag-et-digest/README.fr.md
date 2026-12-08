@@ -2,7 +2,7 @@
 
 Deux conteneurs lancés sous le même nom d'image peuvent exécuter deux versions différentes.
 
-Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/).
+Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/epingler-et-livrer-hors-ligne/).
 
 ## 🔧 Avant de commencer
 
@@ -35,6 +35,8 @@ docker run -d --name essai-digest nginx:1.29.8@sha256:1881968aff6f7cdcc4b888c00a
 ## 2. Déplacer un tag
 
 `docker tag` pose un nom de plus sur une image. Posez `essai-web:prod` sur la 1.29.8 et lancez un conteneur :
+
+Ici, on désigne volontairement l'image par son tag seul : c'est ce qui permet de voir le tag changer de contenu.
 
 ```bash
 docker tag nginx:1.29.8 essai-web:prod
@@ -71,8 +73,9 @@ docker ps --filter name=essai-
 
 ```text
 CONTAINER ID   IMAGE            ...   NAMES
-3621532a5536   essai-web:prod   ...   essai-neuf
-a7263c51fb1f   1881968aff6f     ...   essai-ancien
+2f4c1bb77296   essai-web:prod   ...   essai-neuf
+7afc73e46687   1881968aff6f     ...   essai-ancien
+6107513e121b   nginx:1.29.8     ...   essai-digest
 ```
 
 Pour l'ancien conteneur, Docker n'affiche plus le nom, qui désigne désormais autre chose, mais l'identifiant de son image.

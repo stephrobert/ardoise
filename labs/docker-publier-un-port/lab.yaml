@@ -11,7 +11,7 @@ skills:
 distros:
 - ubuntu24
 - debian13
-doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/publier-un-port/
 lab_type: lab
 estimated_time: 25m
 runtime:
@@ -26,22 +26,22 @@ criteria:
   tests:
   - test_guichet_repond
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/publier-un-port/
 - id: reserve
   label: "reserve runs without any published port"
   tests:
   - test_reserve_n_est_pas_publie
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/publier-un-port/
 - id: caisse
   label: "caisse answers on port 8112"
   tests:
   - test_caisse_repond
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/publier-un-port/
 - id: local
   label: "caisse is published on 127.0.0.1 only"
   tests:
   - test_caisse_reste_sur_le_poste
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/publier-un-port/

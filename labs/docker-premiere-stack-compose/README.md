@@ -2,7 +2,7 @@
 
 Starting two containers by hand means two long commands to remember. One file replaces them.
 
-Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/docker-compose/).
 
 ## 🔧 Before you start
 

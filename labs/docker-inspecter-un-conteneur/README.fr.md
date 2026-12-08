@@ -19,7 +19,7 @@ identifiants, dates et durées seront différents.
 ## ▶️ Lancer un serveur d'essai
 
 ```bash
-docker run -d --name essai-web -e MODE=demo -p 8099:80 nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+docker run -d --name essai-web -e MODE=demo -p 8099:80 nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
 ```
 
 `-e` donne une variable d'environnement. `-p 8099:80` relie le port 8099 de la
@@ -31,7 +31,7 @@ curl -I http://localhost:8099
 
 ```text
 HTTP/1.1 200 OK
-Server: nginx/1.30.8
+Server: nginx/1.30.5
 ...
 ```
 
@@ -67,25 +67,34 @@ puis en IPv6.
 
 ## 🌐 3. Quelle est son adresse ?
 
-`docker inspect` affiche toute la fiche du conteneur, qui est longue. `--format`
-choisit une seule information, en suivant son chemin dans la fiche :
+`docker inspect` affiche toute la fiche du conteneur :
 
 ```bash
-docker inspect essai-web --format '{{.NetworkSettings.Networks.bridge.IPAddress}}'
+docker inspect essai-web
 ```
+
+La fiche est longue. Remontez dans le terminal jusqu'à la partie `NetworkSettings`,
+presque à la fin. L'adresse est à la ligne `IPAddress` du réseau `bridge`, le réseau
+par défaut :
 
 ```text
-172.17.0.2
+            "Networks": {
+                "bridge": {
+                    ...
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    ...
 ```
 
-`bridge` est le nom du réseau par défaut. La même méthode lit les variables :
-
-```bash
-docker inspect essai-web --format '{{.Config.Env}}'
-```
+Dans la même fiche, la partie `Config` liste les variables d'environnement :
 
 ```text
-[MODE=demo PATH=/usr/local/sbin:/usr/local/bin:... NGINX_VERSION=1.30.8 ...]
+            "Env": [
+                "MODE=demo",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.30.5",
+                ...
+            ],
 ```
 
 Les variables s'affichent en clair : n'y mettez pas de mot de passe.
@@ -126,7 +135,6 @@ conteneur.
 
 ```bash
 docker rm -f essai-web
-docker rmi nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 rm nginx.conf
 ```
 

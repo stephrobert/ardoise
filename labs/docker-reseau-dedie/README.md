@@ -2,7 +2,7 @@
 
 One container must reach another. Which address? Its name, provided they are on the right network.
 
-Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/network/).
 
 ## 🔧 Before you start
 

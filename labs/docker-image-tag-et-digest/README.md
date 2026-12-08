@@ -2,7 +2,7 @@
 
 Two containers started under the same image name can run two different versions.
 
-Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/).
+Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/epingler-et-livrer-hors-ligne/).
 
 ## 🔧 Before you start
 
@@ -35,6 +35,8 @@ docker run -d --name essai-digest nginx:1.29.8@sha256:1881968aff6f7cdcc4b888c00a
 ## 2. Move a tag
 
 `docker tag` puts one more name on an image. Put `essai-web:prod` on 1.29.8 and start a container:
+
+Here the image is named by its tag alone on purpose: this is how you see a tag move to another content.
 
 ```bash
 docker tag nginx:1.29.8 essai-web:prod
@@ -71,8 +73,9 @@ docker ps --filter name=essai-
 
 ```text
 CONTAINER ID   IMAGE            ...   NAMES
-3621532a5536   essai-web:prod   ...   essai-neuf
-a7263c51fb1f   1881968aff6f     ...   essai-ancien
+2f4c1bb77296   essai-web:prod   ...   essai-neuf
+7afc73e46687   1881968aff6f     ...   essai-ancien
+6107513e121b   nginx:1.29.8     ...   essai-digest
 ```
 
 For the old container Docker no longer shows the name, which now means something else, but the identifier of its image.

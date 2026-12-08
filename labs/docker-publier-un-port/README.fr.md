@@ -2,7 +2,7 @@
 
 Un serveur tourne dans un conteneur, et votre navigateur ne le voit pas. Vous allez le rendre joignable.
 
-Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/publier-un-port/).
 
 ## 🔧 Avant de commencer
 
