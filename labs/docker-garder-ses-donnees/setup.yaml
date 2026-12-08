@@ -1,0 +1,38 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Préparer le lab docker-garder-ses-donnees
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [registre, brouillon]
+        images: ['nginx', 'sha256:', 'alpine']
+
+    - name: Précharger alpine:3.24
+      ansible.builtin.command: docker pull -q alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+      changed_when: true
+
+    - name: Repartir de volumes neufs
+      ansible.builtin.command: docker volume rm -f lab-registre lab-brouillon
+      changed_when: true
+
+    - name: Tirer un contenu au sort
+      ansible.builtin.set_fact:
+        contenu: "clients-{{ 999999 | random(start=100000) }}"
+
+    - name: Le retenir pour la correction
+      ansible.builtin.copy:
+        dest: "{{ lab_state_dir }}/contenu"
+        content: "{{ contenu }}"
+        mode: "0600"
+
+    - name: Remplir le volume du registre, puis supprimer le conteneur
+      ansible.builtin.command:
+        argv: [docker, run, --rm, -v, "lab-registre:/donnees", "alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf", sh, -c, "echo {{ contenu }} > /donnees/clients.txt"]
+      changed_when: true
+
+    - name: Lancer brouillon, avec son volume
+      ansible.builtin.command: docker run -d --name brouillon -v lab-brouillon:/donnees alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf sleep infinity
+      changed_when: true

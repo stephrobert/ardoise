@@ -1,0 +1,15 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Défaire le lab docker-garder-ses-donnees
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [registre, brouillon, essai-note]
+        images: ['nginx', 'sha256:', 'alpine']
+
+    - name: Retirer les volumes du lab
+      ansible.builtin.command: docker volume rm -f lab-registre lab-brouillon essai-donnees
+      changed_when: true

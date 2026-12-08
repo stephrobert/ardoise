@@ -1,0 +1,11 @@
+title: "Garder les données d'un conteneur"
+description: "Voir ce qu'un conteneur supprimé emporte, et ce qu'un volume garde."
+criteria:
+- id: recree
+  label: "registre tourne avec le volume lab-registre sur /donnees"
+- id: donnees
+  label: "registre retrouve le fichier d'origine"
+- id: brouillon
+  label: "brouillon est supprimé"
+- id: volume
+  label: "Le volume de brouillon est gardé"

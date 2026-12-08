@@ -1,0 +1,18 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Défaire le lab docker-construire-une-image
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [livre, essai-un, essai-deux]
+        images: ['lab-livre', 'essai-image', 'sha256:', '[0-9a-f]{12}']
+
+    - name: Retirer les images construites
+      ansible.builtin.command: docker rmi {{ item }}
+      loop: [lab-livre:1.0, essai-image:1.0, essai-image:1.1]
+      register: retrait
+      changed_when: retrait.rc == 0
+      failed_when: false

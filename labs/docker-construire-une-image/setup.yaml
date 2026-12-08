@@ -1,0 +1,31 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Préparer le lab docker-construire-une-image
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [livre]
+        images: ['lab-livre', 'sha256:']
+
+    - name: Précharger nginx:1.30.5
+      ansible.builtin.command: docker pull -q nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
+      changed_when: true
+
+    - name: Repartir sans Dockerfile
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/Dockerfile"
+        state: absent
+
+    - name: Repartir sans index.html
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/index.html"
+        state: absent
+
+    - name: Retirer l'image d'un passage précédent
+      ansible.builtin.command: docker rmi lab-livre:1.0
+      register: retrait
+      changed_when: retrait.rc == 0
+      failed_when: false
