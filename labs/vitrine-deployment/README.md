@@ -114,6 +114,15 @@ kubectl scale deployment vitrine --replicas=5
 kubectl get pods
 ```
 
+```text
+NAME                      READY   STATUS    RESTARTS   AGE
+vitrine-5769966d8-477gs   1/1     Running   0          8s
+vitrine-5769966d8-69mth   1/1     Running   0          21s
+vitrine-5769966d8-gc9wk   1/1     Running   0          21s
+vitrine-5769966d8-k6vwb   1/1     Running   0          8s
+vitrine-5769966d8-m7nr7   1/1     Running   0          21s
+```
+
 Five Pods. Apply the file again, which still says 3:
 
 ```bash
