@@ -1,0 +1,62 @@
+id: vitrine-challenge-final
+title: "Take over the vitrine: final challenge"
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Point kubectl at production, bring the broken release back, fix its values file, update staging and protect a kubeconfig.
+skills:
+- kubeconfig
+- helm-rollback
+- helm-upgrade
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: challenge
+exam_passing_score: 70
+exam_blocking_checks:
+- test_la_production_est_saine
+- test_le_kubeconfig_recu_est_protege
+estimated_time: 25m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - vitrine/Chart.yaml
+  - vitrine/values.yaml
+  - vitrine/values-recette.yaml
+  - vitrine/values-prod.yaml
+  - vitrine/templates/app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: le-contexte
+  label: "The active context is kind-vitrine, default namespace prod"
+  tests:
+  - test_le_contexte_vise_la_production
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: la-production
+  label: "Production runs three up-to-date, available Pods"
+  tests:
+  - test_la_production_est_saine
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: le-fichier
+  label: "values-prod.yaml is fixed and matches the release"
+  tests:
+  - test_le_fichier_de_production_est_corrige
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: la-recette
+  label: "Staging shows the new message"
+  tests:
+  - test_la_recette_affiche_le_nouveau_message
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: le-kubeconfig
+  label: "~/.kube/vitrine.yaml is readable by its owner only"
+  tests:
+  - test_le_kubeconfig_recu_est_protege
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

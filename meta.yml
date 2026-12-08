@@ -53,6 +53,7 @@ sections:
       - vitrine-helm-chart-et-rendu
       - vitrine-helm-release-par-environnement
       - vitrine-helm-upgrade-et-rollback
+      - vitrine-challenge-final
   - id: kubernetes
     title: Kubernetes on kind
     description: A first cluster, a first deployment, contexts, reconciliation, a rollback, and the challenge.

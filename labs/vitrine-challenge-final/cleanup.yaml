@@ -1,0 +1,31 @@
+---
+# Joué par `dsoxlab clean` : retire recette et prod, rend les kubeconfigs d'avant
+# le challenge. Le cluster vitrine reste.
+- name: Nettoyer le challenge vitrine-challenge-final
+  hosts: localhost
+  gather_facts: false
+  vars:
+    kube: "{{ lookup('env', 'HOME') }}/.kube"
+  tasks:
+    - name: Supprimer les namespaces du challenge
+      ansible.builtin.shell:
+        cmd: |
+          kind get kubeconfig --name vitrine > "{{ lab_state_dir }}/nettoyage.kubeconfig" || exit 0
+          kubectl --kubeconfig "{{ lab_state_dir }}/nettoyage.kubeconfig" delete namespace recette prod --ignore-not-found --wait=false
+        executable: /bin/bash
+      changed_when: true
+      failed_when: false
+
+    - name: Rendre les kubeconfigs d'avant le challenge
+      ansible.builtin.shell:
+        cmd: |
+          set -eu
+          for nom in config vitrine.yaml; do
+            if [ -e "{{ lab_state_dir }}/$nom.avant" ]; then
+              mv -f "{{ lab_state_dir }}/$nom.avant" "{{ kube }}/$nom"
+            elif [ -e "{{ lab_state_dir }}/$nom.absent" ]; then
+              rm -f "{{ kube }}/$nom" "{{ lab_state_dir }}/$nom.absent"
+            fi
+          done
+        executable: /bin/bash
+      changed_when: true
