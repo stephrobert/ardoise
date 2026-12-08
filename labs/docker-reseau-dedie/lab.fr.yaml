@@ -1,0 +1,11 @@
+title: "Se parler par son nom"
+description: "Faire communiquer deux conteneurs par leur nom."
+criteria:
+- id: reseau
+  label: "Le réseau lab-reseau existe"
+- id: branche
+  label: "annuaire est sur lab-reseau"
+- id: nom
+  label: "visiteur joint annuaire par son nom"
+- id: neuf
+  label: "neuf tourne sur lab-reseau seulement"

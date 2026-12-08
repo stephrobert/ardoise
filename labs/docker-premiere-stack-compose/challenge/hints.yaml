@@ -1,0 +1,9 @@
+# Indices encodés en base64.
+points: 100
+hints:
+- text_fr: UmVwYXJ0ZXogZHUgZmljaGllciBkdSBjb3VycyA6IGNoYW5nZXogbGUgcG9ydCwgbGEgcGFnZSBldCBham91dGV6IG5hbWUu
+  text_en: U3RhcnQgZnJvbSB0aGUgY291cnNlIGZpbGU6IGNoYW5nZSB0aGUgcG9ydCwgdGhlIHBhZ2UsIGFuZCBhZGQgbmFtZS4=
+  cost: 5
+- text_fr: bmFtZSBzZSBwbGFjZSB0b3V0IMOgIGdhdWNoZSwgYXUgbcOqbWUgbml2ZWF1IHF1ZSBzZXJ2aWNlcy4=
+  text_en: bmFtZSBnb2VzIGF0IHRoZSBmYXIgbGVmdCwgc2FtZSBsZXZlbCBhcyBzZXJ2aWNlcy4=
+  cost: 5

@@ -1,0 +1,46 @@
+id: docker-reseau-dedie
+title: "Talk to each other by name"
+level: c2
+section: docker
+difficulty: beginner
+description: "Make two containers talk by name."
+skills:
+- docker
+- reseau
+distros:
+- ubuntu24
+- debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+lab_type: lab
+estimated_time: 15m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: reseau
+  label: "The network lab-reseau exists"
+  tests:
+  - test_le_reseau_existe
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: branche
+  label: "annuaire is on lab-reseau"
+  tests:
+  - test_annuaire_est_branche
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: nom
+  label: "visiteur reaches annuaire by name"
+  tests:
+  - test_visiteur_joint_annuaire_par_son_nom
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: neuf
+  label: "neuf runs on lab-reseau only"
+  tests:
+  - test_neuf_est_lance_sur_le_reseau
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/

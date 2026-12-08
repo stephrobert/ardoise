@@ -1,0 +1,46 @@
+id: docker-premiere-stack-compose
+title: "A first Compose stack"
+level: c2
+section: docker
+difficulty: beginner
+description: "Describe two containers in one file and manage them together."
+skills:
+- docker
+- compose
+distros:
+- ubuntu24
+- debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+lab_type: lab
+estimated_time: 25m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: fichier
+  label: "The stack lab-stack runs from your compose.yaml"
+  tests:
+  - test_la_stack_vient_de_votre_fichier
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: page
+  label: "web serves your page on port 8611"
+  tests:
+  - test_la_page_est_servie
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: image
+  label: "Both images are pinned by digest"
+  tests:
+  - test_les_images_sont_epinglees
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: nom
+  label: "client reaches web by name"
+  tests:
+  - test_client_joint_web
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/

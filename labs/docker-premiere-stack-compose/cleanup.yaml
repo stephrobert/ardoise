@@ -1,0 +1,18 @@
+---
+# Joué sur le poste de l'apprenant, sans sudo.
+- name: Défaire le lab docker-premiere-stack-compose
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Retirer les conteneurs d'un passage précédent
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/docker.yml"
+      vars:
+        noms: [lab-stack-web-1, lab-stack-client-1, essai-web-1, essai-client-1]
+        images: ['nginx', 'sha256:', 'alpine']
+
+    - name: Retirer les réseaux des stacks du lab
+      ansible.builtin.command: docker network rm {{ item }}
+      loop: [lab-stack_default, essai_default]
+      register: retrait
+      changed_when: retrait.rc == 0
+      failed_when: false

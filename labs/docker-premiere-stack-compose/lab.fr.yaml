@@ -1,0 +1,11 @@
+title: "Une première stack Compose"
+description: "Décrire deux conteneurs dans un fichier et les gérer ensemble."
+criteria:
+- id: fichier
+  label: "La stack lab-stack tourne depuis votre compose.yaml"
+- id: page
+  label: "web sert votre page sur le port 8611"
+- id: image
+  label: "Les deux images sont fixées par digest"
+- id: nom
+  label: "client joint web par son nom"
