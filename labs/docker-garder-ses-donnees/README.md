@@ -2,7 +2,7 @@
 
 You remove a container and create it again. What is left of what it had written?
 
-Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/).
 
 ## 🔧 Before you start
 

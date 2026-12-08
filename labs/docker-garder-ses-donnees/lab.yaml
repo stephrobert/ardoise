@@ -10,7 +10,7 @@ skills:
 distros:
 - ubuntu24
 - debian13
-doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/
 lab_type: lab
 estimated_time: 25m
 runtime:
@@ -25,22 +25,22 @@ criteria:
   tests:
   - test_le_registre_est_recree_sur_le_volume
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/
 - id: donnees
   label: "registre finds the original file again"
   tests:
   - test_les_donnees_sont_retrouvees
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/
 - id: brouillon
   label: "brouillon is removed"
   tests:
   - test_le_brouillon_est_supprime
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/
 - id: volume
   label: "The volume of brouillon is kept"
   tests:
   - test_le_volume_du_brouillon_est_garde
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/

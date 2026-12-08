@@ -2,7 +2,7 @@
 
 So far the page came from a file on your machine. To ship it elsewhere, it must be inside the image.
 
-Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/images-conteneurs/ecrire-dockerfile/).
 
 ## 🔧 Before you start
 

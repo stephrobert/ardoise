@@ -2,7 +2,7 @@
 
 The same image must serve another page and receive another setting, without being rebuilt.
 
-Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/).
+Related page: [Docker documentation](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/).
 
 ## 🔧 Before you start
 
@@ -25,12 +25,19 @@ docker exec essai-env printenv SALUT
 bonjour
 ```
 
+The full record of the container holds it too, in the `Config` part, on the `Env` line:
+
 ```bash
-docker inspect essai-env --format '{{.Config.Env}}'
+docker inspect essai-env
 ```
 
 ```text
-[SALUT=bonjour PATH=... NGINX_VERSION=1.30.5 ...]
+            "Env": [
+                "SALUT=bonjour",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.30.5",
+                ...
+            ],
 ```
 
 The variable is readable in clear text: do not put a password in it.

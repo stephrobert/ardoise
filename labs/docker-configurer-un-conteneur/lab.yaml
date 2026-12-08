@@ -11,7 +11,7 @@ skills:
 distros:
 - ubuntu24
 - debian13
-doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/
 lab_type: lab
 estimated_time: 25m
 runtime:
@@ -26,22 +26,22 @@ criteria:
   tests:
   - test_la_page_est_servie
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/
 - id: variable
   label: "affiche has the variable SERVICE=guichet"
   tests:
   - test_la_variable_est_donnee
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/
 - id: montage
   label: "The page comes from your page folder"
   tests:
   - test_la_page_vient_du_poste
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/
 - id: lecture-seule
   label: "The mount is read-only"
   tests:
   - test_le_montage_est_en_lecture_seule
   lessons:
-  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/

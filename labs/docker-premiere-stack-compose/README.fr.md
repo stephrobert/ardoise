@@ -2,7 +2,7 @@
 
 Lancer deux conteneurs à la main demande deux longues commandes à retenir. Un fichier les remplace.
 
-Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/).
+Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/docker-compose/).
 
 ## 🔧 Avant de commencer
 

@@ -19,7 +19,7 @@ and durations will differ.
 ## ▶️ Start a practice server
 
 ```bash
-docker run -d --name essai-web -e MODE=demo -p 8099:80 nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+docker run -d --name essai-web -e MODE=demo -p 8099:80 nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
 ```
 
 `-e` sets an environment variable. `-p 8099:80` links port 8099 of the machine to
@@ -31,7 +31,7 @@ curl -I http://localhost:8099
 
 ```text
 HTTP/1.1 200 OK
-Server: nginx/1.30.8
+Server: nginx/1.30.5
 ...
 ```
 
@@ -66,25 +66,33 @@ Left: the container port. Right: the machine address and port, IPv4 then IPv6.
 
 ## 🌐 3. What is its address?
 
-`docker inspect` prints the whole record of the container, which is long. `--format`
-picks one value by following its path in the record:
+`docker inspect` prints the whole record of the container:
 
 ```bash
-docker inspect essai-web --format '{{.NetworkSettings.Networks.bridge.IPAddress}}'
+docker inspect essai-web
 ```
+
+The record is long. Scroll up to the `NetworkSettings` part, near the end. The
+address is on the `IPAddress` line of the `bridge` network, the default one:
 
 ```text
-172.17.0.2
+            "Networks": {
+                "bridge": {
+                    ...
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    ...
 ```
 
-`bridge` is the default network name. The same method reads the variables:
-
-```bash
-docker inspect essai-web --format '{{.Config.Env}}'
-```
+In the same record, the `Config` part lists the environment variables:
 
 ```text
-[MODE=demo PATH=/usr/local/sbin:/usr/local/bin:... NGINX_VERSION=1.30.8 ...]
+            "Env": [
+                "MODE=demo",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.30.5",
+                ...
+            ],
 ```
 
 Variables are shown in clear text: do not put a password there.
@@ -124,7 +132,6 @@ The file is copied into your current directory, without changing the container.
 
 ```bash
 docker rm -f essai-web
-docker rmi nginx:1.30-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
 rm nginx.conf
 ```
 

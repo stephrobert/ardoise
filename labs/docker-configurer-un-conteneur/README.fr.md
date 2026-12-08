@@ -2,7 +2,7 @@
 
 La même image doit servir une autre page et recevoir un autre réglage, sans être reconstruite.
 
-Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/inspecter-un-conteneur/).
+Page associée : [documentation Docker](https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/volumes/).
 
 ## 🔧 Avant de commencer
 
@@ -25,12 +25,19 @@ docker exec essai-env printenv SALUT
 bonjour
 ```
 
+La fiche complète du conteneur la contient aussi, dans la partie `Config`, à la ligne `Env` :
+
 ```bash
-docker inspect essai-env --format '{{.Config.Env}}'
+docker inspect essai-env
 ```
 
 ```text
-[SALUT=bonjour PATH=... NGINX_VERSION=1.30.5 ...]
+            "Env": [
+                "SALUT=bonjour",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.30.5",
+                ...
+            ],
 ```
 
 La variable se lit en clair : n'y mettez pas de mot de passe.
