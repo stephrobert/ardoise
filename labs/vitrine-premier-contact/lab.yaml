@@ -1,0 +1,40 @@
+id: vitrine-premier-contact
+title: Meet the vitrine cluster
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Read the nodes of the vitrine kind cluster, see them as Docker containers, and read the control plane Pods.
+skills:
+- kind
+- kubectl-get-nodes
+- kube-system
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 15m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: les-noeuds
+  label: The three nodes of the cluster were read
+  tests:
+  - test_les_trois_noeuds_ont_ete_lus
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: les-conteneurs
+  label: The nodes were found among the Docker containers
+  tests:
+  - test_les_noeuds_sont_des_conteneurs
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: le-control-plane
+  label: The control plane Pods were read
+  tests:
+  - test_les_pods_du_control_plane_ont_ete_lus
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

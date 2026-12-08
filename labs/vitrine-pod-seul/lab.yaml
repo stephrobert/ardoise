@@ -1,0 +1,40 @@
+id: vitrine-pod-seul
+title: A Pod on its own does not come back
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Run the vitrine as a bare Pod, read its IP, delete it, and see that nothing replaces it.
+skills:
+- kubectl-run
+- kubectl-delete
+- pod
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 10m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: le-pod-a-tourne
+  label: The vitrine Pod ran on the pinned image
+  tests:
+  - test_le_pod_a_tourne
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: son-adresse
+  label: Its IP address was recorded
+  tests:
+  - test_son_adresse_a_ete_relevee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: il-ne-revient-pas
+  label: The Pod was deleted and nothing replaced it
+  tests:
+  - test_le_pod_supprime_ne_revient_pas
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

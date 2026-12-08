@@ -1,0 +1,25 @@
+---
+# Le cluster de la journée : un seul, créé par le premier lab qui en a besoin et
+# jamais supprimé. Chaque lab vitrine-* l'inclut, puis pose son état de départ.
+- name: Créer ou réutiliser le cluster vitrine
+  ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/kind-cluster.yml"
+  vars:
+    kind_cluster_name: vitrine
+    kind_workers: 2
+    kind_event_ttl: 24h
+
+- name: Créer le namespace vitrine
+  ansible.builtin.shell: |
+    set -o pipefail
+    kubectl --kubeconfig {{ kind_admin }} create namespace vitrine --dry-run=client -o yaml |
+      kubectl --kubeconfig {{ kind_admin }} apply -f -
+  args:
+    executable: /bin/bash
+  changed_when: false
+
+- name: Régler le contexte kind-vitrine et son namespace par défaut
+  ansible.builtin.command: "{{ item }}"
+  loop:
+    - kubectl config use-context kind-vitrine
+    - kubectl config set-context kind-vitrine --namespace=vitrine
+  changed_when: true

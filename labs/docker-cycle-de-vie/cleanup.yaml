@@ -1,0 +1,52 @@
+---
+# Joué par `dsoxlab clean` et `reset`. Pas de `prune` : il emporterait ce qui
+# appartient à l'apprenant.
+- name: Défaire le lab docker-cycle-de-vie
+  hosts: localhost
+  gather_facts: false
+  vars:
+    image_epinglee: "alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a"
+    tag_local: lab-cycle:1.0
+    noms: [dormeur, actif, sortie]
+    marque: "{{ lab_state_dir }}/alpine-a-retirer"
+  tasks:
+    - name: Lister les conteneurs du poste
+      ansible.builtin.command: docker ps -a --format '{{ "{{" }}.Names{{ "}}" }} {{ "{{" }}.Image{{ "}}" }}'
+      register: presents
+      changed_when: false
+
+    - name: Retirer les conteneurs de ce lab, reconnus à leur image
+      ansible.builtin.command: docker rm -f {{ item.split()[0] }}
+      loop: "{{ presents.stdout_lines }}"
+      when:
+        - item.split()[0] in noms
+        - item.split()[1] == tag_local
+      changed_when: true
+
+    - name: Retirer le nom court de l'image
+      ansible.builtin.command: docker rmi {{ tag_local }}
+      register: retrait
+      changed_when: retrait.rc == 0
+      failed_when: false
+
+    - name: Regarder si ce lab avait apporté Alpine
+      ansible.builtin.stat:
+        path: "{{ marque }}"
+      register: apportee
+
+    - name: Retirer Alpine, si ce lab l'avait apportée
+      ansible.builtin.command: docker rmi {{ image_epinglee }}
+      register: retrait_alpine
+      changed_when: retrait_alpine.rc == 0
+      failed_when: false
+      when: apportee.stat.exists
+
+    - name: Oublier la marque
+      ansible.builtin.file:
+        path: "{{ marque }}"
+        state: absent
+
+    - name: Retirer id-dormeur.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/id-dormeur.txt"
+        state: absent

@@ -1,0 +1,43 @@
+id: vitrine-deployment
+title: Describe three Pods and let Kubernetes keep them
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: Apply the vitrine Deployment from its file, delete a Pod, scale by hand, then let the file win again.
+skills:
+- kubectl-apply
+- kubectl-diff
+- deployment
+- replicaset
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+lab_type: lab
+estimated_time: 25m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: le-deployment
+  label: The vitrine Deployment runs three Pods from the file
+  tests:
+  - test_le_deployment_tourne
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: un-pod-remplace
+  label: A Pod was deleted and replaced
+  tests:
+  - test_un_pod_a_ete_remplace
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/
+- id: le-fichier-gagne
+  label: A manual scale to 5 was undone by the file
+  tests:
+  - test_le_fichier_a_ramene_le_chiffre
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/fundamentals/

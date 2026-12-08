@@ -18,6 +18,9 @@ sections:
   - id: docker
     title: Docker sur le poste
     description: Les premiers conteneurs avec le Docker du poste.
+  - id: vitrine
+    title: La vitrine, du Pod à Helm
+    description: Une seule application, qui grandit étape par étape sur un seul cluster kind.
   - id: kubernetes
     title: Kubernetes sur kind
     description: Un premier cluster, un premier déploiement, les contextes, la réconciliation, un retour arrière, et le challenge.

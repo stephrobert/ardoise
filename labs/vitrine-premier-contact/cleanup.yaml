@@ -1,0 +1,21 @@
+---
+# Joué par `dsoxlab clean`. Le cluster vitrine reste : il sert toute la journée.
+- name: Nettoyer le lab vitrine-premier-contact
+  hosts: localhost
+  gather_facts: false
+  tasks:
+
+    - name: Retirer noeuds.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/noeuds.txt"
+        state: absent
+
+    - name: Retirer conteneurs.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/conteneurs.txt"
+        state: absent
+
+    - name: Retirer systeme.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/systeme.txt"
+        state: absent

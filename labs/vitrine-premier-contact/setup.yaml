@@ -1,0 +1,23 @@
+---
+# Joué par `dsoxlab run` sur le poste de l'apprenant, sans sudo.
+- name: Préparer le lab vitrine-premier-contact
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Préparer le cluster vitrine
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/vitrine.yml"
+
+    - name: Retirer noeuds.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/noeuds.txt"
+        state: absent
+
+    - name: Retirer conteneurs.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/conteneurs.txt"
+        state: absent
+
+    - name: Retirer systeme.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/systeme.txt"
+        state: absent

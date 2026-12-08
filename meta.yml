@@ -37,6 +37,15 @@ sections:
     description: First containers with the workstation's own Docker.
     labs:
       - docker-premier-conteneur
+      - docker-cycle-de-vie
+      - docker-inspecter-un-conteneur
+  - id: vitrine
+    title: The vitrine, from a Pod to Helm
+    description: One application, grown step by step on one kind cluster.
+    labs:
+      - vitrine-premier-contact
+      - vitrine-pod-seul
+      - vitrine-deployment
   - id: kubernetes
     title: Kubernetes on kind
     description: A first cluster, a first deployment, contexts, reconciliation, a rollback, and the challenge.
