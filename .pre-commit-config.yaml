@@ -17,7 +17,11 @@ repos:
         exclude: '^LICENSE$'
       - id: end-of-file-fixer
         exclude: '^LICENSE$'
+      # Un manifeste Kubernetes porte plusieurs documents, et un gabarit Helm
+      # n'est pas du YAML tant qu'il n'est pas rendu.
       - id: check-yaml
+        args: [--allow-multiple-documents]
+        exclude: '/templates/'
       - id: check-merge-conflict
       - id: detect-private-key
 

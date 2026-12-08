@@ -198,7 +198,7 @@ KUBECONFIG=~/essai-kubeconfig kubectl config get-contexts
 
 ```text
 CURRENT   NAME            CLUSTER         AUTHINFO        NAMESPACE
-          kind-boutique   kind-boutique   kind-boutique   
+          kind-boutique   kind-boutique   kind-boutique
 *         recette         recette         recette
 ```
 
