@@ -1,0 +1,46 @@
+id: docker-garder-ses-donnees
+title: "Keep the data of a container"
+level: c2
+section: docker
+difficulty: beginner
+description: "See what a removed container takes with it, and what a volume keeps."
+skills:
+- docker
+- volumes
+distros:
+- ubuntu24
+- debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+lab_type: lab
+estimated_time: 25m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: recree
+  label: "registre runs with the volume lab-registre on /donnees"
+  tests:
+  - test_le_registre_est_recree_sur_le_volume
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: donnees
+  label: "registre finds the original file again"
+  tests:
+  - test_les_donnees_sont_retrouvees
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: brouillon
+  label: "brouillon is removed"
+  tests:
+  - test_le_brouillon_est_supprime
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: volume
+  label: "The volume of brouillon is kept"
+  tests:
+  - test_le_volume_du_brouillon_est_garde
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/

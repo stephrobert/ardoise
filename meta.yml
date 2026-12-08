@@ -38,10 +38,12 @@ sections:
     labs:
       - docker-premier-conteneur
       - docker-cycle-de-vie
+      - docker-garder-ses-donnees
       - docker-publier-un-port
       - docker-inspecter-un-conteneur
       - docker-configurer-un-conteneur
       - docker-image-tag-et-digest
+      - docker-construire-une-image
       - docker-challenge-vitrine
   - id: vitrine
     title: The vitrine, from a Pod to Helm

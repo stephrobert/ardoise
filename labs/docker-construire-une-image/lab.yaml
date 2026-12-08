@@ -1,0 +1,47 @@
+id: docker-construire-une-image
+title: "Build your own image"
+level: c2
+section: docker
+difficulty: beginner
+description: "Write a Dockerfile, build an image and run it."
+skills:
+- docker
+- dockerfile
+- images
+distros:
+- ubuntu24
+- debian13
+doc_url: https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+lab_type: lab
+estimated_time: 25m
+runtime:
+  type: shell
+  workdir: challenge/work
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: image
+  label: "The image lab-livre:1.0 exists"
+  tests:
+  - test_l_image_est_construite
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: base
+  label: "The Dockerfile starts from the requested image, by digest"
+  tests:
+  - test_la_base_est_epinglee
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: page
+  label: "The page answers on port 8511"
+  tests:
+  - test_la_page_est_servie
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/
+- id: dedans
+  label: "The page is inside the image"
+  tests:
+  - test_la_page_est_dans_l_image
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/docker/cli/

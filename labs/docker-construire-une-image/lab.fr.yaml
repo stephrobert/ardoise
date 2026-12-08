@@ -1,0 +1,11 @@
+title: "Construire sa propre image"
+description: "Écrire un Dockerfile, construire une image et la lancer."
+criteria:
+- id: image
+  label: "L'image lab-livre:1.0 existe"
+- id: base
+  label: "Le Dockerfile part de l'image demandée, par digest"
+- id: page
+  label: "La page répond sur le port 8511"
+- id: dedans
+  label: "La page est dans l'image"
