@@ -431,7 +431,9 @@ def jouer(lab: str, etapes: Path) -> str:
             return f"un geste a échoué (code {res.returncode}) :\n" + (res.stdout + res.stderr)[-1500:]
         apres, detail = score(lab)
         if apres != 100:
-            return f"{apres}/100 après les gestes :\n{detail}"
+            # Le code de bash est celui de la dernière commande : une erreur
+            # survenue avant ne se voit que dans sa sortie d'erreur.
+            return f"{apres}/100 après les gestes :\n{detail}\nErreurs des gestes :\n{res.stderr[-1500:]}"
         return ""
     finally:
         res = dsoxlab("clean", lab, "--yes")
