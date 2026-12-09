@@ -14,10 +14,9 @@ The lab opens a terminal in its working directory, on the `vitrine` cluster. Out
 
 ## 1. Read a Pending Pod
 
-You work in a separate namespace, `essai`. Create a Pod that asks for 64 CPUs, far more than a node has:
+You work in a separate namespace, `essai`. The Pod below must ask for 64 units of the resource that counts processors, far more than a node has. Replace `____` with the name of that resource, then run:
 
 ```bash
-kubectl create namespace essai
 cat > gourmand.yaml <<'EOF'
 apiVersion: v1
 kind: Pod
@@ -29,9 +28,15 @@ spec:
       image: nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb
       resources:
         requests:
-          cpu: "64"
+          ____: "64"
 EOF
+kubectl create namespace essai
 kubectl -n essai apply -f gourmand.yaml
+```
+
+Before the next command, write down what you expect in the `STATUS` column. Then check:
+
+```bash
 kubectl -n essai get pod gourmand
 ```
 
@@ -40,10 +45,10 @@ NAME       READY   STATUS    RESTARTS   AGE
 gourmand   0/1     Pending   0          5s
 ```
 
-The reason is in the Pod's events. `kubectl events` lists them for one object:
+The Pod was accepted but nothing runs it. The reason is in its events. Complete the command with the verb that lists events:
 
 ```bash
-kubectl -n essai events --for pod/gourmand
+kubectl -n essai ____ --for pod/gourmand
 ```
 
 ```text
@@ -51,9 +56,9 @@ LAST SEEN   TYPE      REASON             OBJECT         MESSAGE
 5s          Warning   FailedScheduling   Pod/gourmand   0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
 ```
 
-The same lines are at the end of `kubectl -n essai describe pod gourmand`, in the `Events:` section.
+If your line does not name `cpu`, your manifest does not match: read it again. `kubectl describe pod gourmand` shows the same events in its `Events:` section.
 
-Read it from left to right: no node out of 3 can take the Pod. The control plane refuses ordinary Pods (the taint). The two workers lack the resource named in the line, here `cpu`.
+Read the line from left to right: no node out of 3 can take the Pod. The control plane refuses ordinary Pods (the taint). The two workers lack the resource named in the line, here `cpu`.
 
 Clean up:
 
@@ -66,7 +71,7 @@ rm gourmand.yaml
 
 A vitrine in the namespace `depanner-pending` does not start. `dsoxlab start` already points your terminal at it. If you changed context since, run `kubectl config set-context --current --namespace=depanner-pending`. `resources.requests.memory` is the amount of memory the Pod asks the cluster to reserve. The test accepts a request of 1 GiB or less, or no request at all.
 
-1. Look at its Pods and find the reason Kubernetes gives.
+1. Read in this order: `kubectl get pods`, then `kubectl events --for pod/<name>`. Check the context only if the vitrine does not appear in the list.
 2. Write that reason on one line in `diagnostic.txt`.
 3. Repair `app.yaml`, then apply it again.
 

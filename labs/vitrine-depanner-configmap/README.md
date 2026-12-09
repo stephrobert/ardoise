@@ -14,10 +14,9 @@ The lab opens a terminal in its working directory, on the `vitrine` cluster. Out
 
 ## 1. A Pod that never starts
 
-You work in a separate namespace, `essai`. Create a Pod whose password comes from a Secret that does not exist:
+You work in a separate namespace, `essai`. The Pod below reads a password from a Secret that does not exist:
 
 ```bash
-kubectl create namespace essai
 cat > lecteur.yaml <<'EOF'
 apiVersion: v1
 kind: Pod
@@ -34,16 +33,35 @@ spec:
               name: acces-absent
               key: motdepasse
 EOF
+kubectl create namespace essai
 kubectl -n essai apply -f lecteur.yaml
-kubectl -n essai get pod lecteur
+```
+
+Wait 10 seconds. Before you look, write down what you expect in the `STATUS` column: will the Pod run, or not?
+
+```bash
+kubectl -n essai get pods
 ```
 
 ```text
 NAME      READY   STATUS                       RESTARTS   AGE
-lecteur   0/1     CreateContainerConfigError   0          8s
+lecteur   0/1     CreateContainerConfigError   0          10s
 ```
 
-Try the logs. They refuse, because the container never started:
+The container never started. Read the events. Complete the name of the Pod:
+
+```bash
+kubectl -n essai events --for pod/____
+```
+
+```text
+LAST SEEN          TYPE      REASON      OBJECT        MESSAGE
+10s                Normal    Scheduled   Pod/lecteur   Successfully assigned essai/lecteur to vitrine-worker
+9s (x2 over 10s)   Normal    Pulled      Pod/lecteur   Container image "nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb" already present on machine and can be accessed by the pod
+9s (x2 over 10s)   Warning   Failed      Pod/lecteur   Error: secret "acces-absent" not found
+```
+
+The `Failed` line names the missing object. A container that never started has no log, so `kubectl logs` can only refuse:
 
 ```bash
 kubectl -n essai logs lecteur
@@ -53,22 +71,19 @@ kubectl -n essai logs lecteur
 Error from server (BadRequest): container "web" in pod "lecteur" is waiting to start: CreateContainerConfigError
 ```
 
-The reason is in the events. `kubectl events` lists them for one object:
+Create the missing Secret. Complete the type of object, then wait 15 seconds and look at the Pod again:
 
 ```bash
-kubectl -n essai events --for pod/lecteur
+kubectl -n essai create ____ generic acces-absent --from-literal=motdepasse=ouvre-toi
+kubectl -n essai get pods
 ```
 
 ```text
-LAST SEEN           TYPE      REASON      OBJECT        MESSAGE
-8s                  Normal    Scheduled   Pod/lecteur   Successfully assigned essai/lecteur to vitrine-worker
-6s (x2 over 7s)     Normal    Pulled      Pod/lecteur   Container image "nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb" already present on machine and can be accessed by the pod
-6s (x2 over 7s)     Warning   Failed      Pod/lecteur   Error: secret "acces-absent" not found
+NAME      READY   STATUS    RESTARTS   AGE
+lecteur   1/1     Running   0          25s
 ```
 
-`kubectl -n essai describe pod lecteur` shows the same events in its `Events:` section.
-
-The `Failed` line names the missing object. Clean up:
+Kubernetes retries by itself once the object exists: you did not touch the Pod. Clean up:
 
 ```bash
 kubectl delete namespace essai
@@ -79,8 +94,8 @@ rm lecteur.yaml
 
 A vitrine in the namespace `depanner-configmap` does not start. `dsoxlab start` already points your terminal at it. If you changed context since, run `kubectl config set-context --current --namespace=depanner-configmap`.
 
-1. Look at its Pod, then try `kubectl logs` on it.
-2. Find the error in the events and write it on one line in `diagnostic.txt`.
+1. Read in this order: `kubectl get pods`, `kubectl events --for pod/<name>`, then `kubectl logs`, which refuses here. Check the context only if the vitrine does not appear in the list.
+2. Write the error on one line in `diagnostic.txt`.
 3. Repair `app.yaml`, then apply it again.
 
 A repair made only with `kubectl edit` is not accepted: the file must be right.
