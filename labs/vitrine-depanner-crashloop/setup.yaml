@@ -1,0 +1,33 @@
+---
+# Joué par `dsoxlab run` sur le poste de l'apprenant, sans sudo.
+- name: Préparer le lab vitrine-depanner-crashloop
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Préparer le cluster vitrine
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../../shared/vitrine.yml"
+
+    # Un namespace par lab : on repart d'un namespace neuf, avec ses événements.
+    - name: Retirer les namespaces de ce lab laissés par un passage précédent
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} delete namespace depanner-crashloop essai
+        --ignore-not-found --wait=true --timeout=180s
+      changed_when: true
+
+    - name: Créer le namespace du lab
+      ansible.builtin.command: kubectl --kubeconfig {{ kind_admin }} create namespace depanner-crashloop
+      changed_when: true
+
+    - name: Viser ce namespace par défaut
+      ansible.builtin.command: kubectl config set-context kind-vitrine --namespace=depanner-crashloop
+      changed_when: true
+
+    - name: Retirer diagnostic.txt du répertoire de travail
+      ansible.builtin.file:
+        path: "{{ lab_workdir }}/diagnostic.txt"
+        state: absent
+
+    - name: Appliquer la vitrine de départ
+      ansible.builtin.command: >-
+        kubectl --kubeconfig {{ kind_admin }} -n depanner-crashloop apply -f {{ playbook_dir }}/fixtures/app.yaml
+      changed_when: true

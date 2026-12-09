@@ -1,0 +1,9 @@
+title: "La vitrine ne démarre pas : lire un Pod Pending"
+description: "Une vitrine demande plus de mémoire qu'aucun nœud n'en a. Lire la raison du scheduler, la noter, réparer le fichier."
+criteria:
+- id: la-reparation
+  label: "La vitrine tourne, et app.yaml et le cluster concordent"
+- id: le-diagnostic
+  label: "diagnostic.txt nomme la raison lue dans les événements"
+- id: la-reponse
+  label: "La vitrine répond depuis l'intérieur du cluster"

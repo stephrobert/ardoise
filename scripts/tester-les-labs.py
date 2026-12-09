@@ -331,6 +331,33 @@ helm upgrade vitrine-prod ./vitrine -n prod -f $V
 kubectl -n prod rollout status deployment/vitrine --timeout=180s
 sleep 10
 """,
+    "vitrine-depanner-pending": """
+kubectl get pods
+kubectl describe pod -l app=vitrine | grep FailedScheduling > diagnostic.txt
+sed -i 's/memory: 256Gi/memory: 64Mi/' app.yaml
+kubectl apply -f app.yaml
+roule
+""",
+    "vitrine-depanner-configmap": """
+kubectl logs deploy/vitrine > /dev/null 2>&1 || true
+kubectl describe pod -l app=vitrine | grep 'not found' > diagnostic.txt
+sed -i 's/vitrine-pge/vitrine-page/' app.yaml
+kubectl apply -f app.yaml
+roule
+""",
+    "vitrine-depanner-crashloop": """
+sleep 15
+kubectl logs deploy/vitrine 2>&1 | grep emerg | head -1 > diagnostic.txt
+sed -i '/args:/d' app.yaml
+kubectl apply -f app.yaml
+roule
+""",
+    "vitrine-depanner-service": """
+kubectl get endpointslices > diagnostic.txt
+sed -i 's|app.kubernetes.io/name: vitrine|app: vitrine|' app.yaml
+kubectl apply -f app.yaml
+sleep 5
+""",
     "vitrine-challenge-final": """
 kubectl config use-context kind-vitrine
 kubectl config set-context --current --namespace=prod

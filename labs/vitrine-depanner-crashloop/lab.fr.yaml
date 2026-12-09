@@ -1,0 +1,9 @@
+title: "La vitrine redémarre en boucle : lire les logs précédents"
+description: "Un conteneur démarre, s'arrête, et Kubernetes patiente. Lire pourquoi dans les logs du lancement précédent, réparer la commande."
+criteria:
+- id: la-reparation
+  label: "La vitrine tourne, et app.yaml et le cluster concordent"
+- id: le-diagnostic
+  label: "diagnostic.txt contient la ligne d'erreur du conteneur"
+- id: la-reponse
+  label: "La vitrine répond depuis l'intérieur du cluster"

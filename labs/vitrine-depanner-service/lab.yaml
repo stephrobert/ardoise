@@ -1,0 +1,43 @@
+id: vitrine-depanner-service
+title: "The vitrine runs but nobody reaches it: an empty Service"
+level: kubernetes-fundamentals
+section: vitrine
+difficulty: beginner
+description: "The Pods are Running and Ready, yet the Service has no endpoint. Compare its selector with the Pod labels, repair the file."
+skills:
+- service
+- endpointslices
+- selector
+- labels
+distros:
+- ubuntu24
+doc_url: https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/debug-applications/
+lab_type: lab
+estimated_time: 6m
+runtime:
+  type: shell
+  workdir: challenge/work
+  fixtures:
+  - app.yaml
+validation:
+  functional: true
+  persistence_after_reboot: false
+criteria:
+- id: la-reparation
+  label: "The Service has two ready endpoints, and app.yaml and the cluster agree"
+  tests:
+  - test_la_vitrine_est_reparee_par_le_fichier
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/debug-applications/
+- id: le-diagnostic
+  label: "diagnostic.txt describes what the Service and the Pods show"
+  tests:
+  - test_le_diagnostic_est_ecrit
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/debug-applications/
+- id: la-reponse
+  label: "The vitrine answers through the Service"
+  tests:
+  - test_la_vitrine_repond
+  lessons:
+  - https://www.stephane-robert.info/docs/conteneurs/orchestrateurs/kubernetes/debug-applications/
