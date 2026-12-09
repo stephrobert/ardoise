@@ -6,4 +6,5 @@ Lancez-le, puis lisez la mission.
 ```bash
 dsoxlab start vitrine-challenge-final
 dsoxlab challenge vitrine-challenge-final
+dsoxlab check vitrine-challenge-final
 ```

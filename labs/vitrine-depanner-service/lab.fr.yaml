@@ -1,0 +1,9 @@
+title: "La vitrine tourne mais personne ne l'atteint : un Service vide"
+description: "Les Pods sont Running et prêts, mais le Service n'a aucun endpoint. Comparer son selector aux labels des Pods, réparer le fichier."
+criteria:
+- id: la-reparation
+  label: "Le Service a deux endpoints prêts, et app.yaml et le cluster concordent"
+- id: le-diagnostic
+  label: "diagnostic.txt décrit ce que montrent le Service et les Pods"
+- id: la-reponse
+  label: "La vitrine répond par le Service"

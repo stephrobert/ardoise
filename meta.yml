@@ -61,6 +61,10 @@ sections:
       - vitrine-helm-chart-et-rendu
       - vitrine-helm-release-par-environnement
       - vitrine-helm-upgrade-et-rollback
+      - vitrine-depanner-pending
+      - vitrine-depanner-configmap
+      - vitrine-depanner-crashloop
+      - vitrine-depanner-service
       - vitrine-challenge-final
   - id: kubernetes
     title: Kubernetes on kind

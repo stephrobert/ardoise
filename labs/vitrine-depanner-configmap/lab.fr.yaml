@@ -1,0 +1,9 @@
+title: "La vitrine ne démarre pas : une ConfigMap introuvable"
+description: "Un Pod attend avec CreateContainerConfigError. kubectl logs refuse ; les événements disent pourquoi. Réparer le nom dans le fichier."
+criteria:
+- id: la-reparation
+  label: "La vitrine tourne, et app.yaml et le cluster concordent"
+- id: le-diagnostic
+  label: "diagnostic.txt nomme l'erreur de ConfigMap introuvable"
+- id: la-reponse
+  label: "La vitrine répond depuis l'intérieur du cluster"
