@@ -40,18 +40,18 @@ NAME       READY   STATUS    RESTARTS   AGE
 gourmand   0/1     Pending   0          5s
 ```
 
-La raison est à la fin de `kubectl describe` :
+La raison est dans les événements du Pod. `kubectl events` les liste pour un objet :
 
 ```bash
-kubectl -n essai describe pod gourmand
+kubectl -n essai events --for pod/gourmand
 ```
 
 ```text
-Events:
-  Type     Reason            Age   From               Message
-  ----     ------            ----  ----               -------
-  Warning  FailedScheduling  5s    default-scheduler  0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+LAST SEEN   TYPE      REASON             OBJECT         MESSAGE
+5s          Warning   FailedScheduling   Pod/gourmand   0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
 ```
+
+Les mêmes lignes sont à la fin de `kubectl -n essai describe pod gourmand`, dans la section `Events:`.
 
 Lisez-la de gauche à droite : aucun des 3 nœuds ne peut prendre le Pod. Le control plane refuse les Pods ordinaires (la taint). Les deux workers manquent de la ressource nommée dans la ligne, ici `cpu`.
 

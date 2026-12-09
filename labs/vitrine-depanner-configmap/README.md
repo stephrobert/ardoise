@@ -53,20 +53,20 @@ kubectl -n essai logs lecteur
 Error from server (BadRequest): container "web" in pod "lecteur" is waiting to start: CreateContainerConfigError
 ```
 
-The reason is in the events:
+The reason is in the events. `kubectl events` lists them for one object:
 
 ```bash
-kubectl -n essai describe pod lecteur
+kubectl -n essai events --for pod/lecteur
 ```
 
 ```text
-Events:
-  Type     Reason     Age              From               Message
-  ----     ------     ----             ----               -------
-  Normal   Scheduled  8s               default-scheduler  Successfully assigned essai/lecteur to vitrine-worker
-  Normal   Pulled     6s (x2 over 7s)  kubelet            spec.containers{web}: Container image "nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb" already present on machine and can be accessed by the pod
-  Warning  Failed     6s (x2 over 7s)  kubelet            spec.containers{web}: Error: secret "acces-absent" not found
+LAST SEEN           TYPE      REASON      OBJECT        MESSAGE
+8s                  Normal    Scheduled   Pod/lecteur   Successfully assigned essai/lecteur to vitrine-worker
+6s (x2 over 7s)     Normal    Pulled      Pod/lecteur   Container image "nginx:1.30.5@sha256:9bf97bd7714f5e24c1ccd545ecb9eb5435cb6d109c97cebb15e7e455e0239edb" already present on machine and can be accessed by the pod
+6s (x2 over 7s)     Warning   Failed      Pod/lecteur   Error: secret "acces-absent" not found
 ```
+
+`kubectl -n essai describe pod lecteur` shows the same events in its `Events:` section.
 
 The `Failed` line names the missing object. Clean up:
 
