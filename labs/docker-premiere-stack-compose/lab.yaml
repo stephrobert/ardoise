@@ -1,6 +1,6 @@
 id: docker-premiere-stack-compose
 title: "A first Compose stack"
-level: c2
+level: c3
 section: docker
 difficulty: beginner
 description: "Describe two containers in one file and manage them together."

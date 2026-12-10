@@ -10,9 +10,11 @@
 # d'état du lab avant de les réécrire, et le nettoyage les rend.
 id: k8s-challenge-premier-deploiement
 title: "Ship the storefront and bring the stock service back"
-level: kubernetes-fundamentals
+level: c3
 section: kcna
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: |
   On a kind cluster, point kubectl at the right cluster and namespace, ship
   the storefront with three replicas behind a Service that answers, record why

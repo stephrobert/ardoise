@@ -1,8 +1,10 @@
 id: vitrine-helm-upgrade-et-rollback
 title: Upgrade, roll back, then fix the file
-level: kubernetes-fundamentals
+level: c2
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Upgrade the production release, break it with a bad image, roll back, then fix the values file and upgrade again.
 skills:
 - helm-upgrade

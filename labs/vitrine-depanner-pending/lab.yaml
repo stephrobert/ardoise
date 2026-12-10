@@ -1,8 +1,10 @@
 id: vitrine-depanner-pending
 title: "The vitrine does not start: read a Pending Pod"
-level: kubernetes-fundamentals
+level: c3
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: "A vitrine asks for more memory than any node has. Read the scheduler's reason, write it down, repair the file."
 skills:
 - pending

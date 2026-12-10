@@ -1,6 +1,6 @@
 id: docker-publier-un-port
 title: "Publish a port"
-level: c2
+level: c1
 section: docker
 difficulty: beginner
 description: "Make a web server reachable, and understand why it does not answer."

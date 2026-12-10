@@ -1,8 +1,10 @@
 id: vitrine-pod-seul
 title: A Pod on its own does not come back
-level: kubernetes-fundamentals
+level: c1
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Run the vitrine as a bare Pod, read its IP, delete it, and see that nothing replaces it.
 skills:
 - kubectl-run

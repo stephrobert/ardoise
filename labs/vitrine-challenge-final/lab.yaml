@@ -1,8 +1,10 @@
 id: vitrine-challenge-final
 title: "Take over the vitrine: final challenge"
-level: kubernetes-fundamentals
+level: c3
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Point kubectl at production, bring the broken release back, fix its values file, update staging and protect a kubeconfig.
 skills:
 - kubeconfig

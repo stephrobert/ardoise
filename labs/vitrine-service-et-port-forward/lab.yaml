@@ -1,8 +1,10 @@
 id: vitrine-service-et-port-forward
 title: Reach the vitrine through a Service
-level: kubernetes-fundamentals
+level: c2
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Add a Service, break its selector, repair it, and open the vitrine with kubectl port-forward.
 skills:
 - service

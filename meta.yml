@@ -31,6 +31,14 @@ repo:
 #     - name: hote.lab
 #       distro: alma10
 
+# Échelle de `level`, la même pour Docker et pour Kubernetes. Le public est une
+# session de deux jours qui part de peu de Docker et de peu de Linux : tout est
+# de niveau débutant, et `level` ne dit que l'étape.
+#   c1  premiers gestes : lancer, lire, inspecter, publier un port, garder des données
+#   c2  construire : une image, un déploiement, un Service, une configuration, Helm
+#   c3  assembler et diagnostiquer : réseau et Compose, dépannage, retour arrière, épreuves
+# Le nom d'un module (kubernetes-fundamentals...) va dans `track`, pas dans `level`.
+
 sections:
   - id: docker
     title: Docker on the workstation

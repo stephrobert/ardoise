@@ -7,9 +7,11 @@
 # répertoire d'état du lab.
 id: k8s-observer-la-reconciliation
 title: "Watch the control plane reconcile"
-level: kubernetes-fundamentals
+level: c1
 section: kcna
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: |
   Delete a Pod, then the ReplicaSet of a Deployment, watch the cluster come
   back to the requested state, and record which controller recreated each

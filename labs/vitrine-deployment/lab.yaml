@@ -1,8 +1,10 @@
 id: vitrine-deployment
 title: Describe three Pods and let Kubernetes keep them
-level: kubernetes-fundamentals
+level: c2
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Apply the vitrine Deployment from its file, delete a Pod, scale by hand, then let the file win again.
 skills:
 - kubectl-apply

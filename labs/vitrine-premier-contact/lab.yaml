@@ -1,8 +1,10 @@
 id: vitrine-premier-contact
 title: Meet the vitrine cluster
-level: kubernetes-fundamentals
+level: c1
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Read the nodes of the vitrine kind cluster, see them as Docker containers, and read the control plane Pods.
 skills:
 - kind

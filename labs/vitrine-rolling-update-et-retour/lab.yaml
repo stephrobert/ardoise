@@ -1,8 +1,10 @@
 id: vitrine-rolling-update-et-retour
 title: Ship a new version, break it, come back
-level: kubernetes-fundamentals
+level: c2
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Move to nginx 1.30.5 through the file, push an image that does not exist, read the cause, and come back.
 skills:
 - rolling-update

@@ -6,9 +6,11 @@
 # l'installateur du cluster : tests et critères sont ceux de l'original.
 id: cka-deployment-rollout-rollback
 title: "Roll back a stuck rollout, then ship the right version"
-level: workloads-scheduling
+level: c3
 section: cka
 difficulty: intermediate
+track:
+- workloads-scheduling
 description: |
   An update went out with a wrong image name and the rollout is stuck. Put the
   revision that worked back in service, then ship the correct image and carry a

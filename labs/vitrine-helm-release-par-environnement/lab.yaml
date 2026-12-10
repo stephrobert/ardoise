@@ -1,8 +1,10 @@
 id: vitrine-helm-release-par-environnement
 title: One chart, two releases
-level: kubernetes-fundamentals
+level: c2
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Install the same chart as a staging release and a production release, each with its own values.
 skills:
 - helm-install

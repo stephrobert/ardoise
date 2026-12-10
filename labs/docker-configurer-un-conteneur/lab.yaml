@@ -1,6 +1,6 @@
 id: docker-configurer-un-conteneur
 title: "Configure a container from outside"
-level: c2
+level: c1
 section: docker
 difficulty: beginner
 description: "Change a setting and a page without rebuilding the image."

@@ -166,15 +166,16 @@ def _pods(host) -> list[dict]:
     ]
 
 
-def _absent(image: str, role_en: str, role_fr: str) -> str:
-    return message(
-        en=f"No ReplicaSet of catalogue carries the image {image!r} ({role_en}). "
-        "kubectl get rs -n lab shows the ReplicaSets that remain, and "
-        "kubectl rollout history deployment/catalogue -n lab their revisions.",
-        fr=f"Aucun ReplicaSet de catalogue ne porte l'image {image!r} ({role_fr}). "
-        "kubectl get rs -n lab montre les ReplicaSets qui restent, et "
-        "kubectl rollout history deployment/catalogue -n lab leurs révisions.",
-    )
+_ABSENT_EN = (
+    "No ReplicaSet of catalogue carries the image {image!r} ({role}). "
+    "kubectl get rs -n lab shows the ReplicaSets that remain, and "
+    "kubectl rollout history deployment/catalogue -n lab their revisions."
+)
+_ABSENT_FR = (
+    "Aucun ReplicaSet de catalogue ne porte l'image {image!r} ({role}). "
+    "kubectl get rs -n lab montre les ReplicaSets qui restent, et "
+    "kubectl rollout history deployment/catalogue -n lab leurs révisions."
+)
 
 
 @pytest.fixture(scope="module")
@@ -314,9 +315,9 @@ def test_l_historique_du_deploiement_est_intact(host):
 def test_le_retour_arriere_a_ete_fait_avant_la_livraison(host):
     rs = _replicasets(host)
     avant = rs.get(IMAGE_AVANT)
-    assert avant is not None, _absent(IMAGE_AVANT, "the version that worked", "la version qui marchait")
+    assert avant is not None, message(en=_ABSENT_EN.format(image=IMAGE_AVANT, role="the version that worked"), fr=_ABSENT_FR.format(image=IMAGE_AVANT, role="la version qui marchait"))
     fautive = rs.get(IMAGE_FAUTIVE)
-    assert fautive is not None, _absent(IMAGE_FAUTIVE, "the faulty update", "la mise à jour fautive")
+    assert fautive is not None, message(en=_ABSENT_EN.format(image=IMAGE_FAUTIVE, role="the faulty update"), fr=_ABSENT_FR.format(image=IMAGE_FAUTIVE, role="la mise à jour fautive"))
     assert fautive["revision"] == REV_FAUTIVE, message(
         en=f"The faulty update should be revision {REV_FAUTIVE} of catalogue, it is "
         f"revision {fautive['revision']}. That revision is the one of this "
@@ -340,7 +341,7 @@ def test_le_retour_arriere_a_ete_fait_avant_la_livraison(host):
 
 def test_la_version_fautive_est_conservee_a_zero(host):
     fautive = _replicasets(host).get(IMAGE_FAUTIVE)
-    assert fautive is not None, _absent(IMAGE_FAUTIVE, "the faulty update", "la mise à jour fautive")
+    assert fautive is not None, message(en=_ABSENT_EN.format(image=IMAGE_FAUTIVE, role="the faulty update"), fr=_ABSENT_FR.format(image=IMAGE_FAUTIVE, role="la mise à jour fautive"))
     assert fautive["voulus"] == 0, message(
         en=f"The ReplicaSet {fautive['nom']} of {IMAGE_FAUTIVE!r} still asks for "
         f"{fautive['voulus']} replica(s): the faulty revision is still in "
@@ -368,7 +369,7 @@ def test_la_revision_finale_est_celle_de_la_bonne_image(host):
     livrée en révision 4.
     """
     finale = _replicasets(host).get(IMAGE)
-    assert finale is not None, _absent(IMAGE, "the image to ship", "l'image à livrer")
+    assert finale is not None, message(en=_ABSENT_EN.format(image=IMAGE, role="the image to ship"), fr=_ABSENT_FR.format(image=IMAGE, role="l'image à livrer"))
     assert finale["revision"] == REV_FINALE, message(
         en=f"The ReplicaSet of {IMAGE!r} is revision {finale['revision']} of catalogue, "
         f"expected {REV_FINALE}: the right image was not shipped last. Four "

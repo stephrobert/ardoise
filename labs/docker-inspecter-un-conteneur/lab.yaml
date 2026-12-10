@@ -2,7 +2,7 @@
 # containers-dsoxlab-training : il tourne sur le Docker du poste (WSL2), sans VM.
 id: docker-inspecter-un-conteneur
 title: Interrogate a running container
-level: c3
+level: c1
 description: 'Get out of a running container what nothing on the host says: a token from its logs, the address the engine gave it, the port it publishes, and a file it wrote after starting.'
 skills:
 - docker
@@ -21,3 +21,4 @@ validation:
   functional: true
   persistence_after_reboot: false
 section: docker
+difficulty: beginner

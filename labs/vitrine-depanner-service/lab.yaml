@@ -1,8 +1,10 @@
 id: vitrine-depanner-service
 title: "The vitrine runs but nobody reaches it: an empty Service"
-level: kubernetes-fundamentals
+level: c3
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: "The Pods are Running and Ready, yet the Service has no endpoint. Compare its selector with the Pod labels, repair the file."
 skills:
 - service

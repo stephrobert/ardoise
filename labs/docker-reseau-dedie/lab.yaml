@@ -1,6 +1,6 @@
 id: docker-reseau-dedie
 title: "Talk to each other by name"
-level: c2
+level: c3
 section: docker
 difficulty: beginner
 description: "Make two containers talk by name."

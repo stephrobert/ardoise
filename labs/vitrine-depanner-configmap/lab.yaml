@@ -1,8 +1,10 @@
 id: vitrine-depanner-configmap
 title: "The vitrine does not start: a missing ConfigMap"
-level: kubernetes-fundamentals
+level: c3
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: "A Pod waits with CreateContainerConfigError. kubectl logs refuses; the events say why. Repair the name in the file."
 skills:
 - createcontainerconfigerror

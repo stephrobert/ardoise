@@ -1,8 +1,10 @@
 id: vitrine-configmap-et-secret
 title: Take the message out of the image
-level: kubernetes-fundamentals
+level: c2
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Mount a ConfigMap as the web page, read a variable from it, restart, and decode a dummy Secret.
 skills:
 - configmap

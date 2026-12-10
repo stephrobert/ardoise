@@ -6,9 +6,11 @@
 # lieu de ~/demo-app.
 id: k8s-premier-deploiement
 title: "Deploy, expose and scale a first application"
-level: kubernetes-fundamentals
+level: c1
 section: kcna
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: |
   In a dedicated demo-app namespace, deploy nginx on the pinned image with one
   replica, expose it through a ClusterIP Service, scale it to three available

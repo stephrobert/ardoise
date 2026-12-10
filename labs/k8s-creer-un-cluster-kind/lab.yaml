@@ -12,9 +12,11 @@
 # sous un autre nom n'est pas touché.
 id: k8s-creer-un-cluster-kind
 title: "Create a multi-node kind cluster"
-level: kubernetes-fundamentals
+level: c1
 section: kcna
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: |
   Write a kind configuration file for one control plane and two workers, then
   create from it the atelier cluster, on the pinned Kubernetes 1.37.0 node

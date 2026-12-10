@@ -1,8 +1,10 @@
 id: vitrine-helm-chart-et-rendu
 title: Complete the chart and render it
-level: kubernetes-fundamentals
+level: c2
 section: vitrine
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: Replace three values of the vitrine manifest with Helm expressions and render the chart without sending anything.
 skills:
 - helm-chart

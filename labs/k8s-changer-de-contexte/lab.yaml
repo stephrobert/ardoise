@@ -9,9 +9,11 @@
 # réécrire, et le nettoyage le rend tel qu'il était.
 id: k8s-changer-de-contexte
 title: "Switch context and set the default namespace"
-level: kubernetes-fundamentals
+level: c1
 section: kcna
 difficulty: beginner
+track:
+- kubernetes-fundamentals
 description: |
   Your kubeconfig already holds two contexts. Switch to recette, give it
   kube-system as its default namespace, and prove it with a ConfigMap created

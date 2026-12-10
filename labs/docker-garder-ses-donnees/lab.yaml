@@ -1,6 +1,6 @@
 id: docker-garder-ses-donnees
 title: "Keep the data of a container"
-level: c2
+level: c1
 section: docker
 difficulty: beginner
 description: "See what a removed container takes with it, and what a volume keeps."
